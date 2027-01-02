@@ -367,3 +367,12 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Când | Ce s-a hotărât | Ce am făcut |
 |---|---|---|
 | 02:10 (D) | biblioteca ia în primire `compara_chat`, scrie fișa și rețeta `chat-kronos`, eticheta „discuții ale lui Adrian cu Kronos, alese și îndreptate de Adrian”, proba pe un fișier mic făcut de mână; **numără, nu alege** | `compara_chat` **0.3.0** (CK2, CK3, RH, C; 26 de teste), rețeta **v0.3** + `verifica.sh` (forma ferestrei OS, P6-735), fișa adusă la zi, proba de mână (rețeta §6); cererea „scoate = răspuns gol” către OS prin centru |
+
+## 2027-01-02 00:43 — dezbaterile parlamentare românești (Adrian 2 ian 00:42: „caută alte surse”; trecute de tura a șaptezecea, 2 ian ~05:15)
+| Când | Ce s-a hotărât | Ce am făcut |
+|---|---|---|
+| 00:43 (1) | stenogramele 1996–2018 (ELRC-SHARE): **sursa închisă**, doar prin „Language Data Space” (hotărârea lui Adrian); Laboratorul nu mai încearcă (M-108) | `GATA-PENTRU-KRONOS.md` §0: rândul „pe drum — 75 mil.” → „sursa închisă; doar prin LDS”; `CATALOG.md` 9.20 la zi |
+| 00:43 (2) | de citit: Camera (mențiunea juridică, `robots.txt`) și Senatul; întrebarea de drept se notează, n-o tranșez | Camera: nimic citibil din cloud → **Î100**; Senatul: rămâne citirea din 28 dec (`CATALOG.md` 9.36–9.37) |
+| 00:43 (3) | ParlaMint-RO în 4.x / 5.0? | lipsește din 4.1 și 5.0 (9.38); `NU-SE-POATE.md` la zi |
+| 00:43 (4) | dialog mic curat: RoDraCor, Tatoeba RO, VoxPopuli | Tatoeba recitit (1.5; deja la `examene`, nu aduc a doua oară); RoDraCor Î76, VoxPopuli Î99 |
+

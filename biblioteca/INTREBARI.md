@@ -1344,3 +1344,21 @@ cratimele au fost scoase** („m am”, „într adevăr”), semn în 10,2 % di
   le iau și pe ele. Dacă `examene` le vrea pentru notare, le las afară.
 - (5) Dacă „da”: scriu rețeta (cereri de interval pe cele 7 fișiere, doar 2 coloane, sumele), Laboratorul o rulează (sub
   10 MB, câteva minute), apoi proba de 30 pe discursurile lipite. Prioritate mică–medie (~0,6–0,7 mil. de cuvinte).
+
+## Î100 (părere, punctele 1, 3 și 7; 2 ian 2027, tura 70) — dezbaterile Camerei Deputaților: cum citim regulile site-ului (nota centrului 2 ian 00:43)
+Ce am citit azi (`CATALOG.md` 9.36–9.39): ELRC-SHARE închis; ParlaMint-RO lipsește și din 4.1, și din 5.0; Senatul cere
+folosire necomercială (citit 28 dec; azi unealta n-a mai deschis pagina). La **Camera Deputaților** nu se poate citi din
+cloud nici `robots.txt` (a treia încercare), nici pagina de mențiuni juridice (n-am găsit-o în textul paginii stenogramelor
+și nici prin căutare). Setul de pe HF făcut din arhiva video a Camerei e CC BY-NC și transcris automat → afară oricum.
+- Variante: (a) **Laboratorul citește de pe TUF doar două pagini** — `cdep.ro/robots.txt` și pagina de mențiuni juridice
+  (adresa o găsește în subsolul site-ului) — și pune în hub cuvintele lor (un citat scurt pentru reproducere, comercial /
+  necomercial, sursa); nimic descărcat; (b) renunțăm la Camera Deputaților până hotărăște Adrian calea LDS.
+- **Recomand (a)**: două pagini citite, zero date aduse. Regula de judecată, scrisă înainte: dacă mențiunea cere folosire
+  necomercială sau interzice reproducerea (ca la Senat) → `NU-SE-POATE.md`, definitiv; dacă lasă reproducerea cu sursa
+  numită, fără „necomercial”, și `robots.txt` nu oprește stenogramele → scriu o rețetă mică (un an de probă) și întreb din
+  nou (punctele 3 și 7: politică, nume de oameni obișnuiți în discursuri).
+- **Întrebarea de drept** (textele oficiale de natură politică, Legea 8/1996 art. 9 lit. b, față de regula unui site) rămâne
+  **a lui Adrian**; eu n-o tranșez. La Senat și la portalul legislativ (Î20) am pus regula site-ului înaintea citirii noastre.
+- Dialogul românesc curat, între timp: Tatoeba e deja la `examene` (`conversatie-2`, 42.478 de propoziții; licența recitită
+  azi, numele autorilor obligatorii, fără parte CC0 în română) — nu o aduc a doua oară; RoDraCor așteaptă Î76; VoxPopuli Î99.
+

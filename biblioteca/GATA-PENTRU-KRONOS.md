@@ -14,12 +14,12 @@ Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleaș
 | **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnat (29 dec 21:35) |
 | **„datele noastre”, gata** (§1c) | `adrian` (scris: ChatGPT + Claude + canale, v0.8) + `adrian-carti`, fiecare cu eticheta lui; **fără dictat** (Adrian 11:59) | **83.326** la învățare (+ 6.896 validare; SOCOTIT din MĂSURAT: ChatGPT 31.185, Claude 38.814, canale 4.593, cărți 8.734) | §1c | — (Adrian 15:31; centrul 15:31) |
 | **„datele noastre”, nu încă** | `prieteni-whatsapp` | 2.171 | SCRIS DE CENTRU, MĂSURAT M-87 | Î81, proba cititorului |
-| **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
+| **sursa închisă** (nota centrului 2 ian 00:43) | stenogramele Camerei Deputaților 1996–2018 (ELRC-SHARE, „Public Domain”) | (75 mil., SCRIS DE SURSĂ) | — | depozitul ELRC-SHARE și-a încetat activitatea (oct. 2025); resursa se dă doar prin „Language Data Space” (persoane juridice din UE, cerere aprobată) → **doar prin LDS, hotărârea lui Adrian**; Laboratorul nu mai încearcă (M-108). Alte căi: `INTREBARI.md` Î100 |
 | **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71; v2 rulată pe TUF, 4.586 de fire) | 2.128.152 | MĂSURAT pe TUF (28 dec) | numele (6 / 30), regula „telefon” (3.191 de fire ieșite) |
 | **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
 | **deoparte** | Biblia de la București 1688 (Î51) | 846.082 | MĂSURAT | hotărârea lui Adrian |
 | **de verificat** | reviste CC BY (9.21, 9.22 `bulmed`), politicile Wikipediei (2.10), RoDraCor, `old.gov.md` | ~15–30 mil. | SOCOTIT de `e25-surse-ro` / `-ro2` | licența recitită, rețete |
-**Gata azi: 63,90 mil.** (cu Curtea UE 11,80 și DGT-TM 4,47; MĂSURAT) · **cu stenogramele pe drum: ~139 mil.** (63,90 + 75; SOCOTIT) · **deoparte: ~7,4 mil.** (2,13 + 4,46 + 0,85)
+**Gata azi: 63,90 mil.** (cu Curtea UE 11,80 și DGT-TM 4,47; MĂSURAT) · stenogramele (75 mil.) **nu mai sunt pe drum** (sursa închisă, 2 ian) · **deoparte: ~7,4 mil.** (2,13 + 4,46 + 0,85)
 Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 
 ## 1. Gata azi (18 rânduri)
@@ -115,7 +115,7 @@ Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25; 
   - **gata (47.632.795)** și **`adrian-carti`** (8.734 + 1.370, cu eticheta ei): semnate așa cum sunt.
   - **Curtea UE 2007–2012, fără persoane fizice (11.799.586):** semnată „gata”, cu Î77 = (1) licența recitită de centru azi, (2) a, (3) a, (4) b; manifestul numește sursa și felurile de modificări; dacă Laboratorul găsește în `robots.txt` vreun CELEX oprit, acela iese și raftul se rulează din nou.
   - **DGT-TM 2012 v3 (4.508.787):** NU încă „gata” — Î75 (1) = (a): întâi `dgt_tm` 0.3.1 (TM8c, fără cele 19 acte), probă nouă, sumele Laboratorului; apoi e „gata” fără altă semnătură, dacă sumele ies în plaja scrisă înainte.
-  - Rafturile „deoparte” și stenogramele Parlamentului rămân cum sunt scrise (stenogramele: neaduse, site-ul refuză, neocolit).
+  - Rafturile „deoparte” și stenogramele Parlamentului rămân cum sunt scrise (stenogramele: neaduse; din 2 ian sursa e închisă, doar prin LDS).
   - Ce intră în amestecul nopții de 5 ianuarie nu se hotărăște aici (Adrian, ~3 ian; Kronos).
 
 ## 5. Lista de mutat pe stație (C-216, nota centrului 30 dec 15:28; Adrian 15:27, punctul 9) — tura a cincizeci și patra, 30 dec ~16:40
