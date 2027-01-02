@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 04:25 · sarcina: predarea e25-revizie-motor PB1-572-S271 §4 (E90-1, E90-2) în verifica_note.py S271 · estimat gata: 06:00
+liber · terminat 2027-01-02 04:26 · următorul pas: după 4 ian HARTA_A2_DESCRIERE → CAI_A2.json; lista-adrian-01 când apare
