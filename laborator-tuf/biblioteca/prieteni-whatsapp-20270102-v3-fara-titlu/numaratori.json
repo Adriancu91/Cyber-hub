@@ -1,0 +1,16 @@
+{
+  "versiune": "primire_text 0.1.0",
+  "raft": "prieteni",
+  "fara_titlu": true,
+  "fisiere_txt": 7,
+  "alte_fisiere": 1,
+  "primite": 6,
+  "oprite": {"NUME": 1},
+  "note": {"PRESCURTARI": 1},
+  "invatare": {"fisiere": 6, "caractere": 3964, "cuvinte": 819, "paragrafe": 18, "perechi_dialog": 0, "simboluri": 1406},
+  "validare": {"fisiere": 0, "caractere": 0, "cuvinte": 0, "paragrafe": 0, "perechi_dialog": 0, "simboluri": 0},
+  "validare_de_ce": {},
+  "indreptari": {"bom": 0, "cr": 0, "sedile": 0, "combinate": 0, "spatii": 4, "nevazute": 0, "marcaj": 0, "emoji": 6},
+  "sha256": {"invatare_jsonl": "0d0b98d24096d65e02a7bbf45de7664410e83b57369b631b89f9b1541c8e3e27", "validare_jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "validare_txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+  "tokenizer_sha256": "928d56753f69798e9d13e5b807237ba0d56c0d66e62e3abf95c7badf96b0384e"
+}
