@@ -1,0 +1,37 @@
+H1. model taiat la timpul 1; in heal: taiere dupa stergerea numelui, inainte de redenumire
+  rularea 1: REFUZAT/OPRIT: TAIERE
+  rularea 2: REFUZAT/OPRIT: TAIERE
+  rularea 3: COPIAT SI RECITIT; suma in model_513_pas_4.kgr.sha256
+  rularea 4: DEJA PE STICK (copia nu e recitita)
+  rularea 3: 1 recitiri, 1 copieri noi | rularea 4: 0 recitiri | model bun: da | suma buna: da | .part ale comenzii ramase: 0 | .part strain ramas: nu | bine
+H2. model taiat la timpul 1; redenumirea din heal taiata la timpul 1
+  rularea 1: REFUZAT/OPRIT: TAIERE
+  rularea 2: REFUZAT/OPRIT: TAIERE
+  rularea 3: DEJA PE STICK (recitita); suma in model_513_pas_4.kgr.sha256
+  rularea 4: DEJA PE STICK (copia nu e recitita)
+  rularea 3: 1 recitiri, 0 copieri noi | rularea 4: 0 recitiri | model bun: da | suma buna: da | .part ale comenzii ramase: 0 | .part strain ramas: nu | bine
+H3. model taiat la timpul 2; redenumirea din heal taiata la timpul 2
+  rularea 1: REFUZAT/OPRIT: TAIERE
+  rularea 2: REFUZAT/OPRIT: TAIERE
+  rularea 3: DEJA PE STICK (recitita); suma in model_513_pas_4.kgr.sha256
+  rularea 4: DEJA PE STICK (copia nu e recitita)
+  rularea 3: 1 recitiri, 0 copieri noi | rularea 4: 0 recitiri | model bun: da | suma buna: da | .part ale comenzii ramase: 0 | .part strain ramas: nu | bine
+H4. suma taiata la timpul 1; in heal: taiere dupa stergerea numelui
+  rularea 1: REFUZAT/OPRIT: TAIERE
+  rularea 2: REFUZAT/OPRIT: TAIERE
+  rularea 3: DEJA PE STICK (recitita); suma in model_513_pas_4.kgr.sha256
+  rularea 4: DEJA PE STICK (copia nu e recitita)
+  rularea 3: 1 recitiri, 0 copieri noi | rularea 4: 0 recitiri | model bun: da | suma buna: da | .part ale comenzii ramase: 0 | .part strain ramas: nu | bine
+H5. suma taiata la timpul 1; redenumirea din heal taiata la timpul 1
+  rularea 1: REFUZAT/OPRIT: TAIERE
+  rularea 2: REFUZAT/OPRIT: TAIERE
+  rularea 3: DEJA PE STICK (copia nu e recitita)
+  rularea 4: DEJA PE STICK (copia nu e recitita)
+  rularea 3: 0 recitiri, 0 copieri noi | rularea 4: 0 recitiri | model bun: da | suma buna: da | .part ale comenzii ramase: 0 | .part strain ramas: nu | bine
+H6. fara taiere; pe stick un .part al unui model care nu e pe disc (model_513_pas_9.kgr.part)
+  rularea 1: COPIAT SI RECITIT; suma in model_513_pas_4.kgr.sha256
+  rularea 2: DEJA PE STICK (copia nu e recitita)
+  rularea 3: DEJA PE STICK (copia nu e recitita)
+  rularea 4: DEJA PE STICK (copia nu e recitita)
+  rularea 3: 0 recitiri, 0 copieri noi | rularea 4: 0 recitiri | model bun: da | suma buna: da | .part ale comenzii ramase: 0 | .part strain ramas: da | bine
+TOTAL: 6 cazuri; gresite la capat 0 / 6; .part strain ramas in 1 caz(uri)

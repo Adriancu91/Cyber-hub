@@ -2054,3 +2054,36 @@ păstrată în `rezultat_t92_varianta1.txt`. Predicția 89: azi nimerit; „repa
 
 **Primele 10 (după trecerea 92):** 1. RO84-4 (probabil) · 2. **RO92-1** (mărunt; diff) · 3. RO77-2 · 4. coada lui RO55-2 (aceeași
 formă, alt lot: refuz fără pierdere). Închise: RO91-1 (P6-763).
+
+## Trecerea 93 (2027-01-02 08:13–08:16) — `main` `80a227a5..eff2e732` (P6-765, `os-998`)
+
+**(A) P6-765 = RO92-1 — sigur, la literă.** Rândurile din `copy` și `heal` (`antrenare_pe_stick.rs` r. 169–170, 243–253) sunt
+identice cu `reparatii-5/T92/ro92-1.diff` (comparate cu `diff`, chiar și antetul `index 9155ff76..0d1794f7`). Codul nucleului
+între `1bab5c4` și `62f547b` diferă doar prin aceste 14 rânduri. Proba QEMU a sesiunii OS e bună: `fat32-taie-redenumirea.py`
+lasă exact starea lui `fat32::rename` tăiat (numele nou cu lanțul lui `.part`, mărimea 0 = timpul 1, mărimea lui = timpul 2),
+fără să atingă FAT-ul; scriptul de după cere modelele la octet, sumele în forma `sha256sum`, niciun `.part`, 4 fișiere și
+`fsck.fat` curat. Dacă pregătirea stick-ului pică, `test.sh` doar scrie „a esuat”, dar scenariul pică oricum (numele gol are
+lanțul 0, `drop_name_if_shared` îl lasă, rândul așteptat nu apare) — deci nu trece fals (sigur, urmărit pe cele două trepte).
+
+**(B) `os-998` — sigur.** `740e81f` (eticheta `os-998`) față de `9de7782` (`cand-960i`): doar `docs/STATE.md` și jurnalul;
+codul e același. Rândul din `RELEASES_PASTRATE.md` spune adevărul (fără P6-763 … P6-765).
+
+**(C) CEREREA DE PROBĂ `62f547b`** (`antrenare model-pe-stick` de două ori, la scoaterea modelului): scrie și șterge doar nume
+sub `/usb/kgr-din-os` (modelul prin `.part`, suma prin `.sha256.part`, `heal` doar când două nume arată spre același lanț);
+`/disk/antrenare/` (`punct.ck`, copia deoparte, modelele, pachetul, acordul) doar citit — sigur, drum urmărit de două ori
+(`copy` r. 165–241, `heal`, `record` r. 281–307, `drop_name_if_shared` r. 1072–1082). Cifrele așteptate din cerere se potrivesc
+cu codul. **De știut la criteriul „niciun `.part` rămas”:** un `.part` al unui model care nu mai e pe disc (de la o copiere
+veche tăiată) rămâne — comanda șterge doar `.part`-ul numelui pe care îl copiază. Un astfel de `.part` nu înseamnă PICĂ;
+un `.part` al unui model din listă, da.
+
+**RO93-1 — mărunt, foarte rar; sigur pe cod; fără reparație.** Dacă a doua tăiere cade chiar în `heal`, între ștergerea numelui
+și redenumire, rămâne doar `<nume>.part`: rularea următoare îl șterge și copiază modelul din nou (o copiere în plus, ~câteva
+minute la 500 MiB; nimic pierdut, modelul de pe disc neatins). Celelalte tăieri în `heal` se vindecă la rularea următoare.
+Proba: `reparatii-5/T93/rezultat_t93.txt` (6 cazuri, 0 greșite la capăt). Predicția 90: nimerită în toate 6. O reparație
+(redenumirea lui `.part` fără ștergerea numelui) ar cere o operație nouă în `fat32.rs` pentru un câștig de minute o dată: nu
+o propun.
+
+**Starea CI** a lui `62f547b` / `cand-998a` n-am putut-o citi din sesiunea asta (depozitul OS nu e în accesul ei).
+
+**Primele 10 (după trecerea 93):** 1. RO84-4 (probabil) · 2. RO77-2 · 3. coada lui RO55-2 (refuz fără pierdere) · 4. RO93-1
+(mărunt, fără reparație). Închise: RO92-1 (P6-765).
