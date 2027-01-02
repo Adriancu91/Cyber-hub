@@ -624,7 +624,7 @@ nimic acum; regula e a uneltei `pachet_kronos`): Laboratorul numără pe TUF, do
 9 cifre într-o legătură `oldid=` / `diff=` / `curid=` sau după „ISBN”; abia apoi se hotărăște o regulă mai strânsă, scrisă
 înainte, cu proba de 30.
 
-## 11. Rubricile de întrebări în română (nota centrului 2 ian 17:35; tura a șaptezeci și patra, 17:37–18:10)
+## 11. Rubricile de întrebări în română (nota centrului 2 ian 17:35; tura a șaptezeci și patra, 17:37–18:00)
 Cererea lui Adrian (17:34): întrebări și răspunsuri scrise de oameni, din rubrici de ajutor / întrebări cu licență liberă limpede.
 Fiecare licență de mai jos am citit-o azi în pagina ei (sau am recitit-o); nimic din texte nu e în hub.
 | # | sursa | licența (pagina citită azi) | regulile site-ului | mărimea | hotărârea mea |

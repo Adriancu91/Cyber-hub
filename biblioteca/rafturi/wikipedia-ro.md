@@ -180,7 +180,7 @@ nu e grabă. **Recomand (a) acum.**
   Potrivirea cu Laboratorul pe „scos / nescos”: ≥ 27 / 30 la fiecare grup. **Peste 9 din 10 curate (nescoase) la toate grupurile.**
 - **Starea:** „numărat” + „tăiat” după rularea §10c a rețetei (`retete/wikipedia-ro-domenii/RETETA.md`); **„gata” cerut centrului (Î105)**.
 
-### 10d. Tăierea pe TUF și sumele (M-116, Laboratorul, 2 ian 17:29; verificat de mine, tura 74, ~18:05) — `articole.jsonl` **„gata”** (Î105 (2), semnătura centrului din 17:22)
+### 10d. Tăierea pe TUF și sumele (M-116, Laboratorul, 2 ian 17:29; verificat de mine, tura 74, 17:56) — `articole.jsonl` **„gata”** (Î105 (2), semnătura centrului din 17:22)
 Manifestul: `laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/domenii-20270102/manifest.json` (`taie_domenii` 0.1.0). Verificat
 de mine pe manifest, cu un script (MĂSURAT, nu din raport): `articole.jsonl` + `cu_goluri.jsonl` = `total` la toate cele 5 numere;
 `in_viata_nascut` + `total.articole` = 5.421 + 165.278 = **170.699** (= M-113); pe fiecare domeniu D01–D09, articolele și cuvintele celor

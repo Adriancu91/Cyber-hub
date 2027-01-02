@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 17:37 · sarcina: nota centrului 2 ian 17:35 — licențe și mărimi pentru rubricile de întrebări (Oracol, Cafenea, discuții, Your Europe, Mozilla), apoi perechi_ro v0.3 · estimat gata: 19:30
+liber · terminat 2027-01-02 17:58 · următorul pas: după Î106 rularea perechilor v0.3 (§7d) și proba cititorului, apoi proba de 30 pentru Adrian

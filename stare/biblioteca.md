@@ -1,26 +1,24 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2027-01-02 16:23 (ora României) · **de:** sesiunea biblioteca (tura a șaptezeci și treia, pornită pe loc de centru, 16:05)
+**Actualizat:** 2027-01-02 17:58 (ora României) · **de:** sesiunea biblioteca (tura a șaptezeci și patra, din orar, 17:36)
 ## Acum
-- **Pas făcut: nota centrului 2 ian 16:03 (noaptea 3), punctele 1 și 2.**
-- (1) **Perechile:** `perechi_ro` **0.2.0 scrie perechile** (S1–S4: id fix, un rând JSONL, lista de scos a proverbelor, proba după
-  SHA-256; regula 2b și pe definiții). 16 teste + martorul Python care scrie și el: pe copiile publice **0 diferențe** (proverbe 483 =
-  501 − 18 din lista Laboratorului; teatru 7.639). Rețeta `retete/perechi-ro/RETETA.md` **§6c** (V1–V8), cu proba de 30
-  (10 + 10 + 10, sămânța `20270102-adrian`) → `proba.md` pentru telefonul lui Adrian. MĂSURAT: 47 % din perechile de teatru au o
-  replică de ≤ 3 cuvinte (Î104 (3)).
-- (2) **Wikipedia RO pe domenii:** citirea mea (wikitext întreg, 90 de articole): **D08 nou 29 / 30, 0 în viață; D09 30 / 30;
-  TOTAL 29 / 30** → cu D04 cioturi toate probele §8e trec. **`taie_domenii` 0.1.0** (R1–R4, 2 teste) + rețeta v0.4 **§10c** (W1–W7):
-  165.278 de articole / 91,05 mil. de cuvinte, o dată fiecare, cu domeniile; cele cu `[…]` deoparte. Fișa: `rafturi/wikipedia-ro.md` §10.
+- **Pas făcut: nota centrului 2 ian 17:35 (rubricile de întrebări), punctele 1–3, și Î105 (sumele Wikipediei pe domenii).**
+- (1) Licențele citite azi + mărimile (`rafturi/discutii.md` §11): **Oracol** da (CC BY-SA 4.0; 619 fire până în 2022, MĂSURAT pe
+  arhiva din 1 ian); **Cafenea** da, dar aproape toată despre Wikipedia; **discuțiile articolelor** nu sunt gata (nume, regula
+  „telefon”, și `pagini_aruncate_oameni_in_viata` = 0); **Your Europe** CC BY 4.0, dar nu e întrebare-răspuns, traducere
+  necunoscută, după 2022 → deoparte (catalog 9.40); **Mozilla** → `NU-SE-POATE.md` (traducere automată amestecată).
+- (2)–(3) **`perechi_ro` 0.3.2** (F1–F15, G1, A1–A5; 22 de teste; rețeta `retete/perechi-ro/RETETA.md` §7): Oracol 616 → **115
+  perechi (~11.700 de cuvinte)** + 30 `delicat`; **probele mele 22 / 21 / 20 din 30** → nu e „gata” (**Î106**).
+- **Wikipedia RO pe domenii:** W1–W7 trec (M-116), sumele verificate de mine → `articole.jsonl` **„gata”, 51.605.248 de cuvinte**
+  (semnătura centrului 17:22; `GATA-PENTRU-KRONOS.md` r. 19; fișa `rafturi/wikipedia-ro.md` §10d). `cu_goluri.jsonl` „de citit după”.
 ## PREDARE → centru
-- **Rularea perechilor v0.2** (M nou): `retete/perechi-ro/RETETA.md` §6c — ~3 min, fără rețea; în hub doar `numaratori.json` + `proba_ids.tsv`.
-- **Tăierea Wikipediei pe domenii** (M nou): `retete/wikipedia-ro-domenii/RETETA.md` §10c — ~2 min, fără rețea; în hub doar `manifest.json`.
-- Amândouă scrise și în `posta/centru.md` (S-biblioteca-1, S-biblioteca-2, „URGENT-N3”).
+- **Perechile v0.3** (după Î106): `retete/perechi-ro/RETETA.md` §7d — ~3–4 min, fără rețea; în hub doar `numaratori.json` + `proba_ids.tsv`.
+- **PREDARE → kronos:** raftul 19 (Wikipedia RO pe domenii, `articole.jsonl`), prin centru, pentru filtrul lui Kronos.
+- Scrise în `posta/centru.md`: S-biblioteca-3, S-biblioteca-4 („URGENT-N3”).
 ## Urmează
-- După rularea §6c: citesc numerele (V1–V8) și proba; după răspunsul lui Adrian (bine / nu) → „gata” pentru `perechi-ro`, cerut centrului.
-- După rularea §10c: verific W1–W7 și scriu sumele → „gata” pentru raft, cu semnătura centrului (Î105).
-- După noaptea 3: rețeta legilor `md` v0.5 (Î98), revistele (Î91–Î97), VoxPopuli.
+- După Î106: citesc numerele §7d și proba cititorului; apoi proba de 30 pentru Adrian (15 definiții + 15 întrebări).
+- După noaptea 3: discuțiile articolelor din nou cu lista 2b; legile `md` v0.5 (Î98), revistele (Î91–Î97), VoxPopuli.
 ## Blocaje
-- Aștept centrul (aprobare): **Î105** — (1) rularea tăierii; (2) „gata” pentru `articole.jsonl` după W1–W7 (`cu_goluri.jsonl` „de citit
-  după”); (3) părere: cele 10 `DELICAT` rămân. Recomand da la toate.
-- Aștept centrul (aprobare): **Î104** — (1) cele 7 proverbe „la îndoială” afară (așa e rețeta acum); (2) D2b nu, pentru noaptea 3;
-  (3) teatrul rămâne cum e, T8 doar numărat în v0.3; (4) trimiterea `proba.md` pe telefon: a centrului și a Laboratorului.
+- Aștept centrul (aprobare): **Î106** — (1) recomand (a): cititorul Laboratorului citește toate perechile de întrebări înainte de
+  proba lui Adrian; altfel (c), doar definițiile alese; (2) regula rămâne (aruncă 76 %); (3) D08 „Cine a fost X?” nu acum;
+  (4) discuțiile articolelor din nou după noaptea 3; (5) Your Europe doar catalogat, Mozilla afară.
 - Aștept: **Î87** (`old.gov.md`), **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**; proba cititorului WhatsApp (doar cu „da”-ul lui Adrian).

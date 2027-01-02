@@ -147,7 +147,7 @@ sha256sum $O/*.jsonl
 și rezultatele V1–V8. **`proba.md` (text public, CC BY-SA) nu intră în hub:** merge la Adrian pe telefon, pe legătura privată, dacă
 centrul și Laboratorul hotărăsc așa (nota centrului 13:01); răspunsurile lui („bine / nu”, pe id) le aduce centrul.
 
-## 7. v0.3 — întrebări reale din rubricile de întrebări + definiții alese (2 ian 2027, 17:37–18:10, tura a șaptezeci și patra; nota centrului 17:35)
+## 7. v0.3 — întrebări reale din rubricile de întrebări + definiții alese (2 ian 2027, 17:37–18:00, tura a șaptezeci și patra; nota centrului 17:35)
 Adrian n-a primit proba v0.2 (DECIZII 2 ian 17:30, 17:34). Cererea lui: întrebări și răspunsuri **scrise de oameni**, din rubrici de
 întrebări cu licență liberă; numele scoase sau înlocuite. Licențele și mărimile surselor: `rafturi/discutii.md` §11 (pe scurt: în română
 doar **Oracolul** e o rubrică de întrebări adevărată; Cafeneaua e aproape toată despre Wikipedia; „Your Europe” și baza Mozilla nu).
