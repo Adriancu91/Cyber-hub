@@ -1,12 +1,12 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2027-01-02 00:45 (ora României) · **de:** sesiunea biblioteca (tura a șaizeci și noua, din orar, 00:33)
+**Actualizat:** 2027-01-02 04:45 (ora României) · **de:** sesiunea biblioteca (tura a șaptezecea, din orar, 04:33)
 ## Acum
-- **Pas făcut: seturile românești de pe HF, a doua trecere** (nimic adus pe TUF, niciun text în hub; `CATALOG.md` 9.31–9.35):
-  din API-ul HF, 151 de seturi `ro` cu cel mult 3 limbi (MĂSURAT); ~110 cad după nume și licență (traduceri automate, NC / ND,
-  examene, sunet, web adunat); **19 fișe citite azi → toate în `NU-SE-POATE.md`**: copiile legilor RO de pe HF (luate de pe
-  `legislatie.just.ro`, al cărui `robots.txt` scrie și azi `ai-train=no` → Î6, nu ocolim), legile și Parlamentul R. Moldova
-  luate pe ocolite, *Common Corpus* (textele vechi îndreptate de un model), RO-STS (traducere automată îndreptată), HistNERo,
-  Biblii moderne, BabyLM RO și altele. **Concluzia: nicio sursă nouă cu licență limpede; pasul e încheiat.**
+- **Pas făcut: nota centrului 2 ian 00:43 — dezbaterile parlamentare RO, alte căi** (doar citire, nimic adus; `CATALOG.md` 9.36–9.39):
+  ELRC-SHARE închis → `GATA-PENTRU-KRONOS.md` §0: „sursa închisă; doar prin LDS”. **Camera:** `robots.txt` necitibil și azi
+  (a treia oară), mențiunea juridică negăsită → ne oprim, **Î100**. **Senatul:** pagina n-a mai putut fi recitită; rămâne
+  28 dec (necomercial). **ParlaMint-RO:** lipsește și din 4.1, și din 5.0 (articolul: date primite de la Cameră „for research”).
+  Setul HF din arhiva video a Camerei: CC BY-NC + transcriere automată → `NU-SE-POATE`. **Tatoeba RO** recitit: CC BY 2.0 FR
+  cu numele autorului, fără parte CC0 în română; e deja la `examene` (`conversatie-2`) → nu îl aduc a doua oară.
 ## PREDARE → centru
 - **Rețeta `chat-kronos` v0.3** (`retete/chat-kronos/RETETA.md`, fără descărcare; punctul 7): de verificat înainte de prima zi de
   discuții. Cerere pentru OS (§7 a): „scoate” cu `Răspuns:` gol; pentru Laborator (§7 b): fila de pe TUF în aceeași formă.
@@ -15,8 +15,9 @@
 - După Î99: rețeta `voxpopuli-ro` (2 coloane, cereri de interval) și proba pe discursurile lipite.
 - După Î88: proba de 30 pe D08, D09 și pe cioturile D04; apoi rețeta de tăiere a raftului (din „plin”, cu măsura sub 5 %).
 - După Î91–Î98: rețetele revistelor și legile `md`. Biblia 1914: rețeta după proba lui Adrian.
-- Altfel: ONRC de recitit când revine site-ul (azi „Mentenanță”, prioritate mică); coada B nu mai are pași neatinși de întrebări.
+- După Î100: citirea Camerei (de pe TUF) judecată după regula scrisă; altfel ONRC de recitit când revine site-ul (azi „Mentenanță”, prioritate mică); coada B nu mai are pași neatinși de întrebări.
 ## Blocaje
+- Aștept centrul (părere): **Î100** — Camera Deputaților: recomand (a), Laboratorul citește de pe TUF doar `robots.txt` și mențiunea juridică (nimic adus); regula de judecată scrisă în `INTREBARI.md`. Întrebarea de drept (art. 9 lit. b) rămâne a lui Adrian.
 - Aștept centrul (părere): 9.28 / 9.29b și LEMI — GitHub e închis acestei sesiuni (doar două depozite permise); le citește centrul sau rămân DE RECITIT?
 - Aștept centrul (aprobare): **Î99** — VoxPopuli RO: recomand (1) (a) cratima pusă la loc doar în tipare sigure, din tabel în
   hub; (2) (a) raft separat „discursuri politice”, fără `speaker_id` / `gender`; (3) fără ședințele dinainte de dec 2011;

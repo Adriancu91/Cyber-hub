@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 04:36 · sarcina: nota centrului 2 ian 00:43 — dezbaterile parlamentare RO, alte căi de citit (Camera, Senat, ParlaMint-RO, Tatoeba) · estimat gata: 05:40
+liber · terminat 2027-01-02 04:43 · următorul pas: după Î100 citirea Camerei de pe TUF; după Î99 rețeta voxpopuli-ro; după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î98 rețetele revistelor și legile md; altfel ONRC
