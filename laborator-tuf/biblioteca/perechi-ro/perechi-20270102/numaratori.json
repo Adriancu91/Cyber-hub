@@ -1,0 +1,62 @@
+{
+  "format": "perechi_ro",
+  "versiune": "0.2.0",
+  "definitii": {
+    "citite": 551002, "randuri_stricate": 0, "fara_rand_raft": 0, "in_afara_raftului": 380303, "in_viata_nascut": 5421, "numarate_pe_raft": 165278,
+    "motive": {"LISTA": 4866, "DEZAMBIG": 13, "GOL": 24222, "FARA_FRAZA": 4591, "NU_INCEPE_CU_TITLUL": 55300, "FARA_ESTE_SUNT": 27961, "LUNGIME": 127},
+    "este": 47797, "sunt": 401, "doar_numarate_largiri": {"D2b_titlu_fara_virgula": 14483, "D3b_paranteza_si_apozitie": 389},
+    "total": {"perechi": 48198, "cuvinte_intrebare": 201643, "cuvinte_tipar": 96396, "cuvinte_raspuns": 787212},
+    "pe_domeniu": {
+      "D01-povesti-proverbe-talc": {"perechi": 221, "cuvinte_intrebare": 928, "cuvinte_tipar": 442, "cuvinte_raspuns": 5109},
+      "D02-rationament-filosofie": {"perechi": 1484, "cuvinte_intrebare": 6388, "cuvinte_tipar": 2968, "cuvinte_raspuns": 35528},
+      "D03-cultura-generala-fapte": {"perechi": 8741, "cuvinte_intrebare": 40369, "cuvinte_tipar": 17482, "cuvinte_raspuns": 190102},
+      "D04-fizica-chimie-stiinta-de-baza": {"perechi": 26672, "cuvinte_intrebare": 107284, "cuvinte_tipar": 53344, "cuvinte_raspuns": 345238},
+      "D05-geografie": {"perechi": 9617, "cuvinte_intrebare": 41743, "cuvinte_tipar": 19234, "cuvinte_raspuns": 192059},
+      "D06-natura": {"perechi": 4833, "cuvinte_intrebare": 19781, "cuvinte_tipar": 9666, "cuvinte_raspuns": 110701},
+      "D07-socializare-oameni-impreuna": {"perechi": 1585, "cuvinte_intrebare": 6900, "cuvinte_tipar": 3170, "cuvinte_raspuns": 39970},
+      "D08-biografii": {"perechi": 745, "cuvinte_intrebare": 2961, "cuvinte_tipar": 1490, "cuvinte_raspuns": 15443},
+      "D09-credinta-religie": {"perechi": 2813, "cuvinte_intrebare": 13918, "cuvinte_tipar": 5626, "cuvinte_raspuns": 58703}
+    }
+  },
+  "proverbe": {"citite": 1894, "randuri_stricate": 0, "pe_pagina": 1145, "fara_explicatie_sau_cu_gol": 644, "in_lista_de_scos": 18, "scoase_din_lista": {"INDOIALA": 7, "URA": 1, "VULGAR": 10}, "total": {"perechi": 483, "cuvinte_intrebare": 4465, "cuvinte_tipar": 1449, "cuvinte_raspuns": 2472}},
+  "teatru": {
+    "piese": [
+      {"id": "1378", "cuvinte": 20995, "acoperire_miimi": 928, "scene": 70, "replici": 1047, "replici_peste_80": 18, "didascalii": 759, "perechi": 503, "cu_semn": 96, "cuvinte_perechi": 11552, "intra": true},
+      {"id": "1491", "cuvinte": 21962, "acoperire_miimi": 998, "scene": 2, "replici": 886, "replici_peste_80": 43, "didascalii": 271, "perechi": 412, "cu_semn": 65, "cuvinte_perechi": 13590, "intra": true},
+      {"id": "1502", "cuvinte": 14821, "acoperire_miimi": 964, "scene": 51, "replici": 935, "replici_peste_80": 11, "didascalii": 591, "perechi": 453, "cu_semn": 98, "cuvinte_perechi": 8746, "intra": true},
+      {"id": "1543", "cuvinte": 2902, "acoperire_miimi": 933, "scene": 6, "replici": 142, "replici_peste_80": 1, "didascalii": 126, "perechi": 68, "cu_semn": 25, "cuvinte_perechi": 1699, "intra": true},
+      {"id": "1544", "cuvinte": 6635, "acoperire_miimi": 934, "scene": 20, "replici": 278, "replici_peste_80": 10, "didascalii": 253, "perechi": 131, "cu_semn": 41, "cuvinte_perechi": 2392, "intra": true},
+      {"id": "1545", "cuvinte": 10113, "acoperire_miimi": 985, "scene": 31, "replici": 525, "replici_peste_80": 16, "didascalii": 362, "perechi": 245, "cu_semn": 62, "cuvinte_perechi": 4922, "intra": true},
+      {"id": "1546", "cuvinte": 12410, "acoperire_miimi": 980, "scene": 30, "replici": 561, "replici_peste_80": 19, "didascalii": 340, "perechi": 260, "cu_semn": 73, "cuvinte_perechi": 6457, "intra": true},
+      {"id": "1570", "cuvinte": 9978, "acoperire_miimi": 933, "scene": 28, "replici": 546, "replici_peste_80": 12, "didascalii": 234, "perechi": 260, "cu_semn": 42, "cuvinte_perechi": 5840, "intra": true},
+      {"id": "1571", "cuvinte": 2460, "acoperire_miimi": 994, "scene": 4, "replici": 96, "replici_peste_80": 3, "didascalii": 93, "perechi": 45, "cu_semn": 11, "cuvinte_perechi": 1215, "intra": true},
+      {"id": "1572", "cuvinte": 1268, "acoperire_miimi": 1000, "scene": 1, "replici": 1, "replici_peste_80": 1, "didascalii": 19, "perechi": 0, "cu_semn": 0, "cuvinte_perechi": 0, "intra": true},
+      {"id": "1715", "cuvinte": 16101, "acoperire_miimi": 944, "scene": 45, "replici": 976, "replici_peste_80": 15, "didascalii": 253, "perechi": 470, "cu_semn": 122, "cuvinte_perechi": 9929, "intra": true},
+      {"id": "1716", "cuvinte": 22298, "acoperire_miimi": 966, "scene": 34, "replici": 1397, "replici_peste_80": 26, "didascalii": 590, "perechi": 674, "cu_semn": 153, "cuvinte_perechi": 13468, "intra": true},
+      {"id": "1717", "cuvinte": 27027, "acoperire_miimi": 973, "scene": 35, "replici": 1683, "replici_peste_80": 40, "didascalii": 534, "perechi": 802, "cu_semn": 226, "cuvinte_perechi": 15792, "intra": true},
+      {"id": "5763", "cuvinte": 23161, "acoperire_miimi": 962, "scene": 93, "replici": 967, "replici_peste_80": 49, "didascalii": 520, "perechi": 437, "cu_semn": 91, "cuvinte_perechi": 12230, "intra": true},
+      {"id": "5764", "cuvinte": 13676, "acoperire_miimi": 969, "scene": 47, "replici": 887, "replici_peste_80": 9, "didascalii": 431, "perechi": 427, "cu_semn": 100, "cuvinte_perechi": 9361, "intra": true},
+      {"id": "5765", "cuvinte": 13578, "acoperire_miimi": 956, "scene": 40, "replici": 742, "replici_peste_80": 9, "didascalii": 406, "perechi": 356, "cu_semn": 65, "cuvinte_perechi": 8859, "intra": true},
+      {"id": "5766", "cuvinte": 3679, "acoperire_miimi": 992, "scene": 6, "replici": 212, "replici_peste_80": 6, "didascalii": 98, "perechi": 101, "cu_semn": 18, "cuvinte_perechi": 2121, "intra": true},
+      {"id": "5767", "cuvinte": 1776, "acoperire_miimi": 994, "scene": 1, "replici": 11, "replici_peste_80": 5, "didascalii": 18, "perechi": 1, "cu_semn": 0, "cuvinte_perechi": 10, "intra": true},
+      {"id": "5768", "cuvinte": 6827, "acoperire_miimi": 979, "scene": 28, "replici": 448, "replici_peste_80": 3, "didascalii": 177, "perechi": 215, "cu_semn": 72, "cuvinte_perechi": 5047, "intra": true},
+      {"id": "7144", "cuvinte": 4283, "acoperire_miimi": 954, "scene": 22, "replici": 279, "replici_peste_80": 2, "didascalii": 58, "perechi": 136, "cu_semn": 23, "cuvinte_perechi": 3332, "intra": true},
+      {"id": "8550", "cuvinte": 2055, "acoperire_miimi": 967, "scene": 5, "replici": 123, "replici_peste_80": 0, "didascalii": 4, "perechi": 61, "cu_semn": 12, "cuvinte_perechi": 1706, "intra": true},
+      {"id": "13019", "lipsa": true},
+      {"id": "27911", "cuvinte": 8812, "acoperire_miimi": 947, "scene": 39, "replici": 437, "replici_peste_80": 14, "didascalii": 291, "perechi": 204, "cu_semn": 30, "cuvinte_perechi": 4465, "intra": true},
+      {"id": "27912", "cuvinte": 4366, "acoperire_miimi": 952, "scene": 5, "replici": 107, "replici_peste_80": 13, "didascalii": 39, "perechi": 43, "cu_semn": 13, "cuvinte_perechi": 1786, "intra": true},
+      {"id": "36250", "cuvinte": 18269, "acoperire_miimi": 977, "scene": 73, "replici": 1056, "replici_peste_80": 18, "didascalii": 245, "perechi": 504, "cu_semn": 143, "cuvinte_perechi": 11880, "intra": true},
+      {"id": "36259", "cuvinte": 26505, "acoperire_miimi": 967, "scene": 58, "replici": 1609, "replici_peste_80": 25, "didascalii": 182, "perechi": 778, "cu_semn": 245, "cuvinte_perechi": 19120, "intra": true},
+      {"id": "44158", "cuvinte": 109, "acoperire_miimi": 1000, "scene": 1, "replici": 2, "replici_peste_80": 1, "didascalii": 0, "perechi": 0, "cu_semn": 0, "cuvinte_perechi": 0, "intra": true},
+      {"id": "47557", "lipsa": true}
+    ],
+    "piese_cerute": 28, "piese_intra": 26, "piese_ies": 2, "cu_semn": 1826,
+    "total": {"perechi": 7586, "cuvinte_intrebare": 86404, "cuvinte_tipar": 0, "cuvinte_raspuns": 89115}
+  },
+  "scrise": {
+    "definitii.jsonl": {"randuri": 48198, "octeti": 15387901, "sha256": "e77bdf7309c1fd65c5106311115c9ceab508bbc2add20b8ad2ab1067fcd6ca63"},
+    "proverbe.jsonl": {"randuri": 483, "octeti": 111152, "sha256": "3122ad2326b161bf73b408206341d095f8014d5756934725d12f420b51ca6560"},
+    "teatru.jsonl": {"randuri": 7586, "octeti": 2348951, "sha256": "ba67361d6523f0d6686340d530351b12df77d5071e89ace4bebfd78997ee32ff"}
+  },
+  "proba": {"saminta": "20270102-adrian", "n": 10, "perechi": 30, "proba_ids_sha256": "6050db8e7372517b8bfe547cb8e544b86c1dcad59331660003bdc3b63b7e4bc1"}
+}

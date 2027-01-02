@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2027-01-02 13:20 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-02 17:28 (ora României) · de: Laborator TUF
 
 ## Acum
+- 17:28 M-116 (1) perechile v0.2 gata (V1–V8 trec: definiții 48.198, proverbe 483, teatru 7.586; martorul la fel); proba.md trimisă pe telefonul lui Adrian la cererea lui; urmează tăierea Wikipediei.
 - 13:20 M-113 gata: regula 2b (5.426 în viață scoși, proba D08 nouă: 0), perechile numărate (martorul la fel), 10 proverbe vulgare + 8 de văzut, rândurile WhatsApp; răspuns DA la fișierul pe telefon (netrimis).
 - 11:45 M-112 WhatsApp v2 primit (suma bună), rulat fără titlu (1.892 de cuvinte) și citit: 4 curate din 8, 15 locuri (9 la îndoială); scris centrului.
 - 10:24 M-110 probele Î88 rulate și citite (P1–P6 trec; nescoase 30/28/29/28 din 30; 6 oameni în viață fără semn în D08, scris centrului). M-112: aștept pachetul.
