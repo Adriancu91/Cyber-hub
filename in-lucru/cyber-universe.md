@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 14:39 · următorul pas: CI pe `8c78e28` (P6-768, limita 290 min; dacă `teste-1` / `teste-2` pică tot de ceas → scenariul scurtat / mutat); P6-741 discul (după 5 ian); rândul `pb1 brat …` (R92-1 / R93-1 / R94-2) cu comanda PB-1; noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760 (+ P6-762/763/765); RO77-2 (cu ștergere aprobată)
+ocupat · început 2027-01-02 16:38 · sarcina: predarea Navigator 99 (cyber_js + cyber_pagina, grupurile documentelor închise) · estimat gata: 17:40
