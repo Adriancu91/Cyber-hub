@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verificarea aritmeticii notelor N1 / N2 (S271), după cele două pre-înregistrări ale lui Kronos.
 
-Agentul `examene`, 2 ian 2027. Programul NU notează niciun model și NU scrie verdictul lui Kronos:
+Agentul `examene`, 2 ian 2027 (1.1: E90-1 orele ca timp cu fus, E90-2 clasa N2 pe r rotunjit / nerotunjit). Programul NU notează niciun model și NU scrie verdictul lui Kronos:
 reface doar socotelile din cifrele raportului S271 (numere scrise de mână într-un JSON), ca să se vadă
 dacă pragurile și verdictele socotite de supraveghetor ies la fel. Toate regulile sunt luate din:
   - `docs/preinregistrari/2026-12-31_linia_noua.md` §3.1, §3.4, §4, §12.1, §12.3, §16.1, §16.4 (N1 față de martor);
@@ -13,6 +13,7 @@ Forma intrării: vezi `CITESTE.md` și `exemplu_inventat.json` (cifre INVENTATE,
 """
 import json
 import sys
+from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 
 # Cifrele scrise dinainte (nu se schimbă după note)
@@ -67,6 +68,34 @@ def verdict(clasa, paza_ro_tine, paza_cmx_tine):
     if clasa == "nu crește" or picate:
         return "NU CREȘTE" + (f" (picat: {', '.join(picate)})" if picate else "")
     return "CREȘTE" if clasa == "crește" else "PARȚIAL"
+
+
+def ora(x):
+    """Ora ca timp cu fus (E90-1). Întoarce (datetime sau None, motiv). Fără fus → None: nu se judecă ordinea."""
+    if not isinstance(x, str):
+        return None, f"ora {x!r} nu e text"
+    t = x.strip()
+    if t.endswith(("Z", "z")):
+        t = t[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(t)
+    except ValueError:
+        return None, f"ora {x!r} nu se citește (formă ISO 8601 așteptată)"
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        return None, f"ora {x!r} nu are fus"
+    return dt.astimezone(timezone.utc), None
+
+
+def ordinea_pragurilor(ora_commit, ora_nota):
+    """„Pragurile înaintea primei note”: comparate ca timp, în UTC (E90-1, nu ca text).
+    Întoarce („în ordine” | „NU în ordine” | „de lămurit”, motiv)."""
+    a, ma = ora(ora_commit)
+    b, mb = ora(ora_nota)
+    if a is None or b is None:
+        return "de lămurit", "; ".join(m for m in (ma, mb) if m)
+    if a < b:
+        return "în ordine", f"{a.isoformat()} < {b.isoformat()} (UTC)"
+    return "NU în ordine", f"{a.isoformat()} ≥ {b.isoformat()} (UTC)"
 
 
 def aproape(a, b):
@@ -140,8 +169,13 @@ def socoteste(c):
                 semne.append(f"pragul `{k}`: Kronos {d(pk[k])} ≠ refăcut {v}")
         if "ora_commit" not in pk or "ora_prima_nota" not in pk:
             semne.append("lipsește ora commit-ului pragurilor sau ora primei note: ordinea „pragurile întâi” nu se poate verifica")
-        elif str(pk["ora_commit"]) >= str(pk["ora_prima_nota"]):
-            semne.append(f"pragurile ({pk['ora_commit']}) NU sunt înaintea primei note ({pk['ora_prima_nota']})")
+        else:
+            ordine, motiv = ordinea_pragurilor(pk["ora_commit"], pk["ora_prima_nota"])
+            out["ordinea_pragurilor"] = {"rezultat": ordine, "motiv": motiv}
+            if ordine == "NU în ordine":
+                semne.append(f"pragurile ({pk['ora_commit']}) NU sunt înaintea primei note ({pk['ora_prima_nota']}): {motiv}")
+            elif ordine == "de lămurit":
+                lamurit.append(f"ordinea „pragurile înaintea primei note” nu se judecă: {motiv} — scrieți orele cu fus (de ex. +02:00 sau Z)")
 
     # 2. N1 față de martor (linia nouă §4)
     v1 = valabil(N1, "N1", semne)
@@ -166,6 +200,9 @@ def socoteste(c):
     paza2 = paza_model(N2, "N2", semne)
     r = cmd2 / cmd1
     cl2 = clasa_cm(r, F_CRESTE, F_NU)
+    cl2_rot = clasa_cm(r6(r), F_CRESTE, F_NU)
+    if cl2 != cl2_rot:   # E90-2: r se afișează rotunjit, clasa se face pe r nerotunjit
+        lamurit.append(f"clasa N2: pe r nerotunjit {r} iese „{cl2}”, pe r afișat {r6(r)} iese „{cl2_rot}” (programul dă clasa pe r nerotunjit; care se aplică o spune Kronos)")
     ro2 = r6(paza2) <= PAZA_ROMANA
     prag_x2 = cmx1 * F_CMX
     x2 = cmx2 <= prag_x2
@@ -183,7 +220,7 @@ def socoteste(c):
     rost1, rost2 = out["N1"]["pe_de_rost"], pe_de_rost(N2, "N2", semne)
     rost_nou = None if (rost1 is None or rost2 is None) else bool(rost2 and not rost1)
     out["N2"] = {
-        "r": str(r6(r)), "cm1": cl2, "paza_romana": str(r6(paza2)), "paza_romana_tine": ro2,
+        "r": str(r6(r)), "r_nerotunjit": str(r), "cm1": cl2, "paza_romana": str(r6(paza2)), "paza_romana_tine": ro2,
         "paza_cmx_prag": str(r6(prag_x2)), "paza_cmx_tine": x2,
         "verdict": verdict(cl2, ro2, x2) if (v1 and v2) else "NEVALID (itemi < 150)",
         "toceste": bool(toc_nerot or rost_nou), "toceste_paza": toc_nerot, "toceste_pe_de_rost": rost_nou,

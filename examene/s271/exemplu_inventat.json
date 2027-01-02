@@ -2,7 +2,7 @@
  "_nota": "CIFRE INVENTATE, doar pentru proba programului. Nu sunt note ale niciunui model.",
  "martor_reuniune": {"cm_d": 1.400000, "cm_x": 1.000000, "itemi_d": 300, "itemi_x": 290},
  "praguri_kronos": {"creste": "1.358000", "nu_creste": "1.400000", "paza_cmx": "1.130000",
-                    "ora_commit": "2027-01-02 01:00", "ora_prima_nota": "2027-01-02 01:30"},
+                    "ora_commit": "2027-01-02T01:00:00+02:00", "ora_prima_nota": "2027-01-02T01:30:00+02:00"},
  "N1": {"cm_d": 1.300000, "cm_x": 1.100000, "itemi_d": 300, "itemi_x": 290,
         "paza_bpb_wiki": 1.000000, "paza_bpb_carti": 1.200000,
         "deoparte": {"bpc_vazut": 1.0, "bpc_deoparte": 1.2, "recita_vazut": 0.30, "recita_deoparte": 0.25}},

@@ -1,0 +1,44 @@
+{
+ "praguri_refacute": {
+  "creste": "1.332208",
+  "nu_creste": "1.373410",
+  "paza_cmx": "1.153441"
+ },
+ "ordinea_pragurilor": {
+  "rezultat": "în ordine",
+  "motiv": "2027-01-01T22:32:01+00:00 < 2027-01-01T22:33:54+00:00 (UTC)"
+ },
+ "N1": {
+  "cm1": "nu crește",
+  "paza_romana": "1.106292",
+  "paza_romana_tine": true,
+  "paza_cmx_tine": true,
+  "verdict": "NU CREȘTE",
+  "pe_de_rost": false
+ },
+ "N2": {
+  "r": "0.974119",
+  "r_nerotunjit": "0.9741189649604392055546584854",
+  "cm1": "parțial",
+  "paza_romana": "1.041753",
+  "paza_romana_tine": true,
+  "paza_cmx_prag": "0.971644",
+  "paza_cmx_tine": true,
+  "verdict": "PARȚIAL",
+  "toceste": false,
+  "toceste_paza": false,
+  "toceste_pe_de_rost": false,
+  "diferenta_paza_N2_minus_N1": "-0.064539",
+  "informativ_cmx_fata_de_prag_absolut": {
+   "prag": "1.153441",
+   "tine": true
+  }
+ },
+ "alegerea_chat": {
+  "citirea_la_litera": "N2",
+  "citirea_propusa_examene": "N2"
+ },
+ "nepotriviri": [],
+ "la_limita": [],
+ "de_lamurit": []
+}

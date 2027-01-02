@@ -1,0 +1,14 @@
+{
+ "_nota": "Cifrele raportului Kronos S271 (cyberspace docs/rapoarte/2027-01-02_0132_S271_note_N1_N2.md, commit d5897e3), copiate de mână; doar numere. ora_commit = commit-ul dd58f62 (git, cu fus). ora_prima_nota = începutul pasului 3 din raport (00:33:54, scris fără fus); fusul +02:00 e pus de examene: praguri.json «scris» 00:31:36 fără fus și commit-ul 00:32:01+02:00, cu 25 s între ele, arată că ceasul stației e ora României.",
+ "martor_reuniune": {"cm_d": "1.373410", "cm_x": "1.020744", "itemi_d": 311, "itemi_x": 298},
+ "praguri_kronos": {"creste": "1.332208", "nu_creste": "1.37341", "paza_cmx": "1.153441",
+                    "ora_commit": "2027-01-02T00:32:01+02:00", "ora_prima_nota": "2027-01-02T00:33:54+02:00"},
+ "N1": {"cm_d": "1.387232", "cm_x": "0.859862", "itemi_d": 311, "itemi_x": 298,
+        "paza_bpb_wiki": "0.966594", "paza_bpb_carti": "1.286444", "paza_media": "1.106292",
+        "deoparte": {"bpc_vazut": "1.274820", "bpc_deoparte": "1.551023", "diferenta": "0.276203",
+                     "recita_vazut": "0.0", "recita_deoparte": "0.0"}},
+ "N2": {"cm_d": "1.351329", "cm_x": "0.859111", "itemi_d": 311, "itemi_x": 298,
+        "paza_bpb_wiki": "0.887670", "paza_bpb_carti": "1.240456", "paza_media": "1.041753",
+        "deoparte": {"bpc_vazut": "1.482700", "bpc_deoparte": "1.506267", "diferenta": "0.023567",
+                     "recita_vazut": "0.0", "recita_deoparte": "0.0"}}
+}

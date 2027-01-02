@@ -34,7 +34,7 @@ class Teste(unittest.TestCase):
     def test_prag_diferit_si_ordine_gresita(self):
         c = copy.deepcopy(EX)
         c["praguri_kronos"]["creste"] = "1.358001"
-        c["praguri_kronos"]["ora_commit"] = "2027-01-02 02:00"
+        c["praguri_kronos"]["ora_commit"] = "2027-01-02T02:00:00+02:00"
         s = " | ".join(self.rez(c)["nepotriviri"])
         self.assertIn("creste", s)
         self.assertIn("NU sunt înaintea", s)
@@ -102,6 +102,43 @@ class Teste(unittest.TestCase):
         r = self.rez(c)
         self.assertEqual(r["N1"]["cm1"], "crește")     # egal cu pragul = crește (≤)
         self.assertTrue(r["la_limita"])
+
+    def test_ore_cu_fusuri_diferite_E90_1(self):
+        # 01:00 la +02:00 = 23:00 UTC, înaintea lui 23:30 UTC: în ordine (ca text ieșea invers)
+        c = copy.deepcopy(EX)
+        c["praguri_kronos"]["ora_commit"] = "2027-01-02T01:00:00+02:00"
+        c["praguri_kronos"]["ora_prima_nota"] = "2027-01-01T23:30:00Z"
+        r = self.rez(c)
+        self.assertEqual(r["ordinea_pragurilor"]["rezultat"], "în ordine")
+        self.assertEqual(r["nepotriviri"], [])
+        # invers: ca text „2027-01-01T23:45:00Z” < „2027-01-02T00:30:00+02:00”, dar 00:30 +02:00 = 22:30 UTC, înaintea pragurilor
+        c["praguri_kronos"]["ora_commit"] = "2027-01-01T23:45:00Z"
+        c["praguri_kronos"]["ora_prima_nota"] = "2027-01-02T00:30:00+02:00"
+        r = self.rez(c)
+        self.assertEqual(r["ordinea_pragurilor"]["rezultat"], "NU în ordine")
+        self.assertTrue(any("NU sunt înaintea" in x for x in r["nepotriviri"]))
+
+    def test_ora_fara_fus_de_lamurit_E90_1(self):
+        c = copy.deepcopy(EX)
+        c["praguri_kronos"]["ora_prima_nota"] = "2027-01-02 01:30"
+        r = self.rez(c)
+        self.assertEqual(r["ordinea_pragurilor"]["rezultat"], "de lămurit")
+        self.assertEqual(r["nepotriviri"], [])
+        self.assertTrue(any("nu are fus" in x for x in r["de_lamurit"]))
+        c["praguri_kronos"]["ora_prima_nota"] = "ieri seara"
+        r = self.rez(c)
+        self.assertEqual(r["ordinea_pragurilor"]["rezultat"], "de lămurit")
+        self.assertTrue(any("nu se citește" in x for x in r["de_lamurit"]))
+
+    def test_r_rotunjit_de_lamurit_E90_2(self):
+        # r = 1,2610005 / 1,30 = 0,97000038…: afișat 0.970000 („crește”), nerotunjit > 0,97 („parțial”)
+        c = copy.deepcopy(EX)
+        c["N2"]["cm_d"] = "1.2610005"
+        r = self.rez(c)
+        self.assertEqual(r["N2"]["r"], "0.970000")
+        self.assertEqual(r["N2"]["cm1"], "parțial")
+        self.assertTrue(any("clasa N2" in x for x in r["de_lamurit"]))
+        self.assertFalse(any("clasa N2" in x for x in self.rez()["de_lamurit"]))
 
     def test_linia_de_comanda(self):
         p = subprocess.run([sys.executable, "-I", os.path.join(AICI, "verifica_note.py"),
