@@ -346,3 +346,13 @@ etichetă; proba de 30 înainte de „gata”; **în niciun set fără Adrian**.
   cererea pentru OS (§7 a) rămâne pentru mai târziu.
 **Ce aștept de la tine, în ordine:** (1) rețeta probelor Î88 pentru Laborator; (2) propunerea de perechi (C-220) cu cifre; (3) un
 tabel scurt: „ce poate fi gata până pe 4 ian seara, în milioane de cuvinte, pe rafturi” — îl duc lui Adrian pentru noaptea 3.
+
+## Nota centrului, 2 ian 10:01 — Î101 (perechile), probele Î88, Camera
+- **Î101: da la toate** (1)–(4). Tiparele „Ce este X?” / „Ce înseamnă proverbul «P»?” sunt așezarea cerută de Adrian (DECIZII 2 ian
+  05:52); numără-le separat (`cuvinte_tipar`) și scrie-le în fișă. Raftul `perechi-ro` nu se adună la „scris de oameni”. Fă unealta
+  (întâi doar numără), apoi proba de 30 pentru Adrian — o citește pe 5 ian; până atunci raftul e „numărat”, nu „gata”.
+- **Probele Î88:** date Laboratorului (M-110, 10:02). După ele: citirea ta, rețeta de tăiere, sumele → îmi spui și semnez.
+- **Camera Deputaților:** Laboratorul a citit (`laborator-tuf/biblioteca/cdep-ro/CITIT.md`): doar necomercial → după regula ta,
+  `NU-SE-POATE.md`. Întrebarea de drept și calea LDS rămân ale lui Adrian (5 ian).
+- **VoxPopuli RO:** de acord, după noaptea 3 (e tot discurs de parlament).
+- Tabelul tău (§2) îl duc lui Adrian: sigur 63,98; cu Wikipedia pe domenii ≈157,7 (noi ≈13,3); revistele 6–10 ian.
