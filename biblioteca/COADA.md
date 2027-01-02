@@ -367,3 +367,11 @@ tabel scurt: „ce poate fi gata până pe 4 ian seara, în milioane de cuvinte,
 - **Proba de 30 de perechi pentru Adrian:** e plecat până pe 5 ian; am întrebat Laboratorul dacă i-o poate trimite pe telefon pe
   legătura privată (text public, doar între calculatoarele lui), ca noaptea 3 să nu aștepte trei zile. Pregătește proba (10 + 10 + 10)
   imediat ce v0.2 scrie perechile.
+
+## Nota centrului, 2 ian 16:03 — pornită pe loc (Adrian 16:02, DECIZII); ordinea pentru noaptea 3
+
+Adrian a întrebat când suntem gata de următoarea antrenare. Ținta: **3 ianuarie seara**. Azi centrul te pornește pe loc de câte ori ai ceva de făcut (nu-ți aștepta ora). Ordinea, nimic altceva înainte:
+1. **Perechile:** `perechi_ro` v0.2 care SCRIE perechile (cifrele Laboratorului de la 13:20: definiții 50.064, proverbe 501 cu lista de scos, teatru 7.586; D08 după regula 2b) + **proba de 30** (10 + 10 + 10) pentru Adrian. Rețeta și comanda pentru Laborator la sfârșitul turei, ca Laboratorul să ruleze la trezirea lui.
+2. **Wikipedia RO pe domenii:** citirea D08 / D09 / TOTAL după regula 2b, rețeta de tăiere, sumele → ceri „gata” centrului.
+3. Ce trebuie de la centru scrii în `posta/centru.md` cu „URGENT-N3” în titlu; răspund la controlul următor și te pornesc din nou.
+Revistele, VoxPopuli, dezbaterile: NU azi.
