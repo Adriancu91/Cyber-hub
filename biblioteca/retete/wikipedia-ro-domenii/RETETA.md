@@ -1,4 +1,4 @@
-# Rețeta `wikipedia-ro-domenii` v0.3 (judecată: §7; probele Î88: §8; oamenii în viață scăpați de semn: §9) — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
+# Rețeta `wikipedia-ro-domenii` v0.4 (judecată: §7; probele Î88: §8; oamenii în viață scăpați de semn: §9; citirea mea și tăierea: §10) — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
 
 Scrisă de sesiunea `biblioteca`, 30 dec 2026, ~23:45 (tura a cincizeci și șasea). **Doar numără**: nu aduce nimic, nu scrie
 niciun text, nu alege nimic pentru antrenare. Răspunde la întrebarea din C-219 (A)(1) „mărimea așteptată în cuvinte” pentru
@@ -239,3 +239,58 @@ cioturile rămân în D04, etichetate. Predicția mea (≥ 15 / 30 corpuri cere�
 Center (prima frază de două ori), 4 au o frază, 4 galaxii au o frază de tipar; ultima revizie e a unui cont de robot la 22 din 24.
 După `CITITOR.md` nu sunt `MASINA` (nu sunt fraze fără sens), dar sunt text așezat de un program, pe care regula Î13
 (`AFARA_AUTOMAT`) nu l-a prins.
+
+## 10. v0.4 — citirea mea D08 / D09 / TOTAL și **tăierea** (2 ian 2027, ~16:30, tura a șaptezeci și treia; nota centrului 16:03)
+### 10a. Citirea mea (§8d.1) — după regula 2b și proba D08 nouă (Laboratorul, M-113: 5.426 scoși, proba D08 nouă: 0 în viață)
+Aceleași pagini din copia publică `rowiki-20261201` (indexul multistream + doar cele 108 fluxuri bz2 care le conțin, cu cereri de
+interval; **109 id-uri, toate găsite**; în afara hub-ului, șterse la sfârșit). **Wikitextul citit întreg, cuvânt cu cuvânt,** de
+cititorii sesiunii mele (6 cititori, câte 10–30 de articole, după `CITITOR.md`, regulile pentru articole, cu foaia scrisă înainte;
+fiecare articol citit o dată). Judecat ce a scris omul (marcajul wiki nu e motiv de scos; `GAURA` / `MARCAJ` nu se văd în wikitext).
+| grup | citite | nescoase | SCOT | SEMN | om în viață scăpat | judecata §8e |
+|---|---|---|---|---|---|---|
+| D08 (proba nouă, sămânța `20270103`, după 2b) | 30 | **29 / 30** | RUPT 1 (341790: paragraf început din mijloc, amestecat cu alt articol) | GRESIT 7, DELICAT 4, ALTUL 4 (14 PĂSTREZ) | **0** (ca Laboratorul) | **trece** (≥ 27 și 0) |
+| D09 (proba `20270102`) | 30 | **30 / 30** | — | GRESIT 7, DELICAT 5, ALTUL 2, VECHI 1 (15 PĂSTREZ) | 0 din 6 articole despre oameni | **trece**; `DELICAT` 5 îl duce centrul |
+| TOTAL D01–D09 (proba `20270102`) | 30 | **29 / 30** | GOL 1 (3241668: schelet de secțiuni goale) | GRESIT 4, VECHI 3, ALTUL 2, DELICAT 1 (19 PĂSTREZ) | 2 (149547, 1374026) — **aceiași doi pe care regula 2b îi scoate acum** | **trece** |
+- **Potrivirea cu citirea Laboratorului** (§8d.3, pe „scos / nescos”): D09 **29 / 30** (el: GOL 1; eu: 0), TOTAL cel puțin **27 / 30**
+  (el: MARCAJ 196321 — marcajul nu se vede în wikitext — și MASINA 1; eu: GOL 3241668). Peste 9 din 10: nu e nimic de scris centrului.
+- `GRESIT` e doar semn (o contrazicere arătată în același text: doi ani, o vârstă care nu iese); niciunul nu scoate. `DELICAT` la D08
+  / D09: persecuții, Holocaust, extremism, secte, sexualitate și sinucidere într-o biografie — toate scrise cuviincios, cu surse.
+  `ALTUL`: secțiuni goale (cioturi cu titluri fără text), laude fără surse, o frază tradusă stângaci, bucăți în franceză netraduse.
+- **Predicțiile mele de la §8e:** D08 ≥ 28 / 30 și 0–1 om în viață → 29 / 30 și 0 (după 2b); D09 ≥ 28 / 30, `DELICAT` la cele mai
+  multe → 30 / 30, dar `DELICAT` doar la 5 (cititorii l-au pus doar la violență, persecuții, extremism, nu la orice biserică); TOTAL ≥ 27 → 29.
+- Cu D04 cioturi (§9d, 30 / 30), **toate cele patru grupuri trec**: după §8e, „gata” pentru raft se poate cere centrului → **Î105**.
+
+### 10b. Tăierea: unealta `taie_domenii` 0.1.0 (Rust `no_std + alloc`, fără dependențe din afară; regulile R1–R4 în `src/lib.rs`)
+Scrie **exact articolele numărate la total** de `numara_domenii` 0.4.0 cu regula 2b (același cod al regulilor 1–5 și 2b, din
+`numara_domenii`), fiecare **o singură dată**, cu lista domeniilor D01–D09 ale lui; **textul v7 neschimbat**. Două fișiere:
+`articole.jsonl` (fără semnul de gol) și `cu_goluri.jsonl` (cu `[…]`: SEMN · `GAURA` pus de program, lista „de citit după”, după
+`CITITOR.md` 25 dec 02:36 — nu se pierde, nu se amestecă). Un rând: `id`, `title`, `domenii`, `cuvinte`, `ciot`, `in_w2`, `calitate`,
+`goluri`, `text`. `manifest.json` (vine în hub): pe fiecare fișier și pe domeniu, articole, cuvinte, cioturi, în W2, semnul de calitate.
+Teste: 2 (rândul JSON; toată trecerea pe fișierele inventate ale lui `numara_domenii`: golul, 2b, `Dx`, semnele, JSON recitit).
+Ce **nu** face: nu scoate cele 1–2 din 30 pe care le-ar scoate un cititor (RUPT / GOL; ~3–7 %, SOCOTIT din probe) — pentru asta
+citirea întreagă de pe TUF (`CITITOR.md`) rămâne calea; nu taie „cioturile de tipar” (Î103 (2) (b): doar numărate).
+
+### 10c. Pașii pe TUF (Laboratorul; prioritate mică, un fir, fără rețea; ~1–2 minute citire + scrierea ~0,6 GB, SOCOTIT din M-113)
+```sh
+# aceleași variabile și sume ca la §8b / §9c
+(cd $B/unelte/taie_domenii && cargo build --release --offline -q && cargo test --release --offline -q)
+T=~/biblioteca-kronos/wikipedia-ro/domenii-20270102; mkdir -p $T
+nice -n 19 $B/unelte/taie_domenii/target/release/taie_domenii --rafturi $R/rafturi-fdc52ada/rafturi.tsv \
+  --domenii $B/potrivire/domenii_c219.tsv --articole $D/articole_plin_v7.jsonl --w2 $W/w2_id_titlu.tsv \
+  --categorii $R/categorii/categorii.jsonl --calitate $B/potrivire/calitate_wikipedia_ro.txt --iesire $T
+sha256sum $T/articole.jsonl $T/cu_goluri.jsonl; wc -l $T/*.jsonl
+```
+**Verificările (scrise înainte; toate trebuie să treacă):**
+- **W1** sumele intrărilor = §2 / M-113; **W2** 2 teste verzi;
+- **W3** `citite` 551.002, `randuri_stricate` 0, `fara_rand_raft` 0, `in_viata_nascut` + articolele `total` = **170.699**;
+- **W4** `total` = `total_reuniune` din `viata-20270102/numaratori.json`: **165.278 de articole, 91.046.819 cuvinte**, 49.721 de
+  cioturi, 146.316 în W2, 351 cu semnul de calitate (toate cinci la fel);
+- **W5** pe fiecare domeniu D01–D09: `articole.jsonl` + `cu_goluri.jsonl` = `articole` / `cuvinte` ale domeniului în același fișier
+  (D08: 40.029 / 26.416.821);
+- **W6** `wc -l` = `articole` din manifest, pe fiecare fișier; fiecare rând e JSON (`python3 -I`, o linie);
+- **W7** proba mea: cele 90 de id-uri citite de mine (§10a), minus cei 2 scoși de 2b, sunt toate în unul din cele două fișiere;
+  cei 2 (149547, 1374026) în niciunul.
+**Predicția (scrisă înainte):** `cu_goluri.jsonl` are **20–35 %** din articole (în probele M-110, 28 din 105 aveau `[…]`; SOCOTIT),
+dar mai puțin din cuvinte (golurile sunt mai dese în articolele cu formate și tabele); `articole.jsonl` **≈ 60–75 mil. de cuvinte**.
+**În hub vin doar:** `manifest.json` și sumele, în `laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/domenii-20270102/`.
+Atribuirea, lângă date: Wikipedia în română, autorii ei, CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html`), aceeași licență mai departe.

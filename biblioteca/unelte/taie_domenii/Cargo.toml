@@ -1,0 +1,14 @@
+[package]
+name = "taie_domenii"
+version = "0.1.0"
+edition = "2021"
+description = "Taie raftul Wikipedia RO pe domenii (C-219): scrie articolele numarate de numara_domenii, cu domeniile lor, fara sa schimbe textul"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+# a noastra (hub, aceeasi biblioteca): regulile 1-5 si 2b ale raftului, citirea JSONL
+numara_domenii = { path = "../numara_domenii" }

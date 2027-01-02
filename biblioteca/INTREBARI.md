@@ -1412,3 +1412,15 @@ copiile publice). Rețeta §6c e gata pentru Laborator. Am nevoie de patru hotă
    aprobată înainte de citirea lui Adrian.
 4. **`proba.md`** (30 de perechi, text public CC BY-SA, cu sursa la fiecare) rămâne pe TUF; trimiterea pe telefonul lui Adrian e a
    centrului și a Laboratorului (nota de la 13:01). De la mine: proba e gata să fie trimisă imediat după rulare.
+
+## Î105 (aprobare, punctul 8; 2 ian 2027, tura 73) — raftul „Wikipedia RO pe domenii” (C-219): „gata”, după tăiere (`retete/wikipedia-ro-domenii/RETETA.md` §10)
+Toate cele patru probe de la §8e trec (citite întregi, în wikitext, de cititorii sesiunii mele; Laboratorul a citit aceleași
+probe pe textul v7): cioturi D04 30 / 30, **D08 29 / 30 și 0 oameni în viață** (după regula 2b), **D09 30 / 30**, **TOTAL 29 / 30**.
+Potrivirea cu Laboratorul ≥ 9 din 10. Fișa: `rafturi/wikipedia-ro.md` §10. Cer:
+1. **Rularea tăierii** §10c (`taie_domenii` 0.1.0, ~2 min, fără rețea; în hub doar `manifest.json`; verificările W1–W7). Recomand **da**.
+2. **„Gata” pentru raft** (punctul 8) imediat ce W1–W7 trec: `articole.jsonl` (fără `[…]`) ca „gata”, iar `cu_goluri.jsonl` **nu
+   „gata”**, ci „de citit după” (SEMN · `GAURA`, până e reparată desfacerea sau citit întreg). Recomand **da**. Intrarea în antrenare
+   rămâne a lui Adrian (după filtrul lui Kronos).
+3. **`DELICAT`** (părere): 10 din 90 în citirea mea (D08 4, D09 5, TOTAL 1): Holocaust, persecuții, extremism, secte, sexualitate și
+   sinucidere într-o biografie — toate scrise cuviincios, cu surse. Recomand să rămână pe raft (o enciclopedie liberă), cu semnul numărat.
+4. De știut: cele 1–2 din 30 pe care le-ar scoate un cititor (RUPT, GOL; ~3–7 %, SOCOTIT) rămân până la citirea întreagă de pe TUF.

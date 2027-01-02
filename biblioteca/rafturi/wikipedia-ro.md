@@ -165,3 +165,17 @@ nu e grabă. **Recomand (a) acum.**
   articolele care au raftul `AFARA-automat` în coloana a treia**. Am cerut prin centru (`stare/biblioteca.md`, PREDARE).
 - **Proba oficială a potrivirii** (`potrivire/test/ruleaza.sh`, 12 articole inventate) **trece** cu fișierul nou: același
   rezultat ca cu cel vechi. `asteptat.tsv` l-am adus la forma nouă a programului (coloana „semne”, 24 dec 18:24).
+
+## 10. Raftul „Wikipedia RO pe domenii” (C-219) — fișa de verificare (2 ian 2027, tura a șaptezeci și treia)
+- **Sursa și licența:** `rowiki-20261201`, desfacerea plină v7 (`articole_plin_v7.jsonl`, pe TUF); CC BY-SA 4.0 + GFDL
+  (`https://dumps.wikimedia.org/legal.html`, citită la §1); autorii: cei ai Wikipediei în română; aceeași licență mai departe.
+- **Regulile de curățare și alegere** (prin program, aceleași la fiecare rulare): regulile 1–5 și 2b ale lui `numara_domenii` 0.4.0
+  (afară: făcute de program 71.548, oameni în viață 29.784 = 24.358 cu semn + 5.426 prin 2b, sub 300 de caractere 143.418, fără
+  domeniu 84.106, doar `Dx` 56.868 — MĂSURAT, M-113); tăierea `taie_domenii` 0.1.0 (R1–R4): textele cu `[…]` deoparte, în
+  `cu_goluri.jsonl`. Nimic rescris; nicio îndreptare de mână pe raft (cititorii Laboratorului au 64 de îndreptări, 0,13 %, doar în jurnalul de pe TUF).
+- **Rămân (MĂSURAT, M-113):** 165.278 de articole, 91.046.819 cuvinte (12.964.517 noi față de W2), pe D01–D09.
+- **Probele citite (4 × 30, după §8e, scrise înainte):** cioturi D04 30 / 30 nescoase; D08 (după 2b) 29 / 30 și 0 oameni în viață;
+  D09 30 / 30; TOTAL 29 / 30 (+ 2 oameni în viață, scoși acum de 2b). Pe coduri: SCOT — RUPT 1, GOL 1; SEMN — GRESIT 18, DELICAT 10,
+  ALTUL 8, VECHI 4, GAURA 4 (D04); 0 `MASINA`, 0 `LIMBA`, 0 `URAT`, 0 `OAMENI` în citirea mea (Laboratorul: MASINA 1, MARCAJ 2, GOL 2 din 105).
+  Potrivirea cu Laboratorul pe „scos / nescos”: ≥ 27 / 30 la fiecare grup. **Peste 9 din 10 curate (nescoase) la toate grupurile.**
+- **Starea:** „numărat” + „tăiat” după rularea §10c a rețetei (`retete/wikipedia-ro-domenii/RETETA.md`); **„gata” cerut centrului (Î105)**.
