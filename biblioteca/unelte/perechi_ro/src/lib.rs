@@ -426,3 +426,226 @@ pub fn alege_proba(saminta: &str, ids: &[String], n: usize) -> Vec<usize> {
     r.sort();
     r.into_iter().take(n).map(|x| x.1).collect()
 }
+
+// ——— întrebări reale din rubricile de întrebări (0.3.0; nota centrului 2 ian 17:35) ———
+//
+// Intrarea: `perechi.jsonl` + `fire.jsonl` ale uneltei `discutii` (`pachet_kronos`, `DISCUTII.md`): întrebarea = mesajul care
+// deschide firul, răspunsul = **primul răspuns al altui om**; semnăturile, datele și numele de utilizatori sunt deja scoase de
+// `discutii --anonim` (numele înlocuite cu un cuvânt neutru sau scoase, `ANONIM.md`). Aici textul **nu se schimbă deloc**; doar
+// se alege, după regulile F1–F13, scrise înainte de probă (2 ian 17:48), în ordinea în care se aplică (primul motiv câștigă):
+// - F1 `FARA_AN`: firul n-are an; F2 `DUPA_2022`: anul > 2022 (tăietura 31 dec 2022);
+// - F3 `NUME`: rămâne un semn de nume (`[NUME]`, `[utilizator]`) — numele nu se lasă, nici înlocuite pe jumătate;
+// - F4 `DATE`: o adresă de e-mail sau un șir de ≥ 9 cifre (cu spații, puncte, cratime între ele) care nu e după „ISBN”,
+//   „=” sau „/” (legăturile `oldid=`, adresele) — ca la discuțiile articolelor, regula 4;
+// - F5 `LIMBA`: întrebarea sau răspunsul nu sunt în română (`e_romana`);
+// - F6 `FARA_SEMN`: întrebarea n-are „?” (rubrica e de întrebări);
+// - F7 `SCURT`: întrebarea sub 5 cuvinte sau răspunsul sub 20; F8 `LUNG`: răspunsul peste 400 de cuvinte;
+// - F9 `TRIMITERE`: răspunsul are sub 40 de cuvinte și doar trimite în altă parte („vezi”, „mai sus”, „aici”, „link” …);
+// - F10 `LIPIT`: în răspuns, după un rând nou, începe altă cerere („salut”, „bună ziua”, „vă rog”, „am nevoie” …) — semnul
+//   că o întrebare nesemnată a altcuiva s-a lipit de răspuns;
+// - F11 `INTERN`: întrebarea sau titlul firului e despre Wikipedia (editare, articole, formate, categorii …) — are raftul lui (Î23);
+// - F12 `CEARTA`: o vorbă de ocară în întrebare sau în răspuns; F13 `DUBLU`: aceeași întrebare (la octet) a mai dat o pereche.
+// **0.3.1 (după proba mea 1, 22 / 30; scrise 17:50, înainte de proba 2):** F10 prinde și cererea lipită în același rând
+// (`CERERI_IN`: „m-ar interesa”, „vreau să știu” …); F11 prinde și trimiterile la paginile Wikipediei (`Wikipedia:`, `Fișier:`,
+// `Format:`, `{{`) în întrebare sau în răspuns; **F14 `RESTURI`**: resturi lipite de butoanele paginii de editare („Salt la:
+// Navigare”, „Text cursiv”, „Text aldin”, „Titlu legătură”, „()” la capătul răspunsului); **F15 `PIRATERIE`**: trimiteri la
+// site-uri de piraterie („piratebay”, „torrent”). Și **G1**: în perechea scrisă, întrebarea = titlul firului, un rând nou, apoi
+// mesajul (ambele scrise de om, neschimbate; titlul lipsește dacă mesajul începe deja cu el) — multe întrebări se sprijină pe
+// titlu („Care ar fi cea mai bună?”); cuvintele titlului se numără la `cuvinte_titlu`.
+// **0.3.2 (după proba mea 2, 21 / 30; scrise 17:52, înainte de proba 3):** F11 și pentru `Discuție:` (paginile de discuții ale
+// articolelor); F14 și pentru gaura desfacerii `[…]`, resturile de dată de semnătură („ora României”) și urma înlocuirii numelui
+// în adresare („Dragă interlocutorul”).
+// **D (semn, nu scoatere):** `delicat` = întrebarea sau răspunsul ating religia, politica, etniile, boala / medicamentele,
+// violența (cuvintele din `DELICAT`); perechea rămâne pe raft cu semnul, numărată separat (punctul 3; hotărăște Adrian).
+
+/// Motivul pentru care un fir nu dă o pereche (F1–F13).
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+pub enum MotivFir { FaraAn, Dupa2022, Nume, Date, Limba, FaraSemn, Scurt, Lung, Trimitere, Lipit, Intern, Cearta, Dublu, Resturi, Piraterie }
+impl MotivFir {
+    pub const TOATE: [MotivFir; 15] = [MotivFir::FaraAn, MotivFir::Dupa2022, MotivFir::Nume, MotivFir::Date, MotivFir::Limba, MotivFir::FaraSemn,
+        MotivFir::Scurt, MotivFir::Lung, MotivFir::Trimitere, MotivFir::Lipit, MotivFir::Intern, MotivFir::Cearta, MotivFir::Dublu, MotivFir::Resturi, MotivFir::Piraterie];
+    pub fn nume(self) -> &'static str {
+        match self {
+            MotivFir::FaraAn => "FARA_AN", MotivFir::Dupa2022 => "DUPA_2022", MotivFir::Nume => "NUME", MotivFir::Date => "DATE",
+            MotivFir::Limba => "LIMBA", MotivFir::FaraSemn => "FARA_SEMN", MotivFir::Scurt => "SCURT", MotivFir::Lung => "LUNG",
+            MotivFir::Trimitere => "TRIMITERE", MotivFir::Lipit => "LIPIT", MotivFir::Intern => "INTERN", MotivFir::Cearta => "CEARTA",
+            MotivFir::Dublu => "DUBLU", MotivFir::Resturi => "RESTURI", MotivFir::Piraterie => "PIRATERIE",
+        }
+    }
+    pub fn index(self) -> usize { MotivFir::TOATE.iter().position(|m| *m == self).unwrap_or(0) }
+}
+
+/// Cuvinte des folosite în română (F5), fără diacritice și cu ele.
+pub const RO_DES: &[&str] = &["și", "şi", "si", "în", "în", "in", "de", "la", "cu", "pe", "nu", "este", "sunt", "că", "ca", "care", "un", "o", "al", "ale",
+    "din", "pentru", "mai", "se", "ce", "sau", "dar", "fi", "are", "am", "cum", "unde", "când", "cand", "această", "acest", "despre", "după", "dupa",
+    "cine", "cât", "cat", "câți", "câte", "ar", "au", "să", "sa", "îmi", "imi", "mi", "ne", "vă", "pot", "poate", "există", "exista", "tot", "foarte"];
+/// Cuvinte des folosite în engleză (F5).
+pub const EN_DES: &[&str] = &["the", "and", "of", "to", "is", "are", "that", "it", "for", "you", "with", "this", "was", "what", "which", "have", "be", "on", "from", "can"];
+/// F9: vorbele unei simple trimiteri.
+pub const TRIMITERI: &[&str] = &["vezi", "vedeți", "vedeti", "mai sus", "aici", "link", "uită-te", "uita-te", "uitați-vă", "pagina asta", "acest articol", "articolul"];
+/// F10: începuturile unei cereri noi lipite de răspuns (primul rând al unui paragraf, fără deosebire de litere mari / mici).
+pub const CERERI: &[&str] = &["salut", "bună ziua", "buna ziua", "bună seara", "buna seara", "vă rog", "va rog", "am nevoie", "ajutați-mă", "ajutati-ma", "cine mă poate", "cine ma poate"];
+/// F10 (0.3.1): cereri noi lipite în același rând.
+pub const CERERI_IN: &[&str] = &["m-ar interesa", "m-ar interesat", "vreau să știu", "vreau sa stiu", "aș vrea să știu", "as vrea sa stiu", "am și eu o întrebare", "am si eu o intrebare"];
+/// F11 (0.3.1): trimiterile la paginile Wikipediei.
+pub const INTERN_PAGINI: &[&str] = &["Wikipedia:", "Fișier:", "Fişier:", "Format:", "Categorie:", "Discuție:", "Discuţie:", "Discuție Wikipedia:", "{{"];
+/// F14: resturile butoanelor paginii de editare.
+pub const RESTURI: &[&str] = &["[…]", "ora României", "ora Romaniei", "Dragă interlocutorul", "Stimate interlocutorul", "Salt la: Navigare", "Salt la: navigare", "Text cursiv", "Text aldin", "Titlu legătură", "Titlu legatura", "Legătură internă", "Titlul legăturii"];
+/// F15: trimiteri la piraterie.
+pub const PIRATERIE: &[&str] = &["piratebay", "torrent", "filelist", "warez"];
+/// F11: vorbele despre Wikipedia însăși.
+/// (În listele F11, F12 și D: o vorbă cu `*` la capăt e început de cuvânt, una cu spațiu e un grup căutat în text, restul
+/// sunt cuvinte întregi; toate cu litere mici.)
+pub const INTERN: &[&str] = &["wiki*", "articol*", "format", "formatul", "formate", "formatele", "formatare*", "șablon*", "şablon*", "sablon*", "categori*",
+    "edit*", "redact*", "administrator*", "pagina de discuție", "pagina de discuţie", "ștergere*", "ştergere*", "șters", "redirecț*", "redirecţ*"];
+/// F12: vorbe de ocară.
+pub const OCARA: &[&str] = &["prost*", "proast*", "idiot*", "tâmpit*", "tampit*", "cretin*", "imbecil*", "dobitoc*", "nesimțit*", "nesimtit*", "bou", "boule",
+    "handicapat*", "troll*", "trol", "jegos*", "mizerabil*"];
+/// Semnul `delicat`: religie, politică, etnii, boală și medicamente, violență.
+pub const DELICAT: &[&str] = &["dumnezeu*", "biseric*", "preot*", "religi*", "credinț*", "credinţ*", "ortodox*", "catolic*", "islam*", "musulman*", "evrei*", "evreu*",
+    "țigan*", "ţigan*", "tigan*", "rrom*", "romi", "romii", "maghiar*", "etnic*", "rasă", "rasa", "rase", "rasis*", "politic*", "partid*", "alegeri*", "guvern*", "comunis*",
+    "fascis*", "legionar*", "boal*", "medicament*", "tratament*", "doză", "doza", "doze", "cancer*", "sinucid*", "crim*", "omor*", "ucis*", "ucide*", "războ*", "razbo*",
+    "armă", "arma", "arme", "armele", "bomb*", "sex*", "drog*"];
+
+fn mic(s: &str) -> String { s.to_lowercase() }
+
+/// Potrivirea listelor F11, F12, D (vezi nota de la `INTERN`).
+pub fn are_din_lista(text: &str, lista: &[&str]) -> bool {
+    let tm = mic(text);
+    let v = vorbe(text);
+    lista.iter().any(|w| {
+        if w.contains(' ') { tm.contains(w) }
+        else if let Some(p) = w.strip_suffix('*') { v.iter().any(|x| x.starts_with(p)) }
+        else { v.iter().any(|x| x == w) }
+    })
+}
+
+/// Cuvintele textului, mici, fără semnele de la capete.
+fn vorbe(s: &str) -> Vec<String> {
+    s.split_whitespace().map(|w| mic(w.trim_matches(|c: char| !c.is_alphanumeric() && c != '-'))).filter(|w| !w.is_empty()).collect()
+}
+
+/// F9: cuvânt întreg sau grup de cuvinte în text (pentru vorbele scurte, ca „aici”).
+fn are_vorba(v: &[String], text_mic: &str, lista: &[&str]) -> bool {
+    lista.iter().any(|w| if w.contains(' ') || w.contains('-') { text_mic.contains(w) } else { v.iter().any(|x| x == w) })
+}
+
+/// F5: textul e în română = cel puțin 2 cuvinte din `RO_DES`, de cel puțin două ori mai multe decât din `EN_DES`
+/// (la un text de sub 8 cuvinte ajunge niciun cuvânt din `EN_DES` și un cuvânt din `RO_DES` sau o literă ă â î ș ț ş ţ).
+pub fn e_romana(text: &str) -> bool {
+    let v = vorbe(text);
+    let ro = v.iter().filter(|w| RO_DES.contains(&w.as_str())).count();
+    let en = v.iter().filter(|w| EN_DES.contains(&w.as_str())).count();
+    if v.len() < 8 { return en == 0 && (ro >= 1 || text.chars().any(|c| "ăâîșțşţĂÂÎȘȚŞŢ".contains(c))); }
+    ro >= 2 && ro >= 2 * en
+}
+
+/// F4: (a) e-mail (`ceva@ceva.ceva`); (b) o adresă IP (`n.n.n.n`, câte 1–3 cifre); (c) un număr de telefon: 9–12 cifre la rând, cu
+/// spații, puncte sau cratime între grupuri, care nu vine după o literă, „_”, „=”, „/” sau „ISBN” (adrese, legături, coduri) și nu
+/// e scris ca un număr mare (după fiecare punct câte 3 cifre: „6.000-10.000”; un telefon scris cu puncte trece, mai rar).
+pub fn are_date(text: &str) -> bool {
+    let b: Vec<char> = text.chars().collect();
+    for (i, c) in b.iter().enumerate() {
+        if *c == '@' && i > 0 && b[i - 1].is_alphanumeric() {
+            let rest: String = b[i + 1..].iter().take_while(|x| x.is_alphanumeric() || **x == '.' || **x == '-').collect();
+            if rest.contains('.') && !rest.ends_with('.') { return true; }
+        }
+    }
+    let mut i = 0;
+    while i < b.len() {
+        if b[i].is_ascii_digit() && (i == 0 || !b[i - 1].is_ascii_digit()) {
+            let start = i;
+            let mut grupuri: Vec<(u32, char)> = Vec::new(); // (cifre, separatorul dinainte)
+            let mut sep = ' ';
+            let mut n = 0u32;
+            let mut j = i;
+            while j < b.len() {
+                if b[j].is_ascii_digit() { n += 1; j += 1; continue; }
+                if (b[j] == ' ' || b[j] == '.' || b[j] == '-') && j + 1 < b.len() && b[j + 1].is_ascii_digit() {
+                    grupuri.push((n, sep)); sep = b[j]; n = 0; j += 1; continue;
+                }
+                break;
+            }
+            grupuri.push((n, sep));
+            let cifre: u32 = grupuri.iter().map(|g| g.0).sum();
+            let ip = grupuri.len() == 4 && grupuri.iter().skip(1).all(|g| g.1 == '.') && grupuri.iter().all(|g| g.0 >= 1 && g.0 <= 3);
+            if ip { return true; }
+            let inainte: String = b[start.saturating_sub(8)..start].iter().collect::<String>().to_uppercase();
+            let lipit = start > 0 && (b[start - 1].is_alphabetic() || b[start - 1] == '_' || b[start - 1] == '=' || b[start - 1] == '/');
+            let mie = grupuri.iter().skip(1).any(|g| g.1 == '.') && grupuri.iter().skip(1).filter(|g| g.1 == '.').all(|g| g.0 == 3);
+            if (9..=12).contains(&cifre) && !lipit && !mie && !inainte.contains("ISBN") { return true; }
+            i = j.max(i + 1);
+        } else { i += 1; }
+    }
+    false
+}
+
+/// F10: un paragraf de după primul rând al răspunsului începe cu o cerere nouă.
+pub fn are_cerere_lipita(raspuns: &str) -> bool {
+    raspuns.lines().skip(1).any(|l| { let l = mic(l.trim()); CERERI.iter().any(|c| l.starts_with(c)) })
+}
+
+/// F1–F13 pe un fir: `Ok(delicat)` dacă dă pereche. `vazute` = întrebările care au dat deja pereche (F13).
+pub fn pereche_fir(an: Option<u32>, subiect: &str, intrebare: &str, raspuns: &str, vazute: &mut Vec<String>) -> Result<bool, MotivFir> {
+    let Some(an) = an else { return Err(MotivFir::FaraAn) };
+    if an > 2022 { return Err(MotivFir::Dupa2022); }
+    for t in [intrebare, raspuns] { if t.contains("[NUME]") || t.contains("[utilizator]") { return Err(MotivFir::Nume); } }
+    if are_date(intrebare) || are_date(raspuns) { return Err(MotivFir::Date); }
+    if !e_romana(intrebare) || !e_romana(raspuns) { return Err(MotivFir::Limba); }
+    if !intrebare.contains('?') { return Err(MotivFir::FaraSemn); }
+    let (cq, cr) = (cuvinte(intrebare), cuvinte(raspuns));
+    if cq < 5 || cr < 20 { return Err(MotivFir::Scurt); }
+    if cr > 400 { return Err(MotivFir::Lung); }
+    if cr < 40 && are_vorba(&vorbe(raspuns), &mic(raspuns), TRIMITERI) { return Err(MotivFir::Trimitere); }
+    if are_cerere_lipita(raspuns) || are_din_lista(raspuns, CERERI_IN) { return Err(MotivFir::Lipit); }
+    let mut qs = String::from(intrebare); qs.push('\n'); qs.push_str(subiect);
+    if are_din_lista(&qs, INTERN) || INTERN_PAGINI.iter().any(|w| intrebare.contains(w) || raspuns.contains(w)) { return Err(MotivFir::Intern); }
+    let mut tot = String::from(intrebare); tot.push('\n'); tot.push_str(raspuns);
+    if are_din_lista(&tot, OCARA) { return Err(MotivFir::Cearta); }
+    if vazute.iter().any(|v| v == intrebare) { return Err(MotivFir::Dublu); }
+    if RESTURI.iter().any(|w| intrebare.contains(w) || raspuns.contains(w)) || raspuns.trim_end().ends_with("()") { return Err(MotivFir::Resturi); }
+    if are_din_lista(&tot, PIRATERIE) || mic(&tot).contains("piratebay") { return Err(MotivFir::Piraterie); }
+    vazute.push(String::from(intrebare));
+    Ok(are_din_lista(&tot, DELICAT))
+}
+
+/// G1: întrebarea scrisă = titlul firului + `\n` + mesajul; doar mesajul dacă titlul e gol sau mesajul începe cu el.
+/// Întoarce și câte cuvinte are titlul adăugat.
+pub fn intrebare_cu_titlu(subiect: &str, intrebare: &str) -> (String, u64) {
+    let t = subiect.trim();
+    if t.is_empty() || intrebare.trim_start().starts_with(t) { return (String::from(intrebare), 0); }
+    let mut s = String::from(t); s.push('\n'); s.push_str(intrebare);
+    (s, cuvinte(t))
+}
+
+/// S1: id-ul unei perechi dintr-un fir (`f:<id pagină>#<nr secțiune>`, ca în `fire.jsonl`).
+pub fn id_fir(fir: &str) -> String { let mut s = String::from("f:"); s.push_str(fir); s }
+
+// ——— definițiile alese (0.3.0; nota 17:35 punctul 3) ———
+// Doar cu `--definitii-domenii`: **A1** articolul are cel puțin un domeniu din listă (prefixul `Dnn`); **A2** nu e ciot (sub
+// `numara_domenii::CIOT_CUVINTE` cuvinte); **A3** titlul n-are cifre (asteroizii „12345 Nume”, obiectele NGC / IC, anii);
+// **A4** nicio categorie nu conține un cuvânt din `CATEGORII_AFARA` (asteroizi, galaxii, stele, firme …); **A5** întrebarea doar
+// pentru titluri scurte: titlul fără paranteză are cel mult 4 cuvinte.
+pub const CATEGORII_AFARA: &[&str] = &["asteroiz", "asteroid", "galaxi", "ngc", "obiecte ic", "nebuloas", "roiuri", "stele", "exoplanet", "constelați",
+    "companii", "firme", "întreprinderi", "intreprinderi", "mărci", "branduri", "bănci", "societăți comerciale", "produse"];
+
+/// Motivul de alegere al unei definiții (A1–A5).
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+pub enum MotivAles { AltDomeniu, Ciot, TitluCifre, Categorie, TitluLung }
+impl MotivAles {
+    pub const TOATE: [MotivAles; 5] = [MotivAles::AltDomeniu, MotivAles::Ciot, MotivAles::TitluCifre, MotivAles::Categorie, MotivAles::TitluLung];
+    pub fn nume(self) -> &'static str {
+        match self { MotivAles::AltDomeniu => "ALT_DOMENIU", MotivAles::Ciot => "CIOT", MotivAles::TitluCifre => "TITLU_CIFRE", MotivAles::Categorie => "CATEGORIE", MotivAles::TitluLung => "TITLU_LUNG" }
+    }
+    pub fn index(self) -> usize { MotivAles::TOATE.iter().position(|m| *m == self).unwrap_or(0) }
+}
+
+/// A1–A5 (`domenii` = numele domeniilor articolului, ca „D04-…”; `cerute` = prefixele „D04”).
+pub fn definitie_aleasa(titlu: &str, cuvinte_articol: u64, domenii: &[String], cerute: &[String], categorii: &[String]) -> Result<(), MotivAles> {
+    if !domenii.iter().any(|d| cerute.iter().any(|c| d.starts_with(c.as_str()))) { return Err(MotivAles::AltDomeniu); }
+    if cuvinte_articol < numara_domenii::CIOT_CUVINTE { return Err(MotivAles::Ciot); }
+    if titlu.chars().any(|c| c.is_ascii_digit()) { return Err(MotivAles::TitluCifre); }
+    if categorii.iter().any(|c| { let c = mic(c); CATEGORII_AFARA.iter().any(|w| c.contains(w)) }) { return Err(MotivAles::Categorie); }
+    if cuvinte(titlu_scurt(titlu)) > 4 { return Err(MotivAles::TitluLung); }
+    Ok(())
+}

@@ -1,6 +1,6 @@
 [package]
 name = "perechi_ro"
-version = "0.2.0"
+version = "0.3.2"
 edition = "2021"
 description = "Numara perechile Intrebare / Raspuns asezate de program din text scris de oameni (C-220, I101): definitii, proverbe, teatru"
 license = "MIT"
