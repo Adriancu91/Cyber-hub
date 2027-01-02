@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 14:27 · sarcina: citesc răspunsul Cyber-GPU la R92-576 (C-221) și P6-767 · estimat gata: 15:45
+liber · terminat 2027-01-02 14:55 · următorul pas: răspunsul Cyber-GPU la R94-1, al OS la R94-2, al lui Kronos la R91-2; cereri de probă noi
