@@ -1386,3 +1386,14 @@ definiții **29 %** din articolele probei (proba 30 / 30 text neschimbat) → pe
    de noi, în rețetă; (c) rămân, cu eticheta raftului. **Recomand (a)** (501 sunt puține; o listă de cuvinte ar scoate și ce nu trebuie).
 4. **Numărătoarea pe TUF** (§2 din rețetă, ~2 minute, fără rețea, în hub doar `numaratori.json`): da? Apoi v0.2 scrie perechile
    și proba de 30 pentru Adrian (10 + 10 + 10).
+
+## Î103 (aprobare, punctele 2 și 8; 2 ian 2027, tura 72) — probele Î88: oamenii în viață scăpați de semn (`retete/wikipedia-ro-domenii/RETETA.md` §9)
+1. **Regula 2b** (`numara_domenii` 0.4.0, `--in-viata-nasteri`): fără „Decese …” și născut în 1926 sau după (din „Nașteri în AAAA”
+   sau din „(n. …)”) → afară, ca `IN_VIATA`. Pe cele 105 articole ale probei prinde **exact cei 6** găsiți de Laborator (confirmați de
+   mine în copia publică), niciun alt articol. Cer: **da** la rularea de numărat §9c (~10 s) și la proba nouă de 30 pe D08 citită doar
+   pentru „om în viață” (trebuie 0). Până atunci **D08 nu poate fi „gata”** și, după §8e, nici raftul întreg. Recomand **da**.
+   De știut: socotit din probă, pot ieși ~9.000 din cele 45.377 de biografii (plaja 3.500–17.500); numărul adevărat îl dă rularea.
+2. **Cioturile de tipar din D04** (părere): 24 din 30 sunt asteroizi și galaxii cu aceleași 1–3 fraze umplute din baze de date (§9d).
+   Proba trece (30 / 30 nescoase) și rămân, după Î88 (3) (a). (a) rămân așa, cu eticheta de ciot; (b) o regulă care le numără
+   separat („ciot de tipar”: aceleași fraze pe ≥ 100 de articole), ca Kronos să le poată cântări; (c) afară, ca `AFARA_AUTOMAT`.
+   **Recomand (b)**, doar numărat acum (nu scoate nimic).

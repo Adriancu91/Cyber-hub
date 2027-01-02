@@ -229,3 +229,13 @@ nice -n 19 $B/unelte/numara_domenii/target/release/numara_domenii --rafturi $R/r
 domeniu, articole(0.4.0) + `in_viata_nascut` = articole(M-99) · V4 proba nouă de 30 pe D08 (după regula 2b) e citită de cititorul
 Laboratorului doar pentru „om în viață”: **trebuie 0**; dacă iese ≥ 1, îmi scrieți id-ul și felul (nu textul). **În hub vin doar**
 `numaratori.json` și `proba_ids.tsv`. Abia după V4 fac citirea mea (§8d.1) pe proba D08 nouă și pe D04 / D09 / TOTAL (cele vechi).
+### 9d. Citirea mea a cioturilor D04 (30 / 30, întregi; 2 ian ~13:30)
+Citite în copia publică (wikitextul și desfacerea `--plin` a aceleiași pagini, ca să văd și ce ajunge pe raft). **30 / 30
+nescoase** (0 `OAMENI`, 0 `URAT`, 0 `GOL`, 0 `RUPT`); `GAURA` 4 (galaxiile NGC: `[…]` în locul unei date puse de un format) —
+la fel ca Laboratorul (30 / 30, `GAURA` 4): potrivire 30 / 30 pe „scos / nescos”. **Judecata §8e: ≥ 27 / 30 → Î88 (3) (a)**,
+cioturile rămân în D04, etichetate. Predicția mea (≥ 15 / 30 corpuri cerești pe tipar) **s-a adeverit: 25 / 30** (20 de asteroizi,
+4 galaxii, 1 cometă); restul: un chimist mort (1904–1984), Monel, filamentul, guanina, stearina — scurte, dar întregi.
+**De știut (părere cerută, Î103 (2)):** 16 asteroizi au **aceleași trei fraze** umplute cu cifre din baza de date a Minor Planet
+Center (prima frază de două ori), 4 au o frază, 4 galaxii au o frază de tipar; ultima revizie e a unui cont de robot la 22 din 24.
+După `CITITOR.md` nu sunt `MASINA` (nu sunt fraze fără sens), dar sunt text așezat de un program, pe care regula Î13
+(`AFARA_AUTOMAT`) nu l-a prins.

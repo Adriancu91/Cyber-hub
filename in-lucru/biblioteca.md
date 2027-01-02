@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 12:36 · sarcina: nota centrului 2 ian 10:01 — unealta perechi_ro (doar numără), Camera în NU-SE-POATE, hotărârile · estimat gata: 14:00
+liber · terminat 2027-01-02 12:57 · următorul pas: după Î103 proba D08 nouă și citirea mea D08 / D09 / TOTAL (§8d.1, §8e); după Î102 perechi_ro v0.2 și proba de 30; altfel rețeta legilor md v0.5 (Î98) și revistele (Î91–Î97)
