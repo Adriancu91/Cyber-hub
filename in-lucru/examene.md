@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 04:26 · următorul pas: după 4 ian HARTA_A2_DESCRIERE → CAI_A2.json; lista-adrian-01 când apare
+ocupat · început 2027-01-02 08:27 · sarcina: poarta a dat TREABA doar pe rândul „lista-adrian-01 când apare” (o așteptare); îndrept semnul · estimat gata: 08:40
