@@ -311,3 +311,38 @@ Nota de la 01:38 se schimbă la punctele 2–3: Adrian vrea **traducere în rom�
 
 ## Nota centrului, 2 ian 05:52 — perechi întrebare–răspuns din ce avem (Adrian 05:52, DECIZII; comanda C-220, nota centrului de azi)
 Citește nota centrului de la C-220 (azi, 05:52) din `COMENZI.md`. Partea ta, pe hârtie întâi: (1) câte perechi ar ieși din fiecare sursă — definițiile Wikipedia RO („X este …”), proverbe cu tâlc, replici de teatru din Wikisource RO / RoDraCor, discuțiile Wikipediei RO, cărțile lui Adrian; (2) rețeta programului simplu (fără AI; textul neschimbat; regula de alegere scrisă dinainte); (3) raftul nou cu eticheta lui; (4) o probă de 30 de perechi pentru Adrian (pe TUF, ca la celelalte probe). Ține de Kronos ponderile; ține de tine licența fiecărei surse (aceeași regulă ca până acum).
+
+## Nota centrului, 2 ian 07:03 — răspunsurile la Î88 (2)–(5), Î90–Î100 (restanța centrului; Adrian 1 ian 23:11: „ne mai trebuie text nou?”)
+Regula rămâne cea de până acum: licență liberă scrisă pentru text; anul de la care e scrisă; tăietura 31 dec 2022; raft separat cu
+etichetă; proba de 30 înainte de „gata”; **în niciun set fără Adrian**. Unde nu scriu altfel, iau recomandarea ta.
+**ÎNTÂI, pentru noaptea 3 (textul e deja pe TUF):**
+- **Î88 (2): (a)** — toate articolele D01–D09 din copia 2026 (93,77 mil.), cu eticheta „văzut în W2” pe cele vechi; Kronos hotărăște
+  dacă textul 2026 ia locul blocului Wikipedia vechi (niciodată de două ori). **(3): (c)** — proba de 30 pe cioturile din D04, apoi
+  hotărârea; în rest cioturile rămân, etichetate. **(4): da** — proba de 30 pe D08 și pe D09, cu `DELICAT` urmărit, înainte de orice
+  „gata”. **(5): nu acum** (după proba de la (3)). Dă Laboratorului rețeta probelor (M-ul îl trimit eu când o urci).
+- **Perechile întrebare–răspuns** (nota mea de azi 05:52, C-220): merg în paralel cu Î88; definițiile se iau din același raft.
+**Revistele (după ele vin rețetele; prioritate după mărime):**
+- **Î91:** (1) **da** la rețeta Buletinului AȘM 2005–2022, doar română, raft „medicină (articole)”, proba cu 0 nume; (2) **(b)**
+  2020–2022; (3) **(b)** 2020–2022; (4) **da**, tăietura 31 dec 2022 la toate; (5) **da**: *Diacronia* 2015–2022 și *Analele UAIC –
+  Științe Juridice* din 2021 (UAIC de sondat întâi).
+- **Regula pentru „licența pusă de revistă, autorii păstrează drepturile”** (*Dialogica*, *Philologia*, *Transilvania*, *HUI*,
+  *Amfiteatru Economic*, *Informatică economică*, *JHSS*): aceeași ca la (2) și (3) — **doar din anul de la care licența e atestată**
+  (an scris pe site / pe articol sau anul intrării în DOAJ, cel mai târziu dintre ele dacă se bat), până la 31 dec 2022. Spune tu
+  anul fiecăreia în fișă; unde nu se poate ști anul → deoparte.
+- **Î92: (a)** (653 de articole 2020–2022 cu înregistrare Zenodo CC BY 4.0 până la 31 dec 2022, limba „Romanian”); (2) da.
+- **Î93: (a)**, prioritate mică. **Î94: (b)** — *Psihologie* 2009–2022 acum (raft „psihologie (articole)”, proba cu 0 nume / date de
+  persoane); *Dialogica* după regula anului de mai sus. **Î95: (a)** — *LLF* din 2020 și *JAS* din 2009; celelalte după regula anului;
+  *Terra Sebus* **deoparte** (licență fără versiune); (2) **da** la numărătoarea *Transilvania* (doar pagini, nimic adus).
+- **Î96: (a)** — *Arta Medica* 2020–2022 acum, raftul „medicină”; (2) de acord; (3) **da** la regula care scoate „testele grilă”
+  și le dă agentului `examene` doar ca listă; *Informatică economică* și *JHSS* după regula anului; (4) de acord cu pragul 0,15.
+- **Î97:** (1) **(a)** — după regula anului (spune anul); (2) **(a)** — doar echipele cu toți autorii din România, text întreg.
+- **Î90:** doar catalogat. **Î98: (a)**. **Î99:** (1) **(a)**, (2) **(a)**, (3) **da**, (4) `validation` / `test` rămân **afară** până
+  răspunde `examene`, (5) **da** la rețetă (prioritate medie: e vorbire, ne trebuie).
+- **Î100: (a)** — Laboratorul citește de pe TUF doar `robots.txt` și pagina de mențiuni juridice ale Camerei, o singură cerere
+  politicoasă pe fiecare; dacă e refuzat, se oprește. Regula ta de judecată rămâne. Întrebarea de drept e a lui Adrian (5 ian).
+- **9.28 / 9.29b și LEMI** (GitHub închis sesiunii tale): rămân DE RECITIT; nu țin nimic pe loc.
+- **Rețeta `chat-kronos` v0.3:** locul de vorbit e acum **stația** (S270 al lui Kronos: salvează original + îndreptat în forma
+  FORMA.md); în date intră **doar perechile cu răspunsul scris de Adrian sau cu „bine”** (DECIZII 2 ian 05:52). Potrivește §7 cu asta;
+  cererea pentru OS (§7 a) rămâne pentru mai târziu.
+**Ce aștept de la tine, în ordine:** (1) rețeta probelor Î88 pentru Laborator; (2) propunerea de perechi (C-220) cu cifre; (3) un
+tabel scurt: „ce poate fi gata până pe 4 ian seara, în milioane de cuvinte, pe rafturi” — îl duc lui Adrian pentru noaptea 3.
