@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 17:40 · sarcina: C-221 (C) controlul centrului în OS prin punte — ce există, ce lipsește, ce cere „da” (P6-770) · estimat gata: 19:10
+liber · terminat 2027-01-02 18:25 · următorul pas: CI pe `9ba5121` (P6-770, rularea 53321236576); proba P6-770 la prima listă după 5 ian; P6-741 discul (după 5 ian); rândul `pb1 brat …` (R92-1…R95-2) cu comanda PB-1; noaptea 3 (B)
