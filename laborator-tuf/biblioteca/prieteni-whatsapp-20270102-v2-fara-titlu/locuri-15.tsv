@@ -1,0 +1,19 @@
+# M-113 (4): cele 15 locuri ale probei cititorului pe WhatsApp v2, fara text. rand_fara_titlu = randul din textul conversatiei
+# dupa --fara-titlu (invatare/prieteni.jsonl, campul text impartit la \n, numarat de la 1); rand_primit = randul din fisierul
+# primit w0N-*.txt din prieteni-whatsapp-v2.zip (= rand_fara_titlu + 2: titlul si linia goala). Potrivite de program, nu de mana.
+cod	rand_fara_titlu	rand_primit	fel	sigur_sau_la_indoiala
+w01	3	5	viata	la_indoiala
+w01	25	27	viata	la_indoiala
+w06	27	29	viata	la_indoiala
+w07	14	16	viata	sigur
+w07	16	18	viata	sigur
+w07	96	98	viata	la_indoiala
+w07	110	112	viata	sigur
+w07	129	131	viata	sigur
+w07	145	147	viata	sigur
+w07	171	173	viata	la_indoiala
+w07	177	179	viata	sigur
+w07	181	183	viata	la_indoiala
+w08	19	21	viata	la_indoiala
+w08	35	37	loc	la_indoiala
+w08	37	39	viata	la_indoiala

@@ -1,0 +1,23 @@
+# M-113 (3): perechile de proverbe semnalate de cititorul Laboratorului (toate 501 citite, proverbul si explicatia). Fara text.
+# rand = numarul randului in proverbe_20261201/proverbe.jsonl (SHA-256 fb6d5833005fb67e1f1c6e5fa987f5947df2a03623caccdbf6466b5c5742eaec),
+# numarat de la 1; cele 501 = pagina „Proverbe românești”, proverb si explicatie negoale, fara […] (regula P1-P4 din perechi_ro 0.1.0).
+# VULGAR = de scos; INDOIALA = la limita, hotaraste centrul; URA = fata de un grup.
+rand	cod
+98	VULGAR
+230	VULGAR
+232	VULGAR
+241	VULGAR
+454	VULGAR
+578	VULGAR
+631	VULGAR
+810	VULGAR
+858	VULGAR
+869	VULGAR
+208	INDOIALA
+262	INDOIALA
+507	INDOIALA
+512	INDOIALA
+1041	INDOIALA
+1057	INDOIALA
+1131	INDOIALA
+499	URA
