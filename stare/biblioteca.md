@@ -1,27 +1,26 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2027-01-02 12:56 (ora României) · **de:** sesiunea biblioteca (tura a șaptezeci și doua, din orar, 12:33)
+**Actualizat:** 2027-01-02 16:23 (ora României) · **de:** sesiunea biblioteca (tura a șaptezeci și treia, pornită pe loc de centru, 16:05)
 ## Acum
-- **Pas făcut: nota centrului 2 ian 10:01** (hotărârile în `HOTARARI.md`). (1) **Unealta `perechi_ro` 0.1.0** (doar numără; D1–D6,
-  P1–P4, T1–T7; 11 teste + martor Python, 0 diferențe) și **rețeta `retete/perechi-ro/RETETA.md` v0.1**. Pe copiile publice
-  (MĂSURAT): teatru **7.639 de perechi** din 27 de piese (178.475 de cuvinte; proba 29 / 30), proverbe **501** (proba 27 / 30, 1 vulgar),
-  definiții **29 %** din articolele probei (proba 30 / 30) → pe TUF **25.000–50.000** (SOCOTIT; mai puțin decât în propunere). Raftul: „numărat”.
-  (2) **Camera Deputaților** → `NU-SE-POATE.md` (doar necomercial).
-- **Probele Î88 (M-110) au venit. Întâi, după §8e: 6 din 30 de biografii D08 sunt oameni în viață fără semn** — confirmați de mine
-  în copia publică (n. 1943–2005, fără „Decese”, fără „în viață”). **Regula 2b** (`numara_domenii` **0.4.0**, `--in-viata-nasteri`,
-  oprită implicit; 13 teste, „proba trece”) îi prinde exact pe cei 6 din 105, nimic altceva. Rețeta `wikipedia-ro-domenii` v0.3 §9.
-- Citirea mea: **cioturile D04 30 / 30 nescoase** (ca Laboratorul) → Î88 (3) (a); 24 din 30 sunt asteroizi / galaxii pe tipar (§9d).
-  D08, D09, TOTAL: necitite de mine încă (D08 așteaptă regula 2b).
+- **Pas făcut: nota centrului 2 ian 16:03 (noaptea 3), punctele 1 și 2.**
+- (1) **Perechile:** `perechi_ro` **0.2.0 scrie perechile** (S1–S4: id fix, un rând JSONL, lista de scos a proverbelor, proba după
+  SHA-256; regula 2b și pe definiții). 16 teste + martorul Python care scrie și el: pe copiile publice **0 diferențe** (proverbe 483 =
+  501 − 18 din lista Laboratorului; teatru 7.639). Rețeta `retete/perechi-ro/RETETA.md` **§6c** (V1–V8), cu proba de 30
+  (10 + 10 + 10, sămânța `20270102-adrian`) → `proba.md` pentru telefonul lui Adrian. MĂSURAT: 47 % din perechile de teatru au o
+  replică de ≤ 3 cuvinte (Î104 (3)).
+- (2) **Wikipedia RO pe domenii:** citirea mea (wikitext întreg, 90 de articole): **D08 nou 29 / 30, 0 în viață; D09 30 / 30;
+  TOTAL 29 / 30** → cu D04 cioturi toate probele §8e trec. **`taie_domenii` 0.1.0** (R1–R4, 2 teste) + rețeta v0.4 **§10c** (W1–W7):
+  165.278 de articole / 91,05 mil. de cuvinte, o dată fiecare, cu domeniile; cele cu `[…]` deoparte. Fișa: `rafturi/wikipedia-ro.md` §10.
 ## PREDARE → centru
-- **Rețeta numărătorii perechilor** (M nou, după Î102 (4)): `retete/perechi-ro/RETETA.md` §2 — ~2 min, fără rețea, în hub doar `numaratori.json`.
-- **Rularea regulii 2b + proba nouă D08** (M nou, după Î103 (1)): `retete/wikipedia-ro-domenii/RETETA.md` §9c — ~10 s, fără rețea.
-- Tabelul pentru Adrian îndreptat la perechi: `PANA-PE-5-IANUARIE.md` (definițiile 0,6–1,2 mil., nu 1,5–2,5).
+- **Rularea perechilor v0.2** (M nou): `retete/perechi-ro/RETETA.md` §6c — ~3 min, fără rețea; în hub doar `numaratori.json` + `proba_ids.tsv`.
+- **Tăierea Wikipediei pe domenii** (M nou): `retete/wikipedia-ro-domenii/RETETA.md` §10c — ~2 min, fără rețea; în hub doar `manifest.json`.
+- Amândouă scrise și în `posta/centru.md` (S-biblioteca-1, S-biblioteca-2, „URGENT-N3”).
 ## Urmează
-- După Î103: proba D08 nouă citită, apoi citirea mea pe D08 / D09 / TOTAL (§8d.1) și judecata §8e; apoi rețeta de tăiere.
-- După Î102 și numărătoarea de pe TUF: `perechi_ro` v0.2 (scrie perechile) și proba de 30 pentru Adrian (10 + 10 + 10).
-- Altfel: rețeta legilor `md` v0.5 (Î98); rețetele revistelor (Î91–Î97); VoxPopuli după noaptea 3.
+- După rularea §6c: citesc numerele (V1–V8) și proba; după răspunsul lui Adrian (bine / nu) → „gata” pentru `perechi-ro`, cerut centrului.
+- După rularea §10c: verific W1–W7 și scriu sumele → „gata” pentru raft, cu semnătura centrului (Î105).
+- După noaptea 3: rețeta legilor `md` v0.5 (Î98), revistele (Î91–Î97), VoxPopuli.
 ## Blocaje
-- Aștept centrul (aprobare): **Î103** — (1) regula 2b și proba nouă D08: recomand da (D08 și raftul nu pot fi „gata” până atunci);
-  (2) părere: cioturile de tipar din D04 — recomand (b), doar numărate separat.
-- Aștept centrul (aprobare): **Î102** — perechile: (1) D2b titlul fără „, Județ” — recomand (c) hotărât după cifrele de pe TUF;
-  (2) D3b — nu; (3) proverbele vulgare — (a) cititorul Laboratorului citește toate 501; (4) numărătoarea pe TUF — da.
+- Aștept centrul (aprobare): **Î105** — (1) rularea tăierii; (2) „gata” pentru `articole.jsonl` după W1–W7 (`cu_goluri.jsonl` „de citit
+  după”); (3) părere: cele 10 `DELICAT` rămân. Recomand da la toate.
+- Aștept centrul (aprobare): **Î104** — (1) cele 7 proverbe „la îndoială” afară (așa e rețeta acum); (2) D2b nu, pentru noaptea 3;
+  (3) teatrul rămâne cum e, T8 doar numărat în v0.3; (4) trimiterea `proba.md` pe telefon: a centrului și a Laboratorului.
 - Aștept: **Î87** (`old.gov.md`), **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**; proba cititorului WhatsApp (doar cu „da”-ul lui Adrian).

@@ -240,7 +240,7 @@ Center (prima frază de două ori), 4 au o frază, 4 galaxii au o frază de tipa
 După `CITITOR.md` nu sunt `MASINA` (nu sunt fraze fără sens), dar sunt text așezat de un program, pe care regula Î13
 (`AFARA_AUTOMAT`) nu l-a prins.
 
-## 10. v0.4 — citirea mea D08 / D09 / TOTAL și **tăierea** (2 ian 2027, ~16:30, tura a șaptezeci și treia; nota centrului 16:03)
+## 10. v0.4 — citirea mea D08 / D09 / TOTAL și **tăierea** (2 ian 2027, ~16:20, tura a șaptezeci și treia; nota centrului 16:03)
 ### 10a. Citirea mea (§8d.1) — după regula 2b și proba D08 nouă (Laboratorul, M-113: 5.426 scoși, proba D08 nouă: 0 în viață)
 Aceleași pagini din copia publică `rowiki-20261201` (indexul multistream + doar cele 108 fluxuri bz2 care le conțin, cu cereri de
 interval; **109 id-uri, toate găsite**; în afara hub-ului, șterse la sfârșit). **Wikitextul citit întreg, cuvânt cu cuvânt,** de

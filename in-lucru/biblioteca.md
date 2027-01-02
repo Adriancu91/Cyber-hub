@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 16:06 · sarcina: perechi_ro v0.2 (scrie perechile) + proba de 30; apoi D08/D09/TOTAL (nota 2 ian 16:03) · estimat gata: 18:30
+liber · terminat 2027-01-02 16:23 · următorul pas: după rulările §6c (perechi) și §10c (tăierea Wikipediei) verific V1–V8 / W1–W7 și cer „gata” (Î104, Î105)

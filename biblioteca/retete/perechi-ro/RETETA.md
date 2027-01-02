@@ -74,7 +74,7 @@ CC BY-SA 4.0. Teatrul: Wikisource RO, CC BY-SA 4.0 pentru pagini, operele în do
 Eticheta raftului: „perechi așezate de un program din text scris de oameni (textul neschimbat; întrebarea = replica dinainte
 sau un tipar fix)”.
 
-## 6. v0.2 — scrierea perechilor și proba pentru Adrian (2 ian 2027, ~16:40, tura a șaptezeci și treia; nota centrului 16:03)
+## 6. v0.2 — scrierea perechilor și proba pentru Adrian (2 ian 2027, ~16:12, tura a șaptezeci și treia; nota centrului 16:03)
 Raftul rămâne **„numărat”**, nu „gata”, până citește Adrian proba de 30. Textul perechilor rămâne pe TUF; în hub vin doar numere,
 id-uri și sume.
 
