@@ -507,7 +507,7 @@ class MutationObserver {
   takeRecords() { const m = S(this), r = m.records; m.records = []; return r; }
 }
 idl(MutationObserver);
-oDefine(win, 'WebKitMutationObserver', { value: MutationObserver, writable: true, configurable: true });
+oPut(win, 'WebKitMutationObserver', MutationObserver, true, undefined, true);
 
 function addRegistered(node, r) {
   (node.observers ??= []).push(r);
@@ -579,9 +579,9 @@ class NodeList {
   get length() { return listSize(S(this)); }
   item(i) { if (arguments.length < 1) few(1, arguments.length); return listAt(S(this), i >>> 0) ?? null; }
 }
-for (const key of ['entries', 'forEach', 'keys', 'values']) oDefine(NodeList.prototype, key, { value: Array.prototype[key], writable: true, enumerable: true, configurable: true });
+for (const key of ['entries', 'forEach', 'keys', 'values']) oPut(NodeList.prototype, key, Array.prototype[key], true, true, true);
 idl(NodeList);
-oDefine(NodeList.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
+oPut(NodeList.prototype, Symbol.iterator, Array.prototype.values, true, undefined, true);
 class RadioNodeList extends NodeList {
   get value() { for (const x of listItems(S(this))) if (S(x).local === 'input' && x.type === 'radio' && x.checked) return x.getAttribute('value') ?? 'on'; return ''; }
   set value(v) { for (const x of listItems(S(this))) if (S(x).local === 'input' && x.type === 'radio' && x.value === str(v)) { x.checked = true; return; } }
@@ -611,7 +611,7 @@ class HTMLCollection {
   namedItem(name) { if (arguments.length < 1) few(1, arguments.length); return namedInCollection(S(this), str(name)) ?? null; }
 }
 idl(HTMLCollection);
-oDefine(HTMLCollection.prototype, Symbol.iterator, { value: Array.prototype.values, writable: true, configurable: true });
+oPut(HTMLCollection.prototype, Symbol.iterator, Array.prototype.values, true, undefined, true);
 function namedInCollection(s, name) {
   if (name === '') return undefined;
   for (const x of listItems(s)) {
