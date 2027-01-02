@@ -3,7 +3,7 @@
 Actualizat: 2027-01-02 07:16 (ora României) · de: Laborator TUF
 
 ## Acum
-- **2 ian 07:16 (C-221 nota 07:03):** da, candidatul e sarcină grea. Trei au mers în timpul P-5 și unul în timpul probei modelului. De acum ceasul candidaților așteaptă \`~/laborator-sim/SARCINA-GREA\`. Bancul a fost reluat. \`cdep.ro\`: doar necomercial (\`laborator-tuf/biblioteca/cdep-ro/CITIT.md\`).
+- **2 ian 07:16 (C-221 nota 07:03):** da, candidatul e sarcină grea. Trei au mers în timpul P-5 și unul în timpul probei modelului. De acum ceasul candidaților așteaptă `~/laborator-sim/SARCINA-GREA`. Bancul a fost reluat. `cdep.ro`: doar necomercial (`laborator-tuf/biblioteca/cdep-ro/CITIT.md`).
 - **2 ian 00:26 (C-220): gata** — modelul nopții 2 (`a51a464f…`, suma egală) în fila Kronos a panoului; o întrebare de probă: 9,3 s, cod 0. Bancul pe pauză cât ține chatul.
 - **22:34 (C-221, P-5 gata):** 15 rulări, toate brațele trec (zgomot 0,023); martorul fără zar mai slab la 3/3 semințe, sub zgomot; `integrare/laborator-tuf/C-221/P-5.md` §2. Bancul pe pauză până după chatul de diseară.
 - **18:57 (M-105, C-220 (c)):** convertorul istoricului panoului în forma FORMA.md gata (`laborator-tuf/panou/istoric_forma/`, 7 teste); pauza bancului ținută de o pază nouă cât merge P-5 (runda de la 18:14 scăpase).
