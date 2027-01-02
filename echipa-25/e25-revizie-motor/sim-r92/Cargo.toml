@@ -1,0 +1,12 @@
+[package]
+name = "sim-r92"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Doar CALCUL pe procesor: cazuri de margine pentru regula PB-1 a Cyber-GPU (pb1_verdict la 2bce077).
+# Depozitul cyber-gpu (ramura g0-g2-fundatie) clonat lângă hub, doar citire. Fără alte dependențe.
+[dependencies]
+nvidia-ga104 = { path = "../../../../cyber-gpu/crates/nvidia-ga104" }
+
+[workspace]
