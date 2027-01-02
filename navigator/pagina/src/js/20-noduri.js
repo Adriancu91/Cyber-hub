@@ -3,6 +3,8 @@
 // ---- wrappers: one JavaScript object per node
 
 const wrappers = X.wrappers;
+// The collector may take out of it the wrappers of the nodes of closed documents that nobody holds (part 373).
+newRealm.groups(wrappers);
 // X.version = number of changes made to any tree, X.attrs = how many of them were only of attributes; live lists are
 // computed again when the number they depend on moves.
 

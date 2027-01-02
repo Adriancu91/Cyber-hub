@@ -605,6 +605,8 @@ function framesRemoved(id) {
       if (!S(w).initial) unloadWindow(w);
       killWindow(w);
       s.frame = null;
+      // (A frame put back gets a new window, and a new WindowProxy: the old one would hold the closed realm, part 373.)
+      s.stands = undefined;
       any = true;
     }
   }
@@ -635,6 +637,7 @@ function dropPlug(s) {
   if (s.going) { X.frames.delete(s.going.id); s.going.stop?.(); s.going = null; }
   killWindow(w);
   s.frame = null;
+  s.stands = undefined;
   refreshFrames(docState(s));
 }
 function updatePlug(s) {
