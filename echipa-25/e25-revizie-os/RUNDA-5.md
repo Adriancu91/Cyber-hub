@@ -1991,7 +1991,7 @@ pasul numit 123.819 = pasul punctului; doar citește discul (trecerea 88); ~62�
 **Primele 10 (după trecerea 90):** 1. RO84-4 (probabil) · 2. **RO90-1** (mărunt, sigur; diff) · 3. RO77-2 · 4. RO79-3 · 5. RO83-1 ·
 6. coada lui RO55-2 (aceeași formă, alt lot: refuz fără pierdere). Închise: RO89-1 (P6-757), RO55-2 (P6-758).
 
-## Trecerea 91 (2027-01-02 02:12–02:50) — `main` `12a91154..740e81f0` (P6-760, P6-761, P6-762)
+## Trecerea 91 (2027-01-02 02:12–02:17) — `main` `12a91154..740e81f0` (P6-760, P6-761, P6-762)
 
 **(A) P6-760 = RO90-1 la literă — sigur.** Rândurile schimbate din `auto.rs` (r. 369–372) sunt identice cu
 `reparatii-5/T90/ro90-1.diff` (comparate cu `diff`). Scenariul QEMU nou `auto-lista-timp-verifica-jos` e proba din `T90/CITESTE.md`:
