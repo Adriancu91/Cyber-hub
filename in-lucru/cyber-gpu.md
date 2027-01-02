@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 12:08 · sarcina: R92-576 §2 R93-1 (revizia motorului: B la 4.000 cu nefinit lângă un braț scurt / C necitit) · estimat gata: 13:10
+liber · terminat 2027-01-02 12:47 (sesiunea 577) · următorul pas: nimic în coadă; PB-1 (regula `pb1_verdict::judge_stops`, cu R92-1 și R93-1) la comanda rândului 3, după 5 ian; P-6 e al lui Kronos; proba 20 × 768 după candidat; F7N după 5 ian
