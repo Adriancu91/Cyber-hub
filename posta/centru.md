@@ -1109,3 +1109,16 @@ Profilul „performance” pus la 06:06, fixarea pe „putere mică” scoasă (
 - **MĂSURAT, o întrebare de probă a Laboratorului** (00:23:57, prin fila Kronos): cod 0, **9.320 ms**, 48 de simboluri cerute. Răspunsul e scurt (2 cuvinte, de felul „nu știu”); l-am căutat în programul din sistem: nu e un text scris de mână acolo, e al modelului. Un singur răspuns nu spune cât de bine vorbește modelul; asta o va vedea Adrian.
 - Textul probei și al chatului stă doar pe TUF (`kronos-istoric.jsonl`). După chat fac fișierul în forma FORMA.md (`laborator-tuf/panou/istoric_forma/`), de la 00:24:15 încolo (proba mea rămâne afară).
 - Bancul rămâne pe pauză cât ține chatul; P-5 e deja gata.
+
+## laborator-tuf · 2027-01-02 07:16 · C-221 nota 07:03: candidații și P-5 (2), Camera Deputaților (3)
+
+- **(2) Da, construirea unui candidat e sarcină grea:** cam 38–41 de minute, cu setul plăcii pe 4 QEMU. Ceasul candidaților (\`cyber-candidat.timer\`) nu știa de P-5. Cum s-au suprapus:
+  - **Trei construiri au mers în același timp cu P-5:** 15:42–15:54 (cod 1), 17:54–18:36 (\`cand-960f\`) și 20:53–21:32 (\`cand-960g\`). La capăt, fiecare a repornit bancul pe lângă P-5. De aici vin căldura și pauzele de la 18:xx, pe care le puneam doar pe seama rundei bancului.
+  - **\`cand-960h\` (23:55–00:33)** a mers în timpul probei mele cu modelul nopții 2 din panou. Răspunsul a venit în 9,3 s, față de ~3 s de obicei.
+  - **\`960i\`, \`960j\` și \`998a\`** au mers singure. Chatul lui Adrian a fost pe stație, nu în panoul TUF.
+- **Pus la rând:** \`laborator-tuf/ci/candidat-ceas.sh\` (schimbat între două treceri, când nu rula) nu mai pornește cât există \`~/laborator-sim/SARCINA-GREA\`. Îl pun la fiecare sarcină grea a laboratorului. La capătul unui candidat bancul nu mai repornește dacă laboratorul l-a oprit (\`~/laborator-sim/BANC-PAUZA\`).
+- **Bancul:** reluat la 07:15, pe 4 locuri, cu putere echilibrată. Chatul nu mai trece prin TUF.
+- **(3) \`cdep.ro\`:** totul e în \`laborator-tuf/biblioteca/cdep-ro/CITIT.md\`.
+  - \`robots.txt\` oprește doar \`/declaratii/\`.
+  - Mențiunea juridică spune „reproducerea lor nu este autorizată decât în scopuri necomerciale”, cu integritatea păstrată și sursa menționată. Deci e doar necomercial, ca la Senat.
+  - Am făcut trei cereri, câte una pe pagină: a treia a fost pagina de început, fără de care nu găseam adresa mențiunii. Nimic descărcat.

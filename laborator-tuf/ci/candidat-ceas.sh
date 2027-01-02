@@ -15,6 +15,9 @@ URL="https://github.com/Adriancu91/cyber-universe.git"
 T="$CI/candidat-unelte"
 exec 6>"$CI/candidat-ceas.lock"
 flock -n 6 || exit 0
+# C-221 (Adrian, DECIZII 1 Jan 15:38, until 5 Jan): one heavy task at a time. While the lab holds
+# ~/laborator-sim/SARCINA-GREA (a simulation, a model test), the candidate waits for a later pass (the timer, 5 min).
+[[ -e "$HOME/laborator-sim/SARCINA-GREA" ]] && exit 0
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 # M-17 (23 Dec): every upload with a speed limit, so the relay always has room (gh-lent/gh: `release create` and
 # `release upload` go through curl --limit-rate, CYBER_UPLOAD_LIMIT, default 250k; every other gh command is the real one).
@@ -38,7 +41,8 @@ done < <(git -C "$T" log origin/main --since="2 days ago" --grep='[candidat]' --
 # bench's launchers wait (banc-asteapta.py stop: no new test starts, the running ones end in their time) and go on
 # after it, whatever the way out (the trap); gh-lent lets them go on already during the upload.
 python3 "$HUB/laborator-tuf/ci/banc-asteapta.py" stop
-trap 'python3 "$HUB/laborator-tuf/ci/banc-asteapta.py" cont' EXIT
+# The bench goes on after the candidate, unless the lab holds it paused (~/laborator-sim/BANC-PAUZA, C-221).
+trap '[[ -e "$HOME/laborator-sim/BANC-PAUZA" ]] || python3 "$HUB/laborator-tuf/ci/banc-asteapta.py" cont' EXIT
 short=${sha:0:7}; when=$(date '+%d.%m %H:%M'); t0=$(date +%s)
 echo "[candidat-ceas $(date '+%m-%d %H:%M')] main $short: setul placii"
 CYBER_NET=1 CYBER_CANDIDAT_DIR="$HOME/cyber-candidat" CYBER_CANDIDAT_URL="$URL" nice -n 5 \
