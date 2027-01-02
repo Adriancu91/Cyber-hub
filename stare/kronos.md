@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2027-01-02 14:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2027-01-02 17:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **S273 gata (08:47, verificat):** chatul pe stație repornit 08:44 pe 8788 (N2), răspuns ≤ 2 fraze / 280 de litere, rândul de sus nou;
@@ -11,6 +11,8 @@
 - **Ponderile nopții 3 pe hârtie:** `cyberspace/plan/linia_noua/ponderi_noaptea_3_hartie.md` (dreptul UE ~9,5 % → ~4,5 %; locul la perechi).
 - **S275 gata (11:40, verificat):** `prieteni-whatsapp-v2.zip` trimis 11:30 stație → TUF, cod 0; 7.698 o., SHA-256 înainte = după =
   la primire (`8c6178e8…03d9`, M-112); nedesfăcut. Suita 1942 trec / 1 sărit. Pe placă doar chatul (8788).
+- **S276 `aprobat` (17:15, C-218 nota 14:49, M-114):** `prieteni-whatsapp-v3.zip` (w01–w06, fără familie; 4.843 o., `bd804e78…7576`)
+  stație → TUF, doar copiere, suma înainte și după, nedesfăcut; v2 rămâne neatins. Placa neatinsă.
 
 ## Urmează
 - Nimic pe placă cât e Adrian plecat (până pe 5 ian); ziua placa e a testelor OS. Chatul 8788 rămâne pornit.
@@ -25,7 +27,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **biblioteca:** cifrele perechilor pe feluri și proba de 30 (pentru rețeta adevărată a nopții 3).
-- **laborator-tuf:** — (suma WhatsApp v2 la primire: primită, M-112).
+- **laborator-tuf:** suma WhatsApp v3 la primire (după S276), ca la M-112.
 - **centru:** înaintea unei porniri în OS, un `porneste-test.txt` nou (chatul de pe stație se oprește singur la el).
 
 ## Blocaje / nevoie de Adrian
