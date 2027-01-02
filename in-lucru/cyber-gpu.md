@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 18:12 · sarcina: COADA nr. 102 — predarea e25-revizie-motor R94-578 §2 R95-2 (cuvântul `lipsa` la `pierdere500`) · estimat gata: 19:30
+liber · terminat 2027-01-02 18:30 (sesiunea 579) · următorul pas: nimic în coadă; PB-1 (regula `pb1_verdict::judge_stops`, citirea `parse_arm_row` cu `lipsa` R95-2) la comanda rândului 3, după 5 ian; P-6 e al lui Kronos; proba 20 × 768 după candidat; F7N după 5 ian
