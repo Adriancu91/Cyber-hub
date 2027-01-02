@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 08:08 · sarcina: C-221 nota 07:03 (1) — P-5 citit, pasul următor pe hârtie în stare · estimat gata: 08:50
+liber · terminat 2027-01-02 08:25 (sesiunea 575) · următorul pas: nimic în coadă; P-6 e al lui Kronos; PB-1 (regula `pb1_verdict::judge_stops`, rândul `pb1 brat …`) la comanda rândului 3, după 5 ian; proba 20 × 768 după candidat; F7N după 5 ian
