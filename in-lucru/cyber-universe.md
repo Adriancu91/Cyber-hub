@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 13:42 · sarcina: CI pe main (teste-1 tăiat la 150 min pe 7a1f0ec) → P6-767 · estimat gata: 14:30
+liber · terminat 2027-01-02 13:55 · următorul pas: CI pe `a9c351a` (P6-767, limita 250 min; dacă `teste-1` pică tot de ceas → scenariul scurtat / mutat); P6-741 discul (după 5 ian); rândul `pb1 brat …` (R92-1 / R93-1) cu comanda PB-1; noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760 (+ P6-762/763/765); RO77-2 (cu ștergere aprobată)
