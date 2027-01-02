@@ -1,4 +1,4 @@
-# Rețeta `wikipedia-ro-domenii` v0.2 (judecată: §7; probele Î88: §8) — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
+# Rețeta `wikipedia-ro-domenii` v0.3 (judecată: §7; probele Î88: §8; oamenii în viață scăpați de semn: §9) — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
 
 Scrisă de sesiunea `biblioteca`, 30 dec 2026, ~23:45 (tura a cincizeci și șasea). **Doar numără**: nu aduce nimic, nu scrie
 niciun text, nu alege nimic pentru antrenare. Răspunde la întrebarea din C-219 (A)(1) „mărimea așteptată în cuvinte” pentru
@@ -194,3 +194,38 @@ plus sumele lui `proba.jsonl` și `rafturi.tsv` în raport. `proba.jsonl` are te
 | TOTAL (D01–D09) | ≥ 27 / 30 nescoase | cu D04 / D08 / D09 trecute: „gata” pentru raft se poate cere centrului | ≥ 27 / 30 |
 Un om în viață scăpat în D08 = articol fără semnul `SEMN-in-viata` (pus după categoria „… în viață”) despre cineva născut după 1926, fără an al morții în text:
 dacă iese ≥ 1, scriu centrului înainte de orice altceva (se îndreaptă semnul, nu proba).
+
+## 9. v0.3 — după probele M-110: **oameni în viață scăpați de semn în D08** (2 ian 2027, ~13:20, tura a șaptezeci și doua)
+Citirea de control a Laboratorului (`laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/proba-20270102/CITIRE-LABORATOR.md`)
+a găsit 6 oameni în viață fără `SEMN-in-viata` în D08. **Regula §8e zice: scriu centrului înainte de orice altceva; se îndreaptă
+semnul, nu proba.** Citirea mea întreagă a celor 105 articole (§8d.1) **nu e făcută încă**; am făcut întâi verificarea asta.
+### 9a. Ce am văzut eu în copia publică `rowiki-20261201` (wikitextul celor 105 articole, aduse cu cereri de interval; în afara hub-ului)
+- **Confirm toți 6** (MĂSURAT, citit în primul paragraf și în categorii): 149547, 1374026, 459620, 3330406, 338496, 1220281 —
+  născuți în 1943–2005, „este …” la prezent, **nicio categorie „Decese …”, nicio categorie „… în viață”** (de aceea semnul, pus
+  după categoria „… în viață”, nu i-a prins). Unul (1220281) n-are nicio categorie; anul e doar în paranteza „(n. … 1979 …)”.
+- În afara lor, în D08, toți ceilalți 24 au categoria „Decese …” sau sunt morți de secole; Marcel Horobeț (n. 1944) are
+  „d. 21 martie 2026” și „Decese în București”: mort, corect nescos.
+- **6 / 30 = 20 %** din proba D08 → pe cele 45.377 de biografii D08 pot fi **~9.000** (SOCOTIT; plaja largă, 3.500–17.500, la 30 de
+  articole). Numărul adevărat îl dă regula de mai jos pe TUF.
+### 9b. Regula nouă 2b (`numara_domenii` **0.4.0**, oprită implicit: `--in-viata-nasteri`, cere `--categorii`)
+Pe articolele care ar ajunge la regula 5: **nicio categorie „Decese …”**, iar anul nașterii — din „Nașteri în AAAA” sau, fără ea,
+din paranteza „(n. …)” a primului paragraf — e **1926 sau după**, iar paranteza n-are „d.” / „†” → `IN_VIATA` (afară de peste tot),
+numărat și separat (`in_viata_nascut`, pe domeniu). **Pe cele 105 articole ale probei (MĂSURAT, aceeași regulă în Rust și scrisă
+separat în Python): prinde exact cei 6, niciun alt articol** (D04 cioturi, D09, TOTAL: 0). 13 teste + „proba trece” (fără opțiune,
+numerele sunt la octet cele de la 0.3.0, doar rândul „versiune”; cu ea, pe fișierele inventate, un singur articol scos).
+De știut: un om mort fără „Decese” și fără „d.” în paranteză iese și el (pierdere mică, pe partea sigură); un om în viață fără an
+de naștere scris nu e prins — de aceea cer și proba de 30 de după (9c).
+### 9c. Pașii pentru Laborator (după „da”-ul centrului; ~10 s, cât M-110; fără rețea)
+```sh
+# aceleași variabile și sume ca la §8b; hub-ul la commitul cu numara_domenii 0.4.0
+(cd $B/unelte/numara_domenii && cargo build --release --offline -q && cargo test --release --offline -q && sh tests/proba/ruleaza.sh)
+mkdir -p $R/viata-20270102
+nice -n 19 $B/unelte/numara_domenii/target/release/numara_domenii --rafturi $R/rafturi-fdc52ada/rafturi.tsv \
+  --domenii $B/potrivire/domenii_c219.tsv --articole $D/articole_plin_v7.jsonl --w2 $W/w2_id_titlu.tsv \
+  --categorii $R/categorii/categorii.jsonl --calitate $B/potrivire/calitate_wikipedia_ro.txt --in-viata-nasteri \
+  --proba-saminta 20270103 --proba-n 30 --proba-grup D08-biografii --proba-iesire $R/viata-20270102 > $R/viata-20270102/numaratori.json
+```
+**Verificări:** V1 sumele §2 · V2 13 teste + „proba trece” · V3 în `numaratori.json`, `in_viata_nascut.total` > 0 și, pe fiecare
+domeniu, articole(0.4.0) + `in_viata_nascut` = articole(M-99) · V4 proba nouă de 30 pe D08 (după regula 2b) e citită de cititorul
+Laboratorului doar pentru „om în viață”: **trebuie 0**; dacă iese ≥ 1, îmi scrieți id-ul și felul (nu textul). **În hub vin doar**
+`numaratori.json` și `proba_ids.tsv`. Abia după V4 fac citirea mea (§8d.1) pe proba D08 nouă și pe D04 / D09 / TOTAL (cele vechi).

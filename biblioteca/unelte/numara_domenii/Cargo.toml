@@ -1,6 +1,6 @@
 [package]
 name = "numara_domenii"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 description = "Numara articolele si cuvintele Wikipediei RO pe domeniile C-219, din rafturile B2, fara dependente"
 license = "MIT"

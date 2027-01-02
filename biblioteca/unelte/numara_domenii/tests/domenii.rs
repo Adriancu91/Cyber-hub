@@ -155,3 +155,27 @@ fn json_sir_se_citeste_inapoi() {
     let l = format!("{{\"id\": \"7\", \"text\": {}}}", json_sir(t));
     assert_eq!(id_si_text(&l), Some(("7".to_string(), t.to_string())));
 }
+
+// ------------------------------------------------------------------ 0.4.0: om care poate fi în viață (regula 2b)
+#[test]
+fn regula_2b_nasteri_decese_si_paranteza() {
+    use numara_domenii::{nastere_din_text, poate_in_viata, semne_nastere};
+    let c = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<String>>();
+    assert_eq!(semne_nastere(&c(&["Nașteri în 1943", "Deputați"])), (Some(1943), false));
+    assert_eq!(semne_nastere(&c(&["Nașteri în 1958", "Decese în 2018"])), (Some(1958), true));
+    assert_eq!(semne_nastere(&c(&["Nașteri în secolul al XIX-lea"])), (None, false));
+    assert_eq!(nastere_din_text("Ion Pop (n. 31 decembrie 1979 la Brăila) este un cântăreț."), Some((Some(1979), false)));
+    assert_eq!(nastere_din_text("Ion Pop (n. 8 mai 1944, Iași – d. 21 martie 2026, Iași) a fost un actor."), Some((Some(1944), true)));
+    assert_eq!(nastere_din_text("Ion Pop (n. 185 î.Hr.; † 129 î.Hr.) a fost un general."), Some((None, true)));
+    assert_eq!(nastere_din_text("Fizica este o știință."), None);
+    // categoria „Nașteri” ≥ 1926 și nimic despre moarte → poate fi în viață
+    assert!(poate_in_viata((Some(1943), false), "Ion Pop (n. 1943) este un deputat."));
+    // fără categorii: anul din paranteză
+    assert!(poate_in_viata((None, false), "Ion Pop (n. 31 decembrie 1979 la Brăila) este un cântăreț."));
+    // „Decese” sau „d.” în paranteză → nu
+    assert!(!poate_in_viata((Some(1958), true), "Ion Pop a fost un atlet."));
+    assert!(!poate_in_viata((None, false), "Ion Pop (n. 8 mai 1944, Iași – d. 21 martie 2026, Iași) a fost un actor."));
+    // născut înainte de 1926 → nu; niciun an → nu
+    assert!(!poate_in_viata((Some(1904), false), "Ion Pop a fost un chimist."));
+    assert!(!poate_in_viata((None, false), "Fizica este o știință."));
+}

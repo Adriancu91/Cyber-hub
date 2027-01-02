@@ -18,6 +18,11 @@
 //!    (un domeniu, doar cioturile lui, sau `TOTAL` = reuniunea fără `Dx-`) se iau cele `n` articole numărate la regula 5 cu **rangul cel mai mic**, unde
 //!    rangul = SHA-256(`sămânța⇥id`) în hex. Alegerea nu depinde de ordinea din fișier și oricine o poate reface din
 //!    sămânță și id-uri. Nu schimbă nicio numărătoare.
+//! 2b. (0.4.0, doar cu `--in-viata-nasteri` și `--categorii`; după proba Î88: 6 din 30 de biografii D08 erau despre oameni în
+//!    viață fără semnul `SEMN-in-viata`) **om care poate fi în viață**, pe articolele care ar ajunge la regula 5: nicio
+//!    categorie „Decese …”, iar anul nașterii — din categoria „Nașteri în AAAA” sau, fără ea, din paranteza „(n. …)” a primului
+//!    paragraf — e `AN_IN_VIATA` (1926) sau după, și paranteza nu are „d.” / „†” → numărat la `IN_VIATA` (afară de peste tot) și
+//!    separat la `in_viata_nascut`, pe domeniu. Fără opțiune, numerele sunt cele de până acum, la octet.
 //! Cuvinte = bucăți despărțite de spații albe (`char::is_whitespace`), ca în celelalte rețete.
 #![no_std]
 extern crate alloc;
@@ -207,6 +212,56 @@ fn sir(l: &str, i: usize) -> Option<(String, usize)> {
         r = &r[k + lung..];
         poz += k + lung;
     }
+}
+
+/// Anul de la care un om născut, fără semn de moarte, poate fi în viață (regula 2b; cei 100 de ani de la §8e).
+pub const AN_IN_VIATA: u32 = 1926;
+
+/// Din categoriile unui articol (regula 2b): cel mai mare an din „Nașteri în AAAA” și dacă are o categorie „Decese …”.
+pub fn semne_nastere(cat: &[String]) -> (Option<u32>, bool) {
+    let mut an: Option<u32> = None;
+    let mut decese = false;
+    for c in cat {
+        let c = c.trim();
+        if c.starts_with("Decese") { decese = true; }
+        if let Some(r) = c.strip_prefix("Nașteri în ") {
+            if (3..=4).contains(&r.len()) && r.bytes().all(|b| b.is_ascii_digit()) {
+                if let Ok(a) = r.parse::<u32>() { an = Some(an.map_or(a, |x: u32| x.max(a))); }
+            }
+        }
+    }
+    (an, decese)
+}
+
+/// Din primul rând nevid al textului (regula 2b): paranteza care începe cu „(n.”: primul an de 4 cifre din ea și dacă are
+/// semnul morții („d.” ca vorbă, sau „†”). `None` dacă rândul n-are o asemenea paranteză.
+pub fn nastere_din_text(text: &str) -> Option<(Option<u32>, bool)> {
+    let r = text.split('\n').map(|x| x.trim()).find(|x| !x.is_empty())?;
+    let i = r.find("(n.")?;
+    let p = &r[i + 1..];
+    let sf = p.find(')').unwrap_or(p.len());
+    let p = &p[..sf];
+    let mut an = None;
+    for w in p.split(|c: char| !c.is_ascii_digit()) {
+        if w.len() == 4 { an = w.parse::<u32>().ok(); break; }
+    }
+    let b = p.as_bytes();
+    let mut moarte = p.contains('†');
+    for (k, _) in p.match_indices("d.") {
+        let inainte = if k == 0 { b' ' } else { b[k - 1] };
+        if matches!(inainte, b' ' | b';' | b',' | b'(') || p[..k].ends_with('–') || p[..k].ends_with('—') { moarte = true; }
+    }
+    Some((an, moarte))
+}
+
+/// Regula 2b: articolul poate fi despre un om în viață (vezi capul fișierului).
+pub fn poate_in_viata(cat: (Option<u32>, bool), text: &str) -> bool {
+    let (an_cat, decese) = cat;
+    if decese { return false; }
+    let din_text = nastere_din_text(text);
+    if din_text.map(|x| x.1).unwrap_or(false) { return false; }
+    let an = an_cat.or_else(|| din_text.and_then(|x| x.0));
+    matches!(an, Some(a) if a >= AN_IN_VIATA)
 }
 
 /// Numerele unui domeniu (sau ale totalului).
