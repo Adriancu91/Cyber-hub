@@ -2109,3 +2109,28 @@ azi nu face asta (toate au 6 argumente).
 
 **Primele 10 (după trecerea 94), neschimbate:** 1. RO84-4 (probabil) · 2. RO77-2 · 3. coada lui RO55-2 (refuz fără pierdere) ·
 4. RO93-1 (mărunt, fără reparație). Nicio constatare nouă.
+
+## Trecerea 95 (2027-01-02 14:10–14:15) — `main` `7a1f0ec8..cb059b70` (P6-766 hârtie, P6-767)
+
+**(A) `4d215d39` (P6-766, `[skip ci]`) și `cb059b70` (P6-767, `[skip ci]`)** — doar `docs/STATE.md` și jurnalul. Niciun cod.
+
+**(B) P6-767 `a9c351a5` — doar CI, nimic pe drumul plăcii, al stick-ului sau al discului — sigur.** Trei fișiere:
+`.github/workflows/ci.yml` (un număr + comentariul, r. 170–173: `timeout-minutes` al jobului `build-and-test` 150 → 250),
+`docs/TASKS.md`, `docs/plans/P6-767.md`. Nucleul, scenariile, `durate-ci.txt` și `shard.py` neatinse (urmărit de două ori:
+`git show --stat` și diff-ul întreg). Cazul văzut (scenariul de ~120 min tăiat la 147 min pe o mașină lentă) e acoperit.
+
+**RO95-1 (mărunt, probabil) — la 250 min mesajul scenariului tot poate să nu apară.** `ci.yml` r. 173 față de `tools/test.sh`
+(`BUILD_FIRST=1`: nucleul se construiește înainte) și pașii de dinainte (unelte, Rust, cache, accesul la cyber-gpu): ceasul
+scenariului (`timeout=14400`, 240 min) pornește abia după ~17 min (cifra planului P6-767: partea întreagă 137 min la ~120 min
+de scenariu), mai mult pe o mașină lentă. Stare de plecare: `-513-adunare-8` (`teste-1`) sau `-513-mareste` (`teste-2`, tot
+singur în parte, tot 240 min) se apropie de limita lui → jobul e tăiat la 250 min, înaintea lui (240 + 17 = 257) → „cancelled”,
+fără mesajul testului — exact ce voia să evite P6-767. Nimic pierdut, doar verdictul. **Reparația:** 250 → 290 (240 + 50 min
+pentru pregătire, sub plafonul de 360) — `reparatii-5/T95/RO95-1.diff`, `git apply --check` pe `a9c351a5`. Proba
+`reparatii-5/T95/`: azi 6 / 6 „jobul taie întâi”, reparat 0 / 6 (predicția 92 nimerită). Proba adevărată e în CI, nu în QEMU
+(`CITESTE.md`). Celelalte 38 de părți au câte 13–17 scenarii scurte: suma limitelor lor trece de 250 min, dar acolo o tăiere
+cere ca mai multe să-și atingă limita deodată — nu o socotesc constatare. `tests/lungi.txt` (până la 28 800 s) nu rulează în CI.
+
+**(C) Cereri de probă noi:** niciuna după `62f547b`. Partea de siguranță: neatinsă.
+
+**Primele 10 (după trecerea 95):** 1. RO84-4 (probabil) · 2. RO77-2 · 3. coada lui RO55-2 (refuz fără pierdere) ·
+4. RO93-1 (mărunt, fără reparație) · 5. RO95-1 (mărunt, probabil, reparația gata).

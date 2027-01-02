@@ -1,0 +1,21 @@
+== azi (a9c351a5, ci.yml neschimbat)
+limita jobului: 250 min; părți cu un singur scenariu lung: 2
+  teste-1 kronos-gpu-antrenare-513-adunare-8: 240 min + 17 min inainte (x1.0) = 257 min -> jobul taie intai
+  teste-1 kronos-gpu-antrenare-513-adunare-8: 240 min + 22 min inainte (x1.3) = 262 min -> jobul taie intai
+  teste-1 kronos-gpu-antrenare-513-adunare-8: 240 min + 39 min inainte (x2.3) = 279 min -> jobul taie intai
+  teste-2 kronos-gpu-antrenare-513-mareste: 240 min + 17 min inainte (x1.0) = 257 min -> jobul taie intai
+  teste-2 kronos-gpu-antrenare-513-mareste: 240 min + 22 min inainte (x1.3) = 262 min -> jobul taie intai
+  teste-2 kronos-gpu-antrenare-513-mareste: 240 min + 39 min inainte (x2.3) = 279 min -> jobul taie intai
+REZULTAT: 6 / 6 cu jobul taiat inaintea mesajului scenariului
+iesire: 1
+
+== cu RO95-1.diff
+limita jobului: 290 min; părți cu un singur scenariu lung: 2
+  teste-1 kronos-gpu-antrenare-513-adunare-8: 240 min + 17 min inainte (x1.0) = 257 min -> scenariul intai
+  teste-1 kronos-gpu-antrenare-513-adunare-8: 240 min + 22 min inainte (x1.3) = 262 min -> scenariul intai
+  teste-1 kronos-gpu-antrenare-513-adunare-8: 240 min + 39 min inainte (x2.3) = 279 min -> scenariul intai
+  teste-2 kronos-gpu-antrenare-513-mareste: 240 min + 17 min inainte (x1.0) = 257 min -> scenariul intai
+  teste-2 kronos-gpu-antrenare-513-mareste: 240 min + 22 min inainte (x1.3) = 262 min -> scenariul intai
+  teste-2 kronos-gpu-antrenare-513-mareste: 240 min + 39 min inainte (x2.3) = 279 min -> scenariul intai
+REZULTAT: 0 / 6 cu jobul taiat inaintea mesajului scenariului
+iesire: 0
