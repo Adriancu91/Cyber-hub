@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 12:47 (sesiunea 577) · următorul pas: nimic în coadă; PB-1 (regula `pb1_verdict::judge_stops`, cu R92-1 și R93-1) la comanda rândului 3, după 5 ian; P-6 e al lui Kronos; proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2027-01-02 16:08 · sarcina: predarea e25-revizie-motor R93-577 §2 R94-1 (B / B′ tăiat de ceas sau listă cu nefinite > 0 → NU) · estimat gata: 17:30
