@@ -1,4 +1,4 @@
-# Rețeta `wikipedia-ro-domenii` v0.1 (judecată: §7) — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
+# Rețeta `wikipedia-ro-domenii` v0.2 (judecată: §7; probele Î88: §8) — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
 
 Scrisă de sesiunea `biblioteca`, 30 dec 2026, ~23:45 (tura a cincizeci și șasea). **Doar numără**: nu aduce nimic, nu scrie
 niciun text, nu alege nimic pentru antrenare. Răspunde la întrebarea din C-219 (A)(1) „mărimea așteptată în cuvinte” pentru
@@ -129,3 +129,66 @@ Ce învăț pentru următoarea predicție: media de cuvinte o iau din `wiki_nou`
 și scad semnele (în viață, automat) din rafturi înainte de a socoti.
 Tabelul întreg pe domenii (W2 / nou, cioturi, semnul de calitate) e în `biblioteca/DOMENII.md` §1b; întrebările de după numere
 (Î88 (2)–(4), plus cioturile din D04) în `INTREBARI.md`.
+
+## 8. v0.2 — probele de 30 pentru Î88 (3) (c) și (4) (2 ian 2027, ~08:45, tura a șaptezeci și una; nota centrului 2 ian 07:03)
+Centrul: „proba de 30 pe cioturile din D04, apoi hotărârea” și „proba de 30 pe D08 și pe D09, cu `DELICAT` urmărit, înainte de
+orice «gata»”; „dă Laboratorului rețeta probelor”. **Nimic nou de adus, nimic nu se scoate din raft, nicio numărătoare nu se
+schimbă**: aceeași trecere ca la M-99, cu o opțiune în plus care ține deoparte 90 de articole pentru citit.
+
+### 8a. Unealta: `numara_domenii` 0.3.0 (regula 7 în `src/lib.rs`)
+- Cu `--proba-saminta S --proba-n N --proba-grup G …` ține, în fiecare grup, cele **N** articole numărate la regula 5 cu
+  **rangul cel mai mic**; rangul = SHA-256 al șirului „`S`⇥`id`”. Alegerea nu depinde de ordinea din fișier, nu e „după gust”
+  și oricine o reface din sămânță și din id-uri. Grupul `D04-…:ciot` = doar articolele D04 sub 100 de cuvinte (ciotul de la §4).
+- Scrie în `--proba-iesire`: **`proba_ids.tsv`** (grup, nr, id, cuvinte, în W2, semn de calitate, SHA-256 al textului — **fără
+  titlu, fără text**; vine în hub) și **`proba.jsonl`** (aceleași rânduri **cu textul v7**, pentru cititor; **rămâne pe TUF**).
+- Teste: 11 (printre ele SHA-256 pe valorile de probă FIPS 180-4, alegerea la fel înainte și înapoi, cioturile, articolele
+  scoase ocolite, JSON scris și recitit) + `tests/proba/ruleaza.sh` („proba trece”: numerele neschimbate cu proba pornită, iar
+  `proba_ids.tsv` = ce dă martorul în Python `tests/proba/martor_proba.py`, scris separat, cu `hashlib`).
+
+### 8b. Pașii (prioritate mică, un fir, fără rețea; ~6 minute, cât M-99 — SOCOTIT; **o singură sarcină grea odată**, regimul blând)
+```sh
+B=<hub>/biblioteca; W=<dosarul wiki_nou plin>; D=~/laborator-sim/wiki-nou; R=~/biblioteca-kronos/wikipedia-ro
+sha256sum $D/articole_plin_v7.jsonl $W/w2_id_titlu.tsv $B/potrivire/wikipedia_ro.tsv $B/potrivire/domenii_c219.tsv \
+  $R/rafturi-fdc52ada/rafturi.tsv          # primele patru = §2; rafturi.tsv = cel al rulării M-99 (suma o scrii în raport)
+(cd $B/unelte/numara_domenii && cargo build --release --offline -q && cargo test --release --offline -q && sh tests/proba/ruleaza.sh)
+nice -n 19 $B/unelte/numara_domenii/target/release/numara_domenii --rafturi $R/rafturi-fdc52ada/rafturi.tsv \
+  --domenii $B/potrivire/domenii_c219.tsv --articole $D/articole_plin_v7.jsonl --w2 $W/w2_id_titlu.tsv \
+  --categorii $R/categorii/categorii.jsonl --calitate $B/potrivire/calitate_wikipedia_ro.txt \
+  --proba-saminta 20270102 --proba-n 30 --proba-grup D04-fizica-chimie-stiinta-de-baza:ciot \
+  --proba-grup D08-biografii --proba-grup D09-credinta-religie --proba-iesire $R/proba-20270102 > $R/proba-20270102/numaratori.json
+```
+(Dosarul `$R/proba-20270102` îl face unealta; dacă shell-ul cere dosarul înainte de `>`, `mkdir -p` întâi.)
+**În hub vin doar:** `proba_ids.tsv` și `numaratori.json`, în `laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/proba-20270102/`,
+plus sumele lui `proba.jsonl` și `rafturi.tsv` în raport. `proba.jsonl` are textul: **nu intră în hub**.
+
+### 8c. Verificările (scrise înainte de rulare; trebuie să treacă toate, altfel proba nu se citește și mă uit de ce)
+- **P1** sumele de la §2 (aceleași patru ca la M-99).
+- **P2** 11 teste verzi și „proba trece”.
+- **P3** `numaratori.json` e **la octet** cel de la M-99 (`laborator-tuf/…/wikipedia-ro-domenii-20261201/numaratori.json`, SHA-256
+  `3919c241…760f`) **în afară de un singur rând**, `"versiune": "0.3.0"` (`diff` arată doar rândul acela). Altfel rularea nu e
+  aceeași cu cea judecată la §7.
+- **P4** capul lui `proba_ids.tsv`: `D04-…:ciot: 30 alese din 27453`, `D08-biografii: 30 alese din 45377`,
+  `D09-credinta-religie: 30 alese din 14977` (cifrele M-99: cioturile D04, articolele D08 și D09).
+- **P5** 90 de rânduri de date; în grupul `:ciot` toate au `cuvinte` < 100; niciun id de două ori în același grup.
+- **P6** `proba.jsonl` are 90 de rânduri și SHA-256 al fiecărui `text` = coloana `sha256_text` (o linie de `python3 -I` ajunge).
+
+### 8d. Citirea (după `CITITOR.md`, regulile pentru articole; două citiri despărțite)
+1. **Citirea mea (biblioteca):** după id-urile din `proba_ids.tsv`, iau **aceleași pagini din copia publică `rowiki-20261201`**
+   (`dumps.wikimedia.org`, arhiva „multistream”: indexul de 15,5 MB SCRIS DE SURSĂ și doar fluxurile bz2 care le conțin, cu
+   cereri de interval; în afara hub-ului, șterse la sfârșit) și le citesc întregi, cuvânt cu cuvânt. Citesc wikitextul, nu
+   ieșirea v7: judec **ce a scris omul** (`OAMENI`, `DELICAT`, `MASINA`, `GOL`, `RUPT`, `URAT`); resturile desfacerii nu le văd.
+2. **Citirea Laboratorului (control):** un cititor al Laboratorului citește `proba.jsonl` (textul v7, cel care ar intra pe raft) cu
+   `CITITOR.md`; verdictele rămân pe TUF, în hub doar numărătoarea pe coduri și id-urile cu `GAURA` / `MARCAJ` (fără text). Dacă
+   Laboratorul n-are cititor liber, citirea mea rămâne singură și scriu asta.
+3. Potrivirea dintre cele două citiri se numără pe „scos / nescos” (regula controlului la articole): sub 9 din 10 → scriu centrului.
+
+### 8e. Regulile de judecată (scrise înainte de citire; nu se schimbă după ce văd textele)
+| grup | „trece” | ce propun după | bănuiala mea de acum (predicție) |
+|---|---|---|---|
+| D04 cioturi | ≥ 27 / 30 nescoase (PĂSTREZ sau SEMN) | Î88 (3) **(a)**: cioturile rămân în D04, etichetate | ≥ 15 / 30 despre corpuri cerești (asteroizi, stele, galaxii) pe același tipar; ≥ 27 / 30 nescoase |
+| | 21–26 / 30 | întreb centrul cu motivele (cele mai dese coduri) | |
+| | ≤ 20 / 30 | **(b)**: cioturile D04 afară (rămân 14.189 de articole, 11,1 mil. de cuvinte, §7) | |
+| D08 biografii | ≥ 27 / 30 nescoase **și** 0 oameni în viață scăpați de semnul `SEMN-in-viata` | „gata” se poate cere centrului (punctul 8) | ≥ 28 / 30; 0–1 om în viață scăpat |
+| D09 credință | ≥ 27 / 30 nescoase; `DELICAT` doar numărat (fără prag) | „gata” se poate cere centrului; `DELICAT` îl duce centrul | ≥ 28 / 30; `DELICAT` la cele mai multe |
+Un om în viață scăpat în D08 = articol fără semnul `SEMN-in-viata` (pus după categoria „… în viață”) despre cineva născut după 1926, fără an al morții în text:
+dacă iese ≥ 1, scriu centrului înainte de orice altceva (se îndreaptă semnul, nu proba).

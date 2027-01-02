@@ -92,3 +92,54 @@ fn categorii_si_calitate() {
     assert!(c.is_empty());
     assert!(id_si_categorii(r#"{"id": "7", "categorii": ["a", 3]}"#).is_none());
 }
+
+// ------------------------------------------------------------------ 0.3.0: proba la întâmplare (regula 7)
+
+#[test]
+fn sha256_dupa_standard() {
+    // valorile de probă din FIPS 180-4 / NIST („abc”) și șirul gol
+    assert_eq!(sha256_hex(b"abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+    assert_eq!(sha256_hex(b""), "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+}
+
+fn nume3() -> Vec<String> { vec!["D04-x".to_string(), "D08-y".to_string(), "Dx-z".to_string()] }
+
+#[test]
+fn proba_nu_depinde_de_ordine_si_tine_cele_mai_mici_ranguri() {
+    let n = nume3();
+    let g = vec![grup("D04-x", &n).unwrap(), grup("D04-x:ciot", &n).unwrap(), grup("D08-y", &n).unwrap()];
+    let art: Vec<(String, u64, Vec<usize>)> = (0..60u64).map(|i| (format!("{}", 1000 + i * 7), 40 + (i * 37) % 150, if i % 3 == 0 { vec![0, 1] } else { vec![0] })).collect();
+    let mut a = Proba::noua(5, g.clone());
+    let mut b = Proba::noua(5, g);
+    for (id, c, d) in &art { a.pune("20270102", &Loc::Domenii(d.clone()), id, "t", *c, false, false); }
+    for (id, c, d) in art.iter().rev() { b.pune("20270102", &Loc::Domenii(d.clone()), id, "t", *c, false, false); }
+    assert_eq!(a.tsv("20270102"), b.tsv("20270102"));
+    // grupul 0 = toate cele 60; cele 5 alese sunt primele 5 după rang
+    let mut toate: Vec<String> = art.iter().map(|(id, _, _)| rang("20270102", id)).collect();
+    toate.sort();
+    let alese: Vec<String> = a.alese[0].iter().map(|x| x.rang.clone()).collect();
+    assert_eq!(alese, toate[..5].to_vec());
+    assert_eq!(a.din[0], 60);
+    // grupul 1 = doar cioturile din D04 (sub 100 de cuvinte)
+    assert!(a.alese[1].iter().all(|x| x.cuvinte < 100));
+    assert_eq!(a.din[1], art.iter().filter(|(_, c, _)| *c < 100).count() as u64);
+    // grupul 2 (D08) = doar cele cu domeniul 1 (una din trei)
+    assert_eq!(a.din[2], 20);
+    assert_eq!(a.alese[2].len(), 5);
+}
+
+#[test]
+fn proba_ocoleste_articolele_scoase() {
+    let n = nume3();
+    let mut p = Proba::noua(3, vec![grup("D04-x", &n).unwrap()]);
+    for l in [Loc::AfaraAutomat, Loc::InViata, Loc::PreaScurt, Loc::FaraDomeniu] { p.pune("s", &l, "1", "t", 10, false, false); }
+    assert_eq!(p.din[0], 0);
+    assert!(grup("D05-nu", &n).is_none());
+}
+
+#[test]
+fn json_sir_se_citeste_inapoi() {
+    let t = "ghilimele \" bară \\ rând\nnou\ttab \u{1} ș ț 😀";
+    let l = format!("{{\"id\": \"7\", \"text\": {}}}", json_sir(t));
+    assert_eq!(id_si_text(&l), Some(("7".to_string(), t.to_string())));
+}

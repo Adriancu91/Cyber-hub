@@ -14,11 +14,17 @@
 //! 6. (0.2.0, doar dacă se dau `--categorii` și `--calitate`) **semnul de calitate dat de oameni:** articolele numărate
 //!    la regula 5 care au una din categoriile listei (de ex. „Articole de calitate”, „Articole bune”, puse de comunitate
 //!    după o votare) se numără și separat, pe domeniu (`calitate`, `cuvinte_calitate`). Nu scoate și nu alege nimic.
+//! 7. (0.3.0, doar cu `--proba-saminta`) **proba la întâmplare pentru citit** (rețeta §8): în fiecare grup cerut
+//!    (un domeniu, sau doar cioturile lui) se iau cele `n` articole numărate la regula 5 cu **rangul cel mai mic**, unde
+//!    rangul = SHA-256(`sămânța⇥id`) în hex. Alegerea nu depinde de ordinea din fișier și oricine o poate reface din
+//!    sămânță și id-uri. Nu schimbă nicio numărătoare.
 //! Cuvinte = bucăți despărțite de spații albe (`char::is_whitespace`), ca în celelalte rețete.
 #![no_std]
 extern crate alloc;
 use alloc::string::String;
 use alloc::vec::Vec;
+pub mod sha;
+pub use sha::sha256_hex;
 
 /// Pragul de caractere sub care un text e `PREA_SCURT` (regula 3).
 pub const MINIM_CARACTERE: usize = 300;
@@ -256,4 +262,95 @@ impl Socoteala {
         o.push_str(&alloc::format!("  }},\n  \"total_reuniune\": {}\n}}\n", self.total.json()));
         o
     }
+}
+
+// ------------------------------------------------------------------------------------------------ proba (0.3.0)
+
+/// Un grup al probei: indicele domeniului și dacă se iau doar cioturile lui (sub `CIOT_CUVINTE` cuvinte).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Grup { pub nume: String, pub domeniu: usize, pub doar_cioturi: bool }
+
+/// `D04-...:ciot` sau `D08-biografii` → grupul; `None` dacă domeniul nu e în fișierul de domenii.
+pub fn grup(spec: &str, nume: &[String]) -> Option<Grup> {
+    let (d, ciot) = match spec.strip_suffix(":ciot") { Some(d) => (d, true), None => (spec, false) };
+    let i = nume.iter().position(|n| n == d)?;
+    Some(Grup { nume: String::from(spec), domeniu: i, doar_cioturi: ciot })
+}
+
+/// Rangul unui articol în probă: SHA-256(`sămânța⇥id`), 64 de cifre hex (comparate ca șiruri = ca numere).
+pub fn rang(saminta: &str, id: &str) -> String {
+    let mut b = String::from(saminta);
+    b.push('\t');
+    b.push_str(id);
+    sha256_hex(b.as_bytes())
+}
+
+/// Un articol ales: rangul, id-ul, cuvintele, dacă e în W2, dacă are semnul de calitate, SHA-256 al textului, textul.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Ales { pub rang: String, pub id: String, pub cuvinte: u64, pub w2: bool, pub calitate: bool, pub sha256: String, pub text: String }
+
+/// Proba: pentru fiecare grup, cele `n` articole cu rangul cel mai mic și câte articole avea grupul în total.
+#[derive(Debug, Clone)]
+pub struct Proba { pub n: usize, pub grupe: Vec<Grup>, pub alese: Vec<Vec<Ales>>, pub din: Vec<u64> }
+
+impl Proba {
+    pub fn noua(n: usize, grupe: Vec<Grup>) -> Self {
+        let k = grupe.len();
+        Proba { n, grupe, alese: alloc::vec![Vec::new(); k], din: alloc::vec![0; k] }
+    }
+    /// Se cheamă pentru fiecare articol; ține doar ce intră în probă (textul doar pentru cele ținute).
+    pub fn pune(&mut self, saminta: &str, l: &Loc, id: &str, text: &str, cuv: u64, w2: bool, calit: bool) {
+        let Loc::Domenii(d) = l else { return };
+        let mut r: Option<String> = None;
+        for (gi, g) in self.grupe.iter().enumerate() {
+            if !d.contains(&g.domeniu) || (g.doar_cioturi && cuv >= CIOT_CUVINTE) { continue; }
+            self.din[gi] += 1;
+            let rr = r.get_or_insert_with(|| rang(saminta, id)).clone();
+            let v = &mut self.alese[gi];
+            if v.len() >= self.n && v.last().map(|x| x.rang <= rr).unwrap_or(false) { continue; }
+            let poz = v.iter().position(|x| x.rang > rr).unwrap_or(v.len());
+            v.insert(poz, Ales { rang: rr, id: String::from(id), cuvinte: cuv, w2, calitate: calit, sha256: sha256_hex(text.as_bytes()), text: String::from(text) });
+            if v.len() > self.n { v.pop(); }
+        }
+    }
+    /// `proba_ids.tsv` (pentru hub: fără text, fără titlu): `grup⇥nr⇥id⇥cuvinte⇥w2⇥calitate⇥sha256_text`.
+    pub fn tsv(&self, saminta: &str) -> String {
+        let mut o = alloc::format!("# proba numara_domenii, samanta {}, n {}\n", saminta, self.n);
+        for (gi, g) in self.grupe.iter().enumerate() {
+            o.push_str(&alloc::format!("# grup {}: {} alese din {}\n", g.nume, self.alese[gi].len(), self.din[gi]));
+        }
+        o.push_str("grup\tnr\tid\tcuvinte\tw2\tcalitate\tsha256_text\n");
+        for (gi, g) in self.grupe.iter().enumerate() {
+            for (k, a) in self.alese[gi].iter().enumerate() {
+                o.push_str(&alloc::format!("{}\t{}\t{}\t{}\t{}\t{}\t{}\n", g.nume, k + 1, a.id, a.cuvinte, a.w2 as u8, a.calitate as u8, a.sha256));
+            }
+        }
+        o
+    }
+    /// `proba.jsonl` (rămâne pe TUF, lângă date): un rând pe articol ales, cu textul, pentru cititor.
+    pub fn jsonl(&self) -> String {
+        let mut o = String::new();
+        for (gi, g) in self.grupe.iter().enumerate() {
+            for (k, a) in self.alese[gi].iter().enumerate() {
+                o.push_str(&alloc::format!("{{\"grup\": {}, \"nr\": {}, \"id\": {}, \"cuvinte\": {}, \"w2\": {}, \"calitate\": {}, \"sha256\": \"{}\", \"text\": {}}}\n",
+                    json_sir(&g.nume), k + 1, json_sir(&a.id), a.cuvinte, a.w2, a.calitate, a.sha256, json_sir(&a.text)));
+            }
+        }
+        o
+    }
+}
+
+/// Un șir scris ca JSON (RFC 8259): ghilimele, `\\`, caracterele de control ca `\n` `\t` sau `\u00XX`.
+pub fn json_sir(s: &str) -> String {
+    let mut o = String::with_capacity(s.len() + 2);
+    o.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => o.push_str("\\\""), '\\' => o.push_str("\\\\"), '\n' => o.push_str("\\n"), '\r' => o.push_str("\\r"), '\t' => o.push_str("\\t"),
+            c if (c as u32) < 0x20 => o.push_str(&alloc::format!("\\u{:04x}", c as u32)),
+            c => o.push(c),
+        }
+    }
+    o.push('"');
+    o
 }
