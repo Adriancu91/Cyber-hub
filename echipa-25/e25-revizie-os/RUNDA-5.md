@@ -2021,3 +2021,36 @@ greșite, reparat 0 / 6; predicția 88: 6 / 6). QEMU în `reparatii-5/T91/CITEST
 
 **Primele 10 (după trecerea 91):** 1. RO84-4 (probabil) · 2. **RO91-1** (mărunt; diff) · 3. RO77-2 · 4. coada lui RO55-2 (aceeași
 formă, alt lot: refuz fără pierdere). Închise: RO90-1 (P6-760), RO83-1 (P6-761), RO79-3 (P6-762).
+
+## Trecerea 92 (2027-01-02 05:10–05:16) — `main` `740e81f0..80a227a5` (P6-763, P6-764)
+
+**(A) P6-763 = RO91-1 — sigur; codul la literă, scenariul îndreptat de sesiunea OS.** Rândurile din `record`
+(`antrenare_pe_stick.rs` r. 263–291) sunt identice cu `reparatii-5/T91/ro91-1.diff` (comparate cu `diff`). Rândul de scenariu
+din diff-ul meu era greșit: la a treia rulare (modelul 4 iar) lipsea `(ATENTIE: nu e suma acestei copii)`, deși proba mea pe
+procesor îl arăta; sesiunea OS l-a pus (altfel QEMU pica). Greșeala mea, nu a lor. În plus ei au pus pe stick-ul de probă un
+`.sha256.part` de 10 octeți rămas „de la o tăiere”, care trebuie să dispară (scriptul de după). Scrie doar nume mici sub
+`/usb/kgr-din-os`; discul propriu neatins (sigur).
+
+**(B) P6-764 (Navigator, `js/src/vm.rs`) — sigur, nu atinge placa sau discul.** `fill_empty` pune valoarea în locul gol fără să
+arunce ce era (locul e gol oricum); `alloc_env` golește sloturile și le umple pe rând; `release_env` și `FreeEnv` golesc deja
+`slots`, `scope`, `with_obj`, `extra`, deci purtarea e aceeași.
+
+**(C) CEREREA DE PROBĂ `1bab5c4`** (rândul `antrenare model-pe-stick` de două ori, la scoaterea modelului): scrie doar sub
+`/usb/kgr-din-os` (modelul prin `.part`, suma prin `.sha256.part`); `punct.ck`, copia deoparte, modelul de pe disc, pachetul și
+acordul neatinse — sigur, drum urmărit de două ori (`copy` r. 165–240, `record`).
+
+**RO92-1 — mărunt (rar: o tăiere de curent într-o fereastră de câteva ms), sigur pe cod; diff gata.** `fat32::rename`
+(r. 1022–1067) scrie întâi numele nou cu mărimea 0, apoi mărimea, apoi șterge numele vechi. O tăiere la redenumirea modelului
+(`.kgr.part` → `.kgr`) după prima scriere lasă un `.kgr` de 0 octeți: de atunci `copy` spune „alt fisier cu acelasi nume
+(0 octeti); nu scriu peste el” în fiecare noapte, până la curățenia din Windows (modelul de pe disc e în siguranță). La sumă
+(P6-763) la fel: `.sha256` de 0 octeți, ATENTIE și recitirea copiei întregi în fiecare noapte. După a doua scriere: totul merge,
+dar `.part` rămâne pe veci (două nume pe un lanț; `fsck.fat` îl vede). Aceeași formă ca R21-1. **Reparația:** `heal` la începutul
+lui `copy`, pentru model și pentru sumă: când `<nume>` și `<nume>.part` sunt același fișier (`drop_name_if_shared`), numele
+pleacă și redenumirea se face din nou (ca `bucati::recover`); un fișier străin nu e atins. `reparatii-5/T92/ro92-1.diff`
+(`git apply --check` pe `80a227a5`, `cargo check` 48 = baza). Proba: `reparatii-5/T92/rezultat_t92.txt` (azi 4 / 6 greșite,
+reparat 0 / 6). Prima formă a reparației (vindecarea sumei în `record`) a dat 1 / 6 — o sumă bună nu ajunge la `record` —
+păstrată în `rezultat_t92_varianta1.txt`. Predicția 89: azi nimerit; „reparat 0” doar cu a doua formă. QEMU în
+`reparatii-5/T92/CITESTE.md`.
+
+**Primele 10 (după trecerea 92):** 1. RO84-4 (probabil) · 2. **RO92-1** (mărunt; diff) · 3. RO77-2 · 4. coada lui RO55-2 (aceeași
+formă, alt lot: refuz fără pierdere). Închise: RO91-1 (P6-763).

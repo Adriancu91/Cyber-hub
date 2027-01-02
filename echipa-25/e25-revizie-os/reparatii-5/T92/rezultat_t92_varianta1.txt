@@ -1,0 +1,31 @@
+1. fara taiere (martor)
+  azi    : rularea 1: COPIAT SI RECITIT; suma in model_513_pas_4.kgr.sha256 | rularea 2: DEJA PE STICK (copia nu e recitita)
+  azi    : rularea 4: DEJA PE STICK (copia nu e recitita) | recitiri in rularile 3-4: 0 | model bun: da | suma buna: da | .part ramase: 0 | bine
+  reparat: rularea 1: COPIAT SI RECITIT; suma in model_513_pas_4.kgr.sha256 | rularea 2: DEJA PE STICK (copia nu e recitita)
+  reparat: rularea 4: DEJA PE STICK (copia nu e recitita) | recitiri in rularile 3-4: 0 | model bun: da | suma buna: da | .part ramase: 0 | bine
+2. taiere la redenumirea modelului, dupa timpul 1 (numele nou cu 0 octeti)
+  azi    : rularea 1: REFUZAT/OPRIT: TAIERE | rularea 2: REFUZAT/OPRIT: pe stick e alt fisier cu acelasi nume (0 octeti); nu scriu peste el
+  azi    : rularea 4: REFUZAT/OPRIT: pe stick e alt fisier cu acelasi nume (0 octeti); nu scriu peste el | recitiri in rularile 3-4: 0 | model bun: NU | suma buna: NU | .part ramase: 1 | GRESIT
+  reparat: rularea 1: REFUZAT/OPRIT: TAIERE | rularea 2: DEJA PE STICK (recitita); suma in model_513_pas_4.kgr.sha256
+  reparat: rularea 4: DEJA PE STICK (copia nu e recitita) | recitiri in rularile 3-4: 0 | model bun: da | suma buna: da | .part ramase: 0 | bine
+3. taiere la redenumirea modelului, dupa timpul 2 (doua nume pe un lant)
+  azi    : rularea 1: REFUZAT/OPRIT: TAIERE | rularea 2: DEJA PE STICK (recitita); suma in model_513_pas_4.kgr.sha256
+  azi    : rularea 4: DEJA PE STICK (copia nu e recitita) | recitiri in rularile 3-4: 0 | model bun: da | suma buna: da | .part ramase: 1 | GRESIT
+  reparat: rularea 1: REFUZAT/OPRIT: TAIERE | rularea 2: DEJA PE STICK (recitita); suma in model_513_pas_4.kgr.sha256
+  reparat: rularea 4: DEJA PE STICK (copia nu e recitita) | recitiri in rularile 3-4: 0 | model bun: da | suma buna: da | .part ramase: 0 | bine
+4. taiere la redenumirea sumei (P6-763), dupa timpul 1
+  azi    : rularea 1: REFUZAT/OPRIT: TAIERE | rularea 2: DEJA PE STICK (recitita); model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el (ATENTIE: nu e suma acestei copii)
+  azi    : rularea 4: DEJA PE STICK (recitita); model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el (ATENTIE: nu e suma acestei copii) | recitiri in rularile 3-4: 2 | model bun: da | suma buna: NU | .part ramase: 1 | GRESIT
+  reparat: rularea 1: REFUZAT/OPRIT: TAIERE | rularea 2: DEJA PE STICK (recitita); model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el
+  reparat: rularea 4: DEJA PE STICK (copia nu e recitita) | recitiri in rularile 3-4: 0 | model bun: da | suma buna: da | .part ramase: 0 | bine
+5. taiere la redenumirea sumei, dupa timpul 2
+  azi    : rularea 1: REFUZAT/OPRIT: TAIERE | rularea 2: DEJA PE STICK (copia nu e recitita)
+  azi    : rularea 4: DEJA PE STICK (copia nu e recitita) | recitiri in rularile 3-4: 0 | model bun: da | suma buna: da | .part ramase: 1 | GRESIT
+  reparat: rularea 1: REFUZAT/OPRIT: TAIERE | rularea 2: DEJA PE STICK (copia nu e recitita)
+  reparat: rularea 4: DEJA PE STICK (copia nu e recitita) | recitiri in rularile 3-4: 0 | model bun: da | suma buna: da | .part ramase: 1 | GRESIT
+6. model strain de alta marime + .part strain (alt lant) (martor de siguranta)
+  azi    : rularea 1: REFUZAT/OPRIT: pe stick e alt fisier cu acelasi nume (30 octeti); nu scriu peste el | rularea 2: REFUZAT/OPRIT: pe stick e alt fisier cu acelasi nume (30 octeti); nu scriu peste el
+  azi    : rularea 4: REFUZAT/OPRIT: pe stick e alt fisier cu acelasi nume (30 octeti); nu scriu peste el | recitiri in rularile 3-4: 0 | model bun: NU | suma buna: NU | .part ramase: 1 | bine
+  reparat: rularea 1: REFUZAT/OPRIT: pe stick e alt fisier cu acelasi nume (30 octeti); nu scriu peste el | rularea 2: REFUZAT/OPRIT: pe stick e alt fisier cu acelasi nume (30 octeti); nu scriu peste el
+  reparat: rularea 4: REFUZAT/OPRIT: pe stick e alt fisier cu acelasi nume (30 octeti); nu scriu peste el | recitiri in rularile 3-4: 0 | model bun: NU | suma buna: NU | .part ramase: 1 | bine
+TOTAL: 6 cazuri; azi 4 / 6 gresite, reparat 1 / 6
