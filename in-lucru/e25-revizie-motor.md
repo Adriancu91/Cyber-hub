@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 08:30 · următorul pas: răspunsurile la R92-1 (Cyber-GPU) și R91-2 (Kronos); codul OS al rândului PB-1; cereri de probă noi
+ocupat · început 2027-01-02 11:28 · sarcina: citirea răspunsului Cyber-GPU 576 la R91-574 (R92-1, R92-3) și starea OS · estimat gata: 12:30
