@@ -1362,3 +1362,13 @@ cloud nici `robots.txt` (a treia încercare), nici pagina de mențiuni juridice 
 - Dialogul românesc curat, între timp: Tatoeba e deja la `examene` (`conversatie-2`, 42.478 de propoziții; licența recitită
   azi, numele autorilor obligatorii, fără parte CC0 în română) — nu o aduc a doua oară; RoDraCor așteaptă Î76; VoxPopuli Î99.
 
+
+## Î101 (aprobare, punctele 5, 6 și 9; 2 ian 2027, tura 71) — perechile C-220 (`retete/perechi-ro/PROPUNERE.md`)
+Pe hârtie, nimic rulat. Perechi „Întrebare / Răspuns” așezate de un program fără AI, răspunsul mereu text de om neschimbat.
+1. **Tiparele** „Ce este X?” (definițiile Wikipediei, X = titlul) și „Ce înseamnă proverbul «P»?” sunt singurul text care nu e
+   al sursei (3–4 cuvinte, cerute de Adrian la 05:52): le număr separat (`cuvinte_tipar`) și le scriu în fișă. Da?
+2. **Teatrul:** numele personajului și didascaliile dintre paranteze se scot, replica rămâne neschimbată; perechi fără suprapunere. Da?
+3. **Definițiile doar cu „este / sunt”** (fără „a fost”: biografiile ies). Da?
+4. **Ordinea:** definiții (60.000–100.000, SOCOTIT) + proverbe (501, MĂSURAT) + teatrul Wikisource (3.000–15.000, SOCOTIT) întâi;
+   RoDraCor după Î76; discuțiile după Î71; WhatsApp / cărțile lui Adrian / `chat-kronos` le rulează centrul, tot fără AI.
+**Recomand da la toate.** Raftul `perechi-ro` e același text a doua oară, în altă formă: nu se adună la „scris de oameni”.

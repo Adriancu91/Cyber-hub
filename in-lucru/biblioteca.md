@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 08:36 · sarcina: nota centrului 2 ian 07:03 — rețeta probelor Î88, perechile C-220, tabelul pe 4 ian · estimat gata: 10:30
+liber · terminat 2027-01-02 09:20 · următorul pas: după M-ul probelor Î88 citirea celor 120 de articole (§8d–§8e); după Î101 unealta perechi_ro; altfel rețeta legilor md v0.5 (Î98) și revistele (Î91–Î97)

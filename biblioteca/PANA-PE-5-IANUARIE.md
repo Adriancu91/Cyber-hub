@@ -106,3 +106,19 @@ textul liber scris de oameni în română pe care îl găsesc e aproape tot deja
 - **DGT-TM** (actele UE după 2011): după Î9 ar trece doar anul 2012 (~592 MB cu toate limbile) → **Î69**, recomand după 5 ian.
 - **Nu trec** (azi, citit): Senatul (doar necomercial), DCEP (doar cercetare), EUbookshop (licență nescrisă), `cdep.ro`
   (necitibil); Gutenberg în română: doar 5 cărți, cele mai multe și în Wikisource.
+
+## 2. Tabelul pentru noaptea 3 — „ce poate fi gata până pe 4 ian seara” (2 ian 2027, ~09:10, tura a șaptezeci și una; nota centrului 07:03 (3))
+Româna, în milioane de cuvinte. „Gata” = proba de 30 trecută + „da”-ul centrului + sumele Laboratorului; tot nu e „aprobat”
+(intră în set doar cu Adrian). Nou față de W2 = ce n-a văzut Kronos în antrenarea veche.
+| raftul | mil. cuvinte | cum | ce trebuie până pe 4 ian | șansa |
+|---|---|---|---|---|
+| gata azi (`GATA-PENTRU-KRONOS.md` §0–§1) | **63,90** | MĂSURAT | — | gata |
+| familia „datele noastre” (fără WhatsApp) | 0,08 | MĂSURAT | — | gata |
+| **Wikipedia RO, D01–D09** (Î88 (2) a) | **93,77** (din care **noi 13,33**; 80,44 văzute în W2 în forma din 2023) | MĂSURAT (M-99) | M-ul probelor (`retete/wikipedia-ro-domenii/RETETA.md` §8, ~6 min pe TUF) → citirea mea a 120 de articole → rețeta de tăiere (o scriu după probe; rulare de minute) → sumele → „gata” al centrului | **probabil**, dacă M-ul rulează până pe 3 ian la prânz; cu cioturile D04 afară (Î88 (3) b): 91,96 |
+| legile istorice `md` (Î98 a) | 0,002 | MĂSURAT | trecut în fișă + semnătura centrului | sigur |
+| perechi `perechi-ro` (C-220; §1–§3 din `retete/perechi-ro/PROPUNERE.md`) | 1,5–2,5 (definiții) + 0,01 (proverbe) + 0,1–0,5 (teatru) | SOCOTIT | „da” pe tipare → unealta (~1 zi) → numărătoarea pe TUF → proba de 30 pentru Adrian | **numărat** până pe 4 ian: probabil; **„gata”** doar după proba lui Adrian (e plecat până pe 5). E același text a doua oară, în altă formă |
+| reviste (*Arta Medica* ~0,6, *Psihologie* ~0,4, *Studia UM* 653 de articole ~2–3, Buletinul AȘM de numărat) | ~3–6 | SOCOTIT | rețetă pe revistă → aducerea PDF-urilor de Laborator (sute de cereri, cu pauze) → textul → proba de 30 pe fiecare | **puțin probabil** până pe 4 ian (mai curând 6–10 ian) |
+| VoxPopuli RO (Î99) | ~0,7 (739 mii de jetoane, SCRIS DE SURSĂ) | — | rețeta (2 coloane) + aducerea textului + proba | posibil, dar **e tot discurs de parlament** — tocmai ce Kronos vrea să scadă la noaptea 3; recomand după ea |
+| deoparte (discuțiile Wikipediei 2,13; ELTeC 4,46; Biblia 1688 0,85) | 7,44 | MĂSURAT | hotărârile lui Adrian / probele | nu până pe 4 ian |
+**Pe scurt:** sigur **63,98**; cu Wikipedia pe domenii **≈157,7** (din care **noi față de W2 ≈13,3** din Wikipedia, plus ce din cele
+63,90 n-a intrat în nopțile 1–2 — asta o știe Kronos). Perechile pot fi numărate, nu „gata”. Revistele nu ajung până pe 4 ian.

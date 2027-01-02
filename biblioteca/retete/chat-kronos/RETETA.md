@@ -99,6 +99,13 @@ scoasă — cazul spus de OS), 1 scoasă, 1 neatinsă. Aceleași fișiere sunt t
 - **(b) către Laborator (fila de pe TUF, C-220 B):** aceeași formă și aceleași nume ca fereastra OS-ului; altfel V2 oprește.
 - **(c) de știut:** răspunsurile din ferestre mai vechi ale aceleiași zile se hotărăsc doar în fereastra lor (RASPUNS-A); cele
   rămase nehotărâte nu intră nicăieri — e bine așa.
+- **(d) potrivit la nota centrului din 2 ian 07:03 (DECIZII 2 ian 05:52; tura a șaptezeci și una):** locul de vorbit e acum
+  **stația** (S270 al lui Kronos: pagina de chat salvează originalul și îndreptatul în forma `FORMA.md`). Rețeta nu se schimbă:
+  fișierele zilei ajung pe TUF (drumul îl spune Kronos / Laboratorul), `verifica.sh` (V1–V5) le verifică întâi, iar dacă pagina
+  stației scrie alte nume sau titluri decât fereastra OS-ului, V2 oprește și scriu centrului. **În date intră doar perechile cu
+  răspunsul scris de Adrian (`adrian-scris`) sau lăsate de el cu „bine” (`kronos-primit`, doar cele hotărâte)**; cele nehotărâte
+  rămân afară (ca la (c)). Numărătoarea „bine / rău / scris” a stației (S273) trebuie să iasă egală cu a lui `compara_chat`
+  (lăsate / scoase / îndreptate): altfel oprire și scris centrului. Cererea (a) către OS rămâne pentru mai târziu.
 
 ## 8. Ce nu hotărăște biblioteca
 Dacă partea `kronos-primit` intră la învățare (propunerea lui Kronos, `integrare/kronos/C-220/RASPUNS-C.md` §4: nu, sau raft separat
