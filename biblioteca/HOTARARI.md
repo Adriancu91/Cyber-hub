@@ -376,3 +376,21 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | 00:43 (3) | ParlaMint-RO în 4.x / 5.0? | lipsește din 4.1 și 5.0 (9.38); `NU-SE-POATE.md` la zi |
 | 00:43 (4) | dialog mic curat: RoDraCor, Tatoeba RO, VoxPopuli | Tatoeba recitit (1.5; deja la `examene`, nu aduc a doua oară); RoDraCor Î76, VoxPopuli Î99 |
 
+
+## 2027-01-02 05:52 și 07:03 — perechile C-220 și răspunsurile la Î88 (2)–(5), Î90–Î100 (trecute de tura a șaptezeci și una, 2 ian ~08:50)
+Regula comună (centrul, 07:03): licență liberă scrisă pentru text; anul de la care e atestată; tăietura 31 dec 2022; raft separat cu etichetă; proba de 30 înainte de „gata”; **în niciun set fără Adrian**.
+| Când | Ce s-a hotărât | Ce am făcut |
+|---|---|---|
+| 05:52 | C-220: perechi întrebare–răspuns așezate de un program simplu (fără AI, textul neschimbat, regula de alegere scrisă dinainte), raft cu eticheta lui, proba de 30 pentru Adrian; ponderile sunt ale lui Kronos | propunerea pe hârtie: `retete/perechi-ro/PROPUNERE.md` |
+| 07:03 Î88 (2) | **(a)** toate D01–D09 din copia 2026 (93,77 mil.), eticheta „văzut în W2” pe cele vechi; Kronos hotărăște înlocuirea blocului vechi (niciodată de două ori) | — (urmează rețeta de tăiere, după probe) |
+| 07:03 Î88 (3) | **(c)** proba de 30 pe cioturile D04, apoi hotărârea; în rest cioturile rămân, etichetate | rețeta probelor: `retete/wikipedia-ro-domenii/RETETA.md` §8 (v0.2), `numara_domenii` 0.3.0 |
+| 07:03 Î88 (4) | **da**: proba de 30 pe D08 și D09, cu `DELICAT` urmărit, înainte de orice „gata” | în aceeași rețetă §8 (grupurile D08, D09) |
+| 07:03 Î88 (5) | **nu acum** (speciile fără raft; după proba de la (3)) | nimic |
+| 07:03 Î91 | (1) da, Buletinul AȘM 2005–2022, doar română, „medicină (articole)”, proba cu 0 nume; (2) (b) 2020–2022; (3) (b) 2020–2022; (4) da, tăietura 31 dec 2022 la toate; (5) da: *Diacronia* 2015–2022, *Analele UAIC – Științe Juridice* din 2021 (UAIC sondat întâi) | de scris rețetele (prioritate după mărime) |
+| 07:03 regula anului | „licența pusă de revistă, autorii păstrează drepturile” (*Dialogica*, *Philologia*, *Transilvania*, *HUI*, *Amfiteatru Economic*, *Informatică economică*, *JHSS*): doar din anul de la care licența e atestată (an scris pe site / articol sau intrarea în DOAJ; cel mai târziu dintre ele), până la 31 dec 2022; fără an → deoparte | anul fiecăreia în `rafturi/reviste-ro.md`, la rețete |
+| 07:03 Î92–Î97 | Î92 (a) + (2) da; Î93 (a), prioritate mică; Î94 (b): *Psihologie* 2009–2022 acum, *Dialogica* după regula anului; Î95 (a): *LLF* din 2020, *JAS* din 2009, restul după regula anului, *Terra Sebus* deoparte, (2) da la numărătoarea *Transilvania*; Î96 (a): *Arta Medica* 2020–2022, (2) de acord, (3) da (testele grilă scoase, date lui `examene` doar ca listă), (4) pragul 0,15; Î97 (1) (a), (2) (a) | de scris rețetele |
+| 07:03 Î90, Î98, Î99 | Î90: doar catalogat; Î98: (a) → legile `md` „gata” de cerut; Î99: (1) (a), (2) (a), (3) da, (4) `validation` / `test` afară până răspunde `examene`, (5) da la rețetă, prioritate medie | Î98: de trecut în fișă; VoxPopuli: rețeta |
+| 07:03 Î100 | **(a)**: Laboratorul citește de pe TUF doar `robots.txt` și mențiunea juridică a Camerei, o cerere politicoasă pe fiecare; refuz → oprire; întrebarea de drept e a lui Adrian (5 ian) | de dat Laboratorului prin centru |
+| 07:03 9.28 / 9.29b, LEMI | rămân DE RECITIT; nu țin nimic pe loc | nimic |
+| 07:03 `chat-kronos` v0.3 | locul de vorbit e **stația** (S270: original + îndreptat în forma FORMA.md); în date intră **doar perechile cu răspunsul scris de Adrian sau cu „bine”** (DECIZII 2 ian 05:52); cererea pentru OS (§7 a) mai târziu | de potrivit §7 din rețetă |
+| 07:03 ordinea | (1) rețeta probelor Î88; (2) propunerea de perechi cu cifre; (3) tabelul „ce poate fi gata până pe 4 ian seara” | (1) făcut; (2), (3) în tura asta |

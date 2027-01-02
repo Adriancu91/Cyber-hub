@@ -138,6 +138,18 @@ fn proba_ocoleste_articolele_scoase() {
 }
 
 #[test]
+fn grupul_total_ia_reuniunea_fara_dx() {
+    let n = nume3();
+    let g = grup("TOTAL", &n).unwrap();
+    assert_eq!(g.domenii, vec![0, 1]);
+    let mut p = Proba::noua(10, vec![g]);
+    p.pune("s", &Loc::Domenii(vec![2]), "1", "t", 200, false, false); // doar Dx: nu intră
+    p.pune("s", &Loc::Domenii(vec![1, 2]), "2", "t", 200, false, false);
+    p.pune("s", &Loc::Domenii(vec![0]), "3", "t", 20, false, false);
+    assert_eq!(p.din[0], 2);
+}
+
+#[test]
 fn json_sir_se_citeste_inapoi() {
     let t = "ghilimele \" bară \\ rând\nnou\ttab \u{1} ș ț 😀";
     let l = format!("{{\"id\": \"7\", \"text\": {}}}", json_sir(t));

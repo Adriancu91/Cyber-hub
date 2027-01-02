@@ -25,7 +25,8 @@ for l in open(os.path.join(d, "articole.jsonl"), encoding="utf-8"):
     w = len(t.split())
     for g in grupe:
         dn, ciot = (g[:-5], True) if g.endswith(":ciot") else (g, False)
-        if dn in ds and (not ciot or w < 100):
+        ok = bool(ds - {x for x in nume if x.startswith("Dx-")}) if dn == "TOTAL" else dn in ds
+        if ok and (not ciot or w < 100):
             alese[g].append((hashlib.sha256((sam + "\t" + i).encode()).hexdigest(), i, w, int(i in w2), int(i in cal), hashlib.sha256(t.encode()).hexdigest()))
 print(f"# proba numara_domenii, samanta {sam}, n {n}")
 for g in grupe: print(f"# grup {g}: {min(n, len(alese[g]))} alese din {len(alese[g])}")

@@ -15,7 +15,7 @@
 //!    la regula 5 care au una din categoriile listei (de ex. „Articole de calitate”, „Articole bune”, puse de comunitate
 //!    după o votare) se numără și separat, pe domeniu (`calitate`, `cuvinte_calitate`). Nu scoate și nu alege nimic.
 //! 7. (0.3.0, doar cu `--proba-saminta`) **proba la întâmplare pentru citit** (rețeta §8): în fiecare grup cerut
-//!    (un domeniu, sau doar cioturile lui) se iau cele `n` articole numărate la regula 5 cu **rangul cel mai mic**, unde
+//!    (un domeniu, doar cioturile lui, sau `TOTAL` = reuniunea fără `Dx-`) se iau cele `n` articole numărate la regula 5 cu **rangul cel mai mic**, unde
 //!    rangul = SHA-256(`sămânța⇥id`) în hex. Alegerea nu depinde de ordinea din fișier și oricine o poate reface din
 //!    sămânță și id-uri. Nu schimbă nicio numărătoare.
 //! Cuvinte = bucăți despărțite de spații albe (`char::is_whitespace`), ca în celelalte rețete.
@@ -268,13 +268,18 @@ impl Socoteala {
 
 /// Un grup al probei: indicele domeniului și dacă se iau doar cioturile lui (sub `CIOT_CUVINTE` cuvinte).
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Grup { pub nume: String, pub domeniu: usize, pub doar_cioturi: bool }
+pub struct Grup { pub nume: String, pub domenii: Vec<usize>, pub doar_cioturi: bool }
 
-/// `D04-...:ciot` sau `D08-biografii` → grupul; `None` dacă domeniul nu e în fișierul de domenii.
+/// `D04-...:ciot`, `D08-biografii` sau `TOTAL` (orice domeniu care intră în total, adică fără `Dx-`) → grupul;
+/// `None` dacă domeniul nu e în fișierul de domenii.
 pub fn grup(spec: &str, nume: &[String]) -> Option<Grup> {
     let (d, ciot) = match spec.strip_suffix(":ciot") { Some(d) => (d, true), None => (spec, false) };
-    let i = nume.iter().position(|n| n == d)?;
-    Some(Grup { nume: String::from(spec), domeniu: i, doar_cioturi: ciot })
+    let domenii: Vec<usize> = if d == "TOTAL" {
+        (0..nume.len()).filter(|&i| !nume[i].starts_with("Dx-")).collect()
+    } else {
+        alloc::vec![nume.iter().position(|n| n == d)?]
+    };
+    Some(Grup { nume: String::from(spec), domenii, doar_cioturi: ciot })
 }
 
 /// Rangul unui articol în probă: SHA-256(`sămânța⇥id`), 64 de cifre hex (comparate ca șiruri = ca numere).
@@ -303,7 +308,7 @@ impl Proba {
         let Loc::Domenii(d) = l else { return };
         let mut r: Option<String> = None;
         for (gi, g) in self.grupe.iter().enumerate() {
-            if !d.contains(&g.domeniu) || (g.doar_cioturi && cuv >= CIOT_CUVINTE) { continue; }
+            if !g.domenii.iter().any(|x| d.contains(x)) || (g.doar_cioturi && cuv >= CIOT_CUVINTE) { continue; }
             self.din[gi] += 1;
             let rr = r.get_or_insert_with(|| rang(saminta, id)).clone();
             let v = &mut self.alese[gi];
