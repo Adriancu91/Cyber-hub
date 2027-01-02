@@ -179,3 +179,20 @@ nu e grabă. **Recomand (a) acum.**
   ALTUL 8, VECHI 4, GAURA 4 (D04); 0 `MASINA`, 0 `LIMBA`, 0 `URAT`, 0 `OAMENI` în citirea mea (Laboratorul, pe textul v7 și cu proba D08 veche: MASINA 1–2, MARCAJ 2, GOL 1 din 105).
   Potrivirea cu Laboratorul pe „scos / nescos”: ≥ 27 / 30 la fiecare grup. **Peste 9 din 10 curate (nescoase) la toate grupurile.**
 - **Starea:** „numărat” + „tăiat” după rularea §10c a rețetei (`retete/wikipedia-ro-domenii/RETETA.md`); **„gata” cerut centrului (Î105)**.
+
+### 10d. Tăierea pe TUF și sumele (M-116, Laboratorul, 2 ian 17:29; verificat de mine, tura 74, ~18:05) — `articole.jsonl` **„gata”** (Î105 (2), semnătura centrului din 17:22)
+Manifestul: `laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/domenii-20270102/manifest.json` (`taie_domenii` 0.1.0). Verificat
+de mine pe manifest, cu un script (MĂSURAT, nu din raport): `articole.jsonl` + `cu_goluri.jsonl` = `total` la toate cele 5 numere;
+`in_viata_nascut` + `total.articole` = 5.421 + 165.278 = **170.699** (= M-113); pe fiecare domeniu D01–D09, articolele și cuvintele celor
+două fișiere adunate = `pe_domeniu` din `viata-20270102/numaratori.json` — **9 din 9 la fel**; `total` = `total_reuniune` (165.278 /
+91.046.819 / 146.316 / 49.721 / 351). W1–W7 le-a trecut Laboratorul (W1 sumele intrărilor, W2 testele, W6 `wc -l` 121.328 + 43.950,
+W7 88 din cele 90 de id-uri citite, fiecare într-un singur fișier; cele 2 lipsă sunt cele scoase de regula 2b).
+| fișier | articole | cuvinte | cioturi | în W2 | semn de calitate | SHA-256 (SCRIS DE LABORATOR, M-116) | starea |
+|---|---|---|---|---|---|---|---|
+| **`articole.jsonl`** | **121.328** | **51.605.248** | 40.333 | 113.432 | 121 | `7a59333f…a6f4` | **„gata”** (Î105 (2)) |
+| `cu_goluri.jsonl` | 43.950 | 39.441.571 | 9.388 | 32.884 | 230 | `673a55da…aac7` | „de citit după” (SEMN · `GAURA`) |
+Pe domenii, în `articole.jsonl` (cuvinte, MĂSURAT): D01 341.801 · D02 4.191.284 · D03 23.483.797 · D04 7.227.877 · D05 12.203.554 ·
+D06 8.545.000 · D07 5.248.372 · D08 9.449.404 · D09 6.232.353 (un articol poate fi în mai multe domenii; nu se adună).
+**Predicția mea a căzut pe jumătate** (§10c): `cu_goluri` are 26,6 % din articole (în 20–35 %), dar **43 % din cuvinte** — golurile sunt
+în articolele lungi (la D08, mai mult de jumătate din biografii). Deci raftul curat are 51,6 mil. de cuvinte, nu 60–75 mil.
+**`DELICAT`** rămân pe raft, numărate (Î105 (3)). Ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos.

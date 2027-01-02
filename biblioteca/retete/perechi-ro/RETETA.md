@@ -146,3 +146,69 @@ sha256sum $O/*.jsonl
 **În hub vin doar:** `numaratori.json` și `proba_ids.tsv`, în `laborator-tuf/biblioteca/perechi-ro/perechi-20270102/`, plus sumele V1
 și rezultatele V1–V8. **`proba.md` (text public, CC BY-SA) nu intră în hub:** merge la Adrian pe telefon, pe legătura privată, dacă
 centrul și Laboratorul hotărăsc așa (nota centrului 13:01); răspunsurile lui („bine / nu”, pe id) le aduce centrul.
+
+## 7. v0.3 — întrebări reale din rubricile de întrebări + definiții alese (2 ian 2027, 17:37–18:10, tura a șaptezeci și patra; nota centrului 17:35)
+Adrian n-a primit proba v0.2 (DECIZII 2 ian 17:30, 17:34). Cererea lui: întrebări și răspunsuri **scrise de oameni**, din rubrici de
+întrebări cu licență liberă; numele scoase sau înlocuite. Licențele și mărimile surselor: `rafturi/discutii.md` §11 (pe scurt: în română
+doar **Oracolul** e o rubrică de întrebări adevărată; Cafeneaua e aproape toată despre Wikipedia; „Your Europe” și baza Mozilla nu).
+
+### 7a. Unealta: `perechi_ro` **0.3.2** (regulile în `src/lib.rs`, „întrebări reale” și „definițiile alese”; 22 de teste)
+- **`--fire fire.jsonl --perechi-fire perechi.jsonl`** (ieșirea lui `discutii --anonim` din `pachet_kronos`): perechea = primul mesaj al
+  firului + **primul răspuns al altui om**, cum le scoate `discutii` (semnături, date, nume de utilizatori deja scoase / înlocuite cu un
+  cuvânt neutru — `ANONIM.md`). **Textul nu se schimbă**; doar se alege, după F1–F15 (an ≤ 2022; fără semn de nume; fără e-mail, IP,
+  telefon; doar română; cu „?”; întrebarea ≥ 5 cuvinte, răspunsul 20–400; fără simple trimiteri; fără cereri lipite; fără fire despre
+  Wikipedia; fără ocări; fără dubluri; fără resturi de editor / găuri `[…]`; fără piraterie). **G1:** în perechea scrisă, deasupra
+  întrebării stă titlul firului (tot scris de om), numărat separat (`cuvinte_titlu`). Semnul **`delicat`** (religie, politică, etnii,
+  boli și medicamente, violență) nu scoate, dar pune perechea în `intrebari_delicate.jsonl` (punctul 3; hotărăște Adrian).
+- **`--definitii-domenii D02,D04,D05,D06,D08`** (cere `--categorii`): A1 doar domeniile cerute; A2 fără cioturi (sub 100 de cuvinte);
+  A3 fără cifre în titlu (asteroizii „12345 …”, NGC / IC); A4 fără categoriile din `CATEGORII_AFARA` (asteroizi, galaxii, stele, firme,
+  companii, mărci …); A5 întrebarea doar pentru titluri de cel mult 4 cuvinte. Numărate la `nealese`. **De știut:** la D08 (oameni mari)
+  regula D3 de la 0.1 („este / sunt”, nu „a fost”) lasă puține biografii — cei morți încep cu „a fost”; n-am schimbat-o (Î106 (3)).
+- **`--proba-parti definitii,intrebari`**: proba doar din părțile acestea. Fără opțiunile noi, numerele 0.2 rămân la fel (aceleași căi).
+- **Martorul Python** nu are încă F1–F15 / A1–A5 (lipsă spusă; testele Rust au cazuri pentru fiecare regulă).
+
+### 7b. Ce am rulat eu (MĂSURAT, pe copia publică, în afara hub-ului, nepăstrată)
+Intrarea: cele 15 bucăți bz2 ale paginilor `Wikipedia:Oracol/Arhivă/2008`…`/2022` din `rowiki-latest-pages-articles-multistream`
+(1 ian 2027; 1.959.499 o. aduși după index), puse într-o arhivă de probă (`52feb79e…9dbd`), apoi `discutii --prefix Wikipedia:Oracol
+--anonim --desfacere plin --formule latex --cod pastrat` (`pachet_kronos` din hub, neschimbat): **625 de fire, 616 perechi**
+(`fire.jsonl` `8b691b09…2654`, `perechi.jsonl` `a5512761…dabfc`). Apoi `perechi_ro` 0.3.2:
+| | perechi | cuvinte (întrebare + răspuns) |
+|---|---|---|
+| citite | 616 | 54.305 |
+| **`intrebari.jsonl`** | **115** | 4.477 + 7.217 = **11.694** (+ 370 ale titlurilor) |
+| `intrebari_delicate.jsonl` | 30 | 1.755 + 2.527 = 4.282 |
+Scoase (primul motiv): SCURT 169, FARA_SEMN 110, INTERN 66, LIMBA 59, TRIMITERE 30, DATE 12, RESTURI 11, CEARTA 6, FARA_AN 4, LIPIT 2,
+NUME 1, PIRATERIE 1. **Regula de alegere aruncă 76 % din Oracol** (punctul 6 → Î106).
+
+### 7c. Proba mea (citită cuvânt cu cuvânt; trei probe de câte 30, fiecare pe perechi noi; sămânțele `20270102-biblioteca`, `-2`, `-3`)
+| proba | reguli | curate | cu resturi | nume rămas | despre Wikipedia (scăpate) | glumă / nu răspunde | altele |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.3.0 | **22** | 5 (antetul „Salt la: Navigare”, o întrebare nouă lipită în același rând, titluri englezești de legături, „()” rămase) | 0 | 2 | — (2 „nu răspunde” numărate curate) | 1 trimitere la piraterie |
+| 2 | 0.3.1 | **21** | 4 (urma înlocuirii numelui „Dragă interlocutorul”, o dată de semnătură rămasă, 2 găuri `[…]`) | 0 | 3 (`Discuție:`) | 2 (ironie; o glumă cu un „fapt” inventat) | — |
+| 3 | 0.3.2 | **20** | 4 („(adus de la cafenea,)”, „D-ule interlocutorul”, o legătură scoasă care lasă gol) | **1** (un prenume lăsat sub întrebare) | 3 | 2 (o parodie pseudo-științifică; o glumă) | — |
+Altă limbă 0, text generat / tradus automat 0, dubluri 0 în toate trei. **Sub 27 / 30 de trei ori → nu îndrept mai departe singur**
+(regula de la `rafturi/discutii.md` §3c): întreb centrul (**Î106**). Ce am văzut: întrebările sunt bune (cultură generală, limbă,
+matematică, fizică, calculatoare, traduceri); stricăciunile vin (a) din urmele anonimizării (cuvântul neutru pus în adresări), (b) din
+răspunsurile despre editarea Wikipediei, (c) din glumele voluntarilor. **Proba 3 a găsit un nume lăsat** (un prenume singur pe rând,
+sub întrebare): condiția „0 nume” nu e îndeplinită.
+
+### 7d. Pe TUF (Laboratorul) — DOAR după Î106; ~3–4 min SOCOTIT, fără rețea, prioritate mică
+```sh
+P=<hub>/echipa-25/e25-pachete/pachet_kronos; B=<hub>/biblioteca
+A=<arhiva rowiki-latest-pages-articles.xml.bz2 din 24 dec>; S=94929cf0156ff4557458b07cdac36185df4e56d353734d462ff8dd224b5291a2
+O=~/biblioteca-kronos/perechi-ro/perechi-v03-20270102; P3=~/biblioteca-kronos/perechi-ro/proba-adrian-v03
+(cd $P && cargo build --release --offline -q) && (cd $B/unelte/perechi_ro && cargo build --release --offline -q && cargo test --release --offline -q)  # 22 teste
+nice -n 19 $P/target/release/discutii --arhiva $A --sha256-sursa $S --prefix "Wikipedia:Oracol" --prefix "Wikipedia:Cafenea" \
+  --anonim --desfacere plin --formule latex --cod pastrat --iesire $O/fire
+# aceleași variabile D, R, C ca la §6c, pentru definiții:
+nice -n 19 $B/unelte/perechi_ro/target/release/perechi_ro --fire $O/fire/fire.jsonl --perechi-fire $O/fire/perechi.jsonl \
+  --articole $D/articole_plin_v7.jsonl --rafturi $R/rafturi-fdc52ada/rafturi.tsv --domenii $B/potrivire/domenii_c219.tsv \
+  --categorii $C --in-viata-nasteri --definitii-domenii D02,D04,D05,D06,D08 \
+  --scrie $O/perechi --proba-parti definitii,intrebari --proba-saminta 20270103-adrian --proba-n 15 --proba-iesire $P3 > $O/numaratori.json
+sha256sum $O/fire/*.jsonl $O/perechi/*.jsonl
+```
+**Verificările (scrise înainte):** V1 suma arhivei = `94929cf0…`; 22 de teste verzi. V2 `intrebari.pe_tip.oracol.citite` între 600 și 680
+(aici 616 pe copia din ian.); `intrebari.total.perechi` al Oracolului + Cafenelei: **predicția mea 150–600** (Oracol ~115; Cafeneaua
+e ~93 % despre Wikipedia, iar F11 o taie). V3 `definitii.nealese` are toate cele 5 chei; `definitii.total.perechi` **predicția
+15.000–30.000** (din 50.064: A1 taie D01 / D03 / D07 / D09, A3–A4 asteroizii și firmele). V4 `proba.perechi` = 30 (15 + 15).
+**În hub:** `numaratori.json` și `proba_ids.tsv` în `laborator-tuf/biblioteca/perechi-ro/perechi-v03-20270102/`. `proba.md` nu intră în hub.

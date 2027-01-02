@@ -19,10 +19,10 @@ Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleaș
 | **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
 | **deoparte** | Biblia de la București 1688 (Î51) | 846.082 | MĂSURAT | hotărârea lui Adrian |
 | **de verificat** | reviste CC BY (9.21, 9.22 `bulmed`), politicile Wikipediei (2.10), RoDraCor, `old.gov.md` | ~15–30 mil. | SOCOTIT de `e25-surse-ro` / `-ro2` | licența recitită, rețete |
-**Gata azi: 63,90 mil.** (cu Curtea UE 11,80 și DGT-TM 4,47; MĂSURAT) · stenogramele (75 mil.) **nu mai sunt pe drum** (sursa închisă, 2 ian) · **deoparte: ~7,4 mil.** (2,13 + 4,46 + 0,85)
+**Gata azi: 63,90 mil.** + **Wikipedia RO pe domenii 51,61 mil.** (r. 19, semnat 2 ian 17:22; se suprapune cu blocul Wikipedia vechi din W2, nu se adună orbește) = **115,51 mil.** (SOCOTIT; cele 63,90 cu Curtea UE 11,80 și DGT-TM 4,47, MĂSURAT) · stenogramele (75 mil.) **nu mai sunt pe drum** (sursa închisă, 2 ian) · **deoparte: ~7,4 mil.** (2,13 + 4,46 + 0,85)
 Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 
-## 1. Gata azi (18 rânduri)
+## 1. Gata azi (19 rânduri; r. 19 adăugat 2 ian 2027, tura 74)
 | # | raftul | limba | cuvinte | licența (citită în pagina sursei) | sumele (în hub) | propun |
 |---|---|---|---|---|---|---|
 | 1 | literatură veche RO (Wikisource) | ro | 15.510.960 | CC BY-SA 4.0; operele în domeniul public (autori morți de peste 70 de ani) | `laborator-tuf/biblioteca/wikisource-ro-20261201/raft.numaratori.json`; fișa `rafturi/wikisource-ro.md` | **intră** |
@@ -44,6 +44,7 @@ Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 | 16 | **dezbateri UE (traducere oficială)**, Europarl v7, 2007–2011 | ro | 9.569.243 | avizul juridic al Parlamentului European (Î68 (1) a: refolosire cu sursa numită); mențiunea în `SURSA.txt` lângă date | `laborator-tuf/biblioteca/europarl-ro-v7/SUME.md` (4 / 4 sume = rețeta §1, §3; `cmp` la fel; 9 teste); fișa `rafturi/europarl-ro.md` §8 | **intră**, raft separat, cu anii; politică (Î68 (2)): în set doar cu hotărârea lui Adrian (17:45 „Adu dezbaterile din parlament”); numele rămân (Î68 (3)) |
 | 17 | **Curtea UE 2007–2012, fără persoane fizice** (hotărâri, concluzii, ordonanțe; `retete/curia-ro` v2; 1.520 de documente din 2.599; proba pe text 27 / 30) | ro | 11.799.586 | pagina „Drepturi de autor” a Curții (recitită de centru, 29 dec 21:35): reproducere cu sursa numită, fără denaturare, cu modificările arătate (`atribuire` din manifest) | `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`; manifest `manifeste/curia-ro-2007-2012.json`; fișa `rafturi/curia-ro.md` §5 (`robots.txt`: niciun CELEX din raft) | **intră**, raft separat, cu anii; inițialele și datele goale rămân (Î77 (2), (3) = a) |
 | 18 | **drept UE 2012 (traducere oficială)**, DGT-TM ediția 2013 (1.761 de acte; `dgt_tm` 0.3.1, TM3–TM12 și TM8c; proba 8 = 28 / 30, oameni obișnuiți 0) | ro | 4.472.103 | cesiunea Comisiei, Decizia din 12 dec 2011 (aceeași ca DGT-Acquis); serverul: „da”-ul centrului (Î69 a) | `laborator-tuf/biblioteca/dgt-tm-2012/SUME.md` (0.3.1; Rust = martorul la octet), `tm31.numaratori.json`; manifest `manifeste/dgt-tm-2012.json`; rețeta §4h (+2.103 peste plajă, explicat) | **intră**, lângă DGT-Acquis, cu eticheta anului 2012 (Î75 (2)) |
+| 19 | **Wikipedia RO pe domenii (C-219), `articole.jsonl`** — D01–D09, copia din 1 dec 2026, desfacerea plină v7, fără oameni în viață (regula 2b), fără articolele cu `[…]` (`cu_goluri.jsonl`, 39,44 mil., „de citit după”); probele §8e trecute (D04 cioturi 30 / 30, D08 29 / 30 cu 0 în viață, D09 30 / 30, TOTAL 29 / 30) | ro | 51.605.248 | CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html`) | `laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/domenii-20270102/manifest.json` (W1–W7, M-116); fișa `rafturi/wikipedia-ro.md` §10d | **intră**, cu eticheta „văzut în W2” pe cele 113.432 vechi (Kronos hotărăște dacă ia locul blocului Wikipedia vechi, niciodată de două ori) — **semnat de centru 2 ian 17:22 (Î105 (2))** |
 
 (Rândurile 14 și 15 sunt un singur raft, „manuale EN”, cu două surse.)
 

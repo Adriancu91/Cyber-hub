@@ -1424,3 +1424,22 @@ Potrivirea cu Laboratorul ≥ 9 din 10. Fișa: `rafturi/wikipedia-ro.md` §10. C
 3. **`DELICAT`** (părere): 10 din 90 în citirea mea (D08 4, D09 5, TOTAL 1): Holocaust, persecuții, extremism, secte, sexualitate și
    sinucidere într-o biografie — toate scrise cuviincios, cu surse. Recomand să rămână pe raft (o enciclopedie liberă), cu semnul numărat.
 4. De știut: cele 1–2 din 30 pe care le-ar scoate un cititor (RUPT, GOL; ~3–7 %, SOCOTIT) rămân până la citirea întreagă de pe TUF.
+
+## Î106 (aprobare + părere, punctele 2, 6 și 8; 2 ian 2027, tura 74) — perechile din întrebări reale (Oracolul): 7 din 10 curate (`retete/perechi-ro/RETETA.md` §7)
+După nota 17:35: `perechi_ro` 0.3.2 alege perechi (primul mesaj + primul răspuns al altui om, text neschimbat, titlul firului deasupra)
+după 15 reguli scrise înainte. Pe copia publică a Oracolului 2008–2022: **616 perechi citite → 115 bune (~11.700 de cuvinte) + 30
+`delicat`**; regula aruncă 76 % (punctul 6). **Trei probe de câte 30, citite de mine: 22, 21, 20 curate** — sub 9 din 10 de fiecare dată;
+a treia a găsit **un prenume lăsat** sub o întrebare (condiția „0 nume”). Stricăciunile: urmele anonimizării („Dragă interlocutorul”,
+„(adus de la cafenea,)”), răspunsuri despre editarea Wikipediei, glume ale voluntarilor. Variante:
+1. **(a)** Laboratorul rulează §7d (Oracol + Cafenea pe arhiva de pe TUF + definițiile alese), apoi **un cititor al Laboratorului
+   citește toate perechile `intrebari`** (sunt doar ~150–600; `CITITOR.md`, verdict PĂSTREZ / SCOT, cu „0 nume” urmărit) și în proba
+   pentru Adrian intră doar cele PĂSTREZ; **(b)** rularea fără cititor, proba pentru Adrian din ce iese (7 / 10 curate); **(c)** nimic
+   din întrebări pentru noaptea 3, doar definițiile alese. **Recomand (a)** — e mic, se citește în ~10 minute; altfel **(c)**.
+2. **Regula de alegere** (punctul 6: aruncă 76 %; cele mai multe ies pentru că răspunsul are sub 20 de cuvinte sau întrebarea n-are
+   „?”): recomand să rămână așa (e ce n-a plăcut la v0.2: răspunsuri-frântură).
+3. **Definițiile (D08, părere):** regula D3 de la 0.1 lasă afară biografiile celor morți („a fost”), deci „oameni mari” dau puține
+   perechi. Pot număra (doar număra) o variantă „Cine a fost X?” pentru D08; recomand **nu pentru noaptea 3**.
+4. **Discuțiile articolelor** (de știut, `rafturi/discutii.md` §11 c): rularea v2 n-a scos discuțiile despre oameni în viață
+   (`pagini_aruncate_oameni_in_viata` = 0) — raftul rămâne deoparte; propun rularea din nou cu lista 2b, după noaptea 3.
+5. **„Your Europe”** doar catalogat (nu e întrebare-răspuns; traducerea nu se știe cum e făcută; după 2022); **Mozilla** în
+   `NU-SE-POATE.md` (traducere automată amestecată). Recomand așa.

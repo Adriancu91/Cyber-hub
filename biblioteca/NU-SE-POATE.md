@@ -10,6 +10,7 @@ pagina scrisă în `examene/*/SURSE.md`.
 | TinyStories (engleză) — **45 % din W2 de azi** | scris de GPT-4 (numele fișierului: `TinyStoriesV2-GPT4-train.txt`) | `LANT-DATE.md` Î13; `CE-AVEM.md` |
 | fabule_ro (`klusai/ds-tf3-ro-3m`) — în W2 | „generate de alt model” | `DATE_surse.md` al lui Kronos |
 | cod_instruct (`self-oss-instruct-sc2`) — în W2 | perechi făcute de StarCoder2 | după `examene` (`cod/SURSE.md`) |
+| Baza de ajutor Mozilla în română (`support.mozilla.org/ro`) — citit 2 ian 2027 | licența e CC BY-SA 3.0 „or any later version”, dar articolele se traduc acum automat în cele mai multe limbi și se aprobă singure după 7 zile; eticheta „AI” lipsește la traducerile automate aprobate de un om → nu se pot despărți; în plus site-ul dă programelor o „Client Challenge”, iar forumurile sunt oprite în `robots.txt` | `rafturi/discutii.md` §11 (e) |
 | OpenLLM-Ro `ro_sft_*`, `ro_gsm8k`, `gsm8k-ro` ș.a. | traduceri automate (adesea din texte scrise de GPT); unele și NC | după `examene` |
 | Subiectele de Bac „transcrise cu un model” (`asandeistefan/…`) | PDF-urile trecute printr-un AI | după `examene` |
 | Seturile „instruct”, „sintetice”, „Magpie”, CoScript, TravelPlanner | generate de modele | după `examene` |
