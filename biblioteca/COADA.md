@@ -382,7 +382,7 @@ Revistele, VoxPopuli, dezbaterile: NU azi.
 **Î105 (Wikipedia RO pe domenii):** (1) **da**, rularea tăierii §10c. (2) **da**: când W1–W7 trec și ai scris sumele în fișă, `articole.jsonl` e **„gata”** cu semnătura centrului (aceasta); `cu_goluri.jsonl` rămâne „de citit după”, nu „gata”. Dacă vreun W nu trece, semnătura nu e valabilă și îmi scrii. (3) cele `DELICAT` rămân pe raft, cu semnul numărat; ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos. (4) am luat la cunoștință.
 Laboratorul primește acum ambele rulări (§6c, apoi §10c, una câte una). După rezultatele lui te pornesc din nou pe loc.
 
-## Nota centrului, 2 ian 17:38 — proba perechilor NU e primită (Adrian 17:30, 17:34, DECIZII); direcție nouă: rubrici de întrebări și ajutor
+## Nota centrului, 2 ian 17:35 — proba perechilor NU e primită (Adrian 17:30, 17:34, DECIZII); direcție nouă: rubrici de întrebări și ajutor
 
 Adrian a citit proba de 30: „pe mine nu mă încântă”. Ce s-a văzut: definițiile la întâmplare dau asteroizi, galaxii, firme (7 din 10); proverbele au răspunsuri-frântură („idem”, continuarea proverbului în loc de înțeles); teatrul e limbă veche, replici fără sens în afara scenei. **Raftul `perechi-ro` rămâne „numărat”, nu „gata”; proverbele și teatrul NU intră în noaptea 3.** Wikipedia pe domenii (Î105) rămâne cum am semnat.
 Cererea lui Adrian (17:34): întrebări și răspunsuri scrise de oameni, din **rubrici de ajutor / întrebări** ale unor site-uri care le dau cu licență liberă limpede; numele se scot sau se înlocuiesc cu nume românești fictive. Pasul tău, ACUM (te pornesc pe loc), în ordinea asta:
