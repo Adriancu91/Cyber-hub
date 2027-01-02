@@ -1,5 +1,5 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2027-01-02 14:55 (ora României) · sesiunea 94 (cloud, fără placă; Cyber-GPU `3d59586`, doar citire) · rămân până pe 5 ian 2027
+**Actualizat:** 2027-01-02 14:31 (ora României) · sesiunea 94 (cloud, fără placă; Cyber-GPU `3d59586`, doar citire) · rămân până pe 5 ian 2027
 
 ## Rundele 1–5 și notele centrului până la C-216 nota 06:32: gata. Sesiunea 94:
 - **NOU: `echipa-25/e25-revizie-motor/R93-577.md`** (+ `PREDICTIE-R93-577.md`, `sim-r93/`: cazuri de margine + grila de 90.699.264 de combinații, CALCUL)
