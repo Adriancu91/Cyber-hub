@@ -1,0 +1,31 @@
+1. scrierea sumei merge (martor)
+  azi    : rularea 1: COPIAT SI RECITIT; suma in model_513_pas_4.kgr.sha256
+  azi    : rularile 2-4: DEJA PE STICK (copia nu e recitita) | recitiri de pe stick: 0 | .sha256 bun la capat: da | bine
+  reparat: rularea 1: COPIAT SI RECITIT; suma in model_513_pas_4.kgr.sha256
+  reparat: rularile 2-4: DEJA PE STICK (copia nu e recitita) | recitiri de pe stick: 0 | .sha256 bun la capat: da | bine
+2. eroare de scriere dupa creare
+  azi    : rularea 1: COPIAT SI RECITIT; suma nescrisa (eroare de scriere)
+  azi    : rularile 2-4: DEJA PE STICK (recitita); model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el | recitiri de pe stick: 3 | .sha256 bun la capat: NU | GRESIT
+  reparat: rularea 1: COPIAT SI RECITIT; suma nescrisa (eroare de scriere)
+  reparat: rularile 2-4: DEJA PE STICK (copia nu e recitita) | recitiri de pe stick: 1 | .sha256 bun la capat: da | bine
+3. taiere de curent dupa creare (10 octeti pe stick)
+  azi    : rularea 1: COPIAT SI RECITIT; suma nescrisa (TAIERE)
+  azi    : rularile 2-4: DEJA PE STICK (recitita); model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el | recitiri de pe stick: 3 | .sha256 bun la capat: NU | GRESIT
+  reparat: rularea 1: COPIAT SI RECITIT; suma nescrisa (TAIERE)
+  reparat: rularile 2-4: DEJA PE STICK (copia nu e recitita) | recitiri de pe stick: 1 | .sha256 bun la capat: da | bine
+4. .sha256 strain cu alta suma langa copia noua
+  azi    : rularea 1: COPIAT SI RECITIT; model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el
+  azi    : rularile 2-4: DEJA PE STICK (recitita); model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el | recitiri de pe stick: 3 | .sha256 bun la capat: NU | GRESIT
+  reparat: rularea 1: COPIAT SI RECITIT; model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el (ATENTIE: nu e suma acestei copii)
+  reparat: rularile 2-4: DEJA PE STICK (recitita); model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el (ATENTIE: nu e suma acestei copii) | recitiri de pe stick: 3 | .sha256 bun la capat: NU | bine
+5. .sha256 strain cu suma buna (martor)
+  azi    : rularea 1: COPIAT SI RECITIT; model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el
+  azi    : rularile 2-4: DEJA PE STICK (copia nu e recitita) | recitiri de pe stick: 0 | .sha256 bun la capat: da | bine
+  reparat: rularea 1: COPIAT SI RECITIT; model_513_pas_4.kgr.sha256 exista deja, nu scriu peste el
+  reparat: rularile 2-4: DEJA PE STICK (copia nu e recitita) | recitiri de pe stick: 0 | .sha256 bun la capat: da | bine
+6. copia stricata dupa scriere, aceeasi marime (alegerea P6-762)
+  azi    : rularea 1: COPIAT SI RECITIT; suma in model_513_pas_4.kgr.sha256
+  azi    : rularile 2-4: DEJA PE STICK (copia nu e recitita) | recitiri de pe stick: 0 | .sha256 bun la capat: da | bine
+  reparat: rularea 1: COPIAT SI RECITIT; suma in model_513_pas_4.kgr.sha256
+  reparat: rularile 2-4: DEJA PE STICK (copia nu e recitita) | recitiri de pe stick: 0 | .sha256 bun la capat: da | bine
+TOTAL: 6 cazuri; azi 3 / 6 gresite, reparat 0 / 6 (cazul 6: la fel la amandoua, alegerea planului P6-762)

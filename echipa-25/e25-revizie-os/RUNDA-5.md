@@ -1990,3 +1990,34 @@ pasul numit 123.819 = pasul punctului; doar citește discul (trecerea 88); ~62�
 
 **Primele 10 (după trecerea 90):** 1. RO84-4 (probabil) · 2. **RO90-1** (mărunt, sigur; diff) · 3. RO77-2 · 4. RO79-3 · 5. RO83-1 ·
 6. coada lui RO55-2 (aceeași formă, alt lot: refuz fără pierdere). Închise: RO89-1 (P6-757), RO55-2 (P6-758).
+
+## Trecerea 91 (2027-01-02 02:12–02:50) — `main` `12a91154..740e81f0` (P6-760, P6-761, P6-762)
+
+**(A) P6-760 = RO90-1 la literă — sigur.** Rândurile schimbate din `auto.rs` (r. 369–372) sunt identice cu
+`reparatii-5/T90/ro90-1.diff` (comparate cu `diff`). Scenariul QEMU nou `auto-lista-timp-verifica-jos` e proba din `T90/CITESTE.md`:
+`punct-nou` REFUZAT (RO73-3), `timp antrenare verifica-pachet` REFUZAT (RO89-1), rândurile nopții NU A RULAT, niciun acord,
+punctul neatins (suma verificată de scriptul de după). Nu scrie pe disc. Bun.
+
+**(B) P6-761 = RO83-1 cum l-am propus — sigur.** Doar testul `kronos-fereastra` (`main.rs` r. 10153–10215): două copii (`yy`, `zz`),
+ambele scoase la capăt; `assert!(last >= first + 2)` face ca „clicul pe alt rând” (`last - 1`) să nu mai cadă pe modelul în
+folosință. Nucleul și Kronos neatinse.
+
+**(C) P6-762 = RO79-3 / R79-2 — sigur pe drumurile urmărite, cu o gaură măruntă (RO91-1).** Mărimea diferită e refuzată acum
+înaintea oricărei citiri (același verdict ca înainte); modelul de pe disc tot se citește întreg; recitirea de pe stick e sărită
+doar când `<nume>.sha256` e exact rândul nostru cu aceeași sumă (`recorded`, r. 247–260: mărime, hex, rândul întreg). Scrie doar
+fișiere mici sub `/usb/kgr-din-os`; discul propriu neatins (sigur). De știut: în depozitul Kronos nimic nu citește `.sha256`
+(căutat); plasa pentru o copie stricată după scriere rămâne suma din raport, verificată de centru în Windows.
+
+**RO91-1 — mărunt, sigur pe cod pentru eroarea de scriere, probabil pentru tăierea de curent; diff gata.** `record` (r. 265–280)
+face `create` + `write` + `flush` direct pe `<nume>.sha256`, fără `.part`, și nu șterge nimic la greșeală. Starea de plecare:
+scrierea sumei dă greș după ce fișierul a fost creat (eroare de scriere pe stick; sau o tăiere, dacă intrarea din dosar a
+ajuns pe stick). Azi: rămâne un `.sha256` gol sau pe jumătate; `recorded` îl respinge, iar `record` spune „exista deja, nu scriu
+peste el” la fiecare rulare: suma nu se mai repară niciodată, fiecare noapte recitește copia întreagă (exact încetineala pe
+care P6-762 o scoate), iar `sha256sum -c` în Windows dă greș pe un model bun. La fel, un `.sha256` străin cu altă sumă lângă o
+copie nouă, bună, e spus doar „exista deja” (scenariul `antrenare-model-pe-stick-suma`, modelul 4). **Reparația:** suma prin
+`<nume>.sha256.part` + redenumire, `.part`-ul propriu șters la greșeală; ATENTIE când suma existentă nu e a copiei —
+`reparatii-5/T91/ro91-1.diff` (`git apply --check` pe `740e81f0`). Proba: `reparatii-5/T91/rezultat_t91.txt` (azi 3 / 6
+greșite, reparat 0 / 6; predicția 88: 6 / 6). QEMU în `reparatii-5/T91/CITESTE.md`.
+
+**Primele 10 (după trecerea 91):** 1. RO84-4 (probabil) · 2. **RO91-1** (mărunt; diff) · 3. RO77-2 · 4. coada lui RO55-2 (aceeași
+formă, alt lot: refuz fără pierdere). Închise: RO90-1 (P6-760), RO83-1 (P6-761), RO79-3 (P6-762).
